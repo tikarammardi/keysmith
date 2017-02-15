@@ -1,0 +1,51 @@
+{
+  "name": "keysmith",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "keysmith": "./dist/tui/keysmith"
+  },
+  "files": [
+    "dist/tui"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:tui": "tsc -b && pkg package-tui.json -t node18-linux-x64,node18-macos-x64,node18-macos-arm64,node18-win-x64 --out-path dist/tui && cp dist/tui/package-tui-$(uname -s | tr '[:upper:]' '[:lower:]')-$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/;s/arm64/arm64/') dist/tui/keysmith 2>/dev/null || true",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "tui": "tsx src/tui/main.tsx",
+    "tui:smoke": "tsx scripts/smoke-tui.tsx",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write ."
+  },
+  "dependencies": {
+    "ink": "^8.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@tailwindcss/vite": "^4.1.11",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.6.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.13.0",
+    "pkg": "^5.8.1",
+    "prettier": "^3.9.10",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "^4.1.11",
+    "tsx": "^4.23.15",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.71.2",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.4"
+  }
+}
