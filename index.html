@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- inline SVG favicon: ember K on charcoal — no extra request, kills the 404 -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316120d'/%3E%3Ctext x='16' y='23' font-family='Menlo,monospace' font-size='19' font-weight='bold' fill='%23ee8a2d' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E"
+    />
+    <title>Keysmith — Learn Vim through muscle memory.</title>
+    <meta
+      name="description"
+      content="Interactive Vim lessons and practice drills in your browser. Free, no account, progress saved locally."
+    />
+  </head>
+  <body>
+    <!-- Startup guard: if the app bundle fails to evaluate/mount (module crash),
+         #root stays empty and the page is a white void. Show a recoverable
+         fallback instead. Only ever fires while React hasn't mounted. -->
+    <script>
+      window.addEventListener('error', function (e) {
+        if (e.target && e.target !== window) return; // resource-load error, not script
+        var root = document.getElementById('root');
+        if (!root || root.childElementCount > 0) return; // app already painted
+        root.innerHTML =
+          '<div style="max-width:36rem;margin:6rem auto;padding:0 1.5rem;text-align:center;' +
+          'font-family:ui-monospace,Menlo,monospace;color:#ede4d3;background:#16120d">' +
+          '<div style="color:#ee8a2d;font-weight:bold;font-size:2rem">K</div>' +
+          '<p style="margin:1rem 0 .4rem;font-weight:bold">The app failed to start.</p>' +
+          '<p style="font-size:.8rem;color:#9c8f7b">' +
+          (e.error && e.error.message ? String(e.error.message) : String(e.message || 'unknown error')) +
+          '</p>' +
+          '<button onclick="location.reload()" style="margin-top:1.4rem;background:#ee8a2d;border:0;' +
+          'border-radius:.5rem;padding:.55rem 1rem;font:inherit;color:#16120d;font-weight:600">reload</button>' +
+          '<p style="margin-top:.8rem;font-size:.7rem;color:#9c8f7b">progress is saved locally — reloading is safe</p>' +
+          '</div>';
+      }, true);
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
+<!-- commit-4: chore: HTML entry point with inline favicon -->
