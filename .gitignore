@@ -1,0 +1,10 @@
+.idea
+.agents
+research
+node_modules
+.playwright-mcp
+dist
+nav-*.png
+practice-*.png
+
+# commit-5: chore: gitignore for node_modules, dist, IDE
