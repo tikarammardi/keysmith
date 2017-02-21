@@ -1,0 +1,13 @@
+dist/
+node_modules/
+coverage/
+.codebase-memory/
+tsconfig.tsbuildinfo
+package-lock.json
+
+# capture artifacts
+*.png
+vimhero-*.yml
+*.log
+
+# commit-7: chore: Prettier config and ignore
