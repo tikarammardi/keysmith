@@ -1,0 +1,23 @@
+# .dockerignore
+node_modules
+.git
+.idea
+.agents
+.playwright-mcp
+dist
+*.log
+.DS_Store
+coverage
+*.local
+LEARNINGS.md
+*.test.ts
+*.test.tsx
+src/**/__tests__/
+fuzz-configs.ts
+fuzz-langs.ts
+vimhero-*
+skills-lock.json
+tsconfig.tsbuildinfo
+.prettierrc.json
+.prettierignore
+eslint.config.js
