@@ -1827,3 +1827,5 @@ export function applyKey(prev: VimState, rawKey: string): VimState {
 // commit-270: fix(engine): deterministic regenGoal, split count 
 
 // c11: feat(engine): reducer skeleton with state machine
+
+// c12: feat(engine): normal mode key handling (motions, o
