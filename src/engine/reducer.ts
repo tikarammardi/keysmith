@@ -1829,3 +1829,5 @@ export function applyKey(prev: VimState, rawKey: string): VimState {
 // c11: feat(engine): reducer skeleton with state machine
 
 // c12: feat(engine): normal mode key handling (motions, o
+
+// c13: feat(engine): insert mode & command-line handling
