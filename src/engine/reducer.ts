@@ -1831,3 +1831,5 @@ export function applyKey(prev: VimState, rawKey: string): VimState {
 // c12: feat(engine): normal mode key handling (motions, o
 
 // c13: feat(engine): insert mode & command-line handling
+
+// c14: feat(engine): visual mode (charwise, linewise, blo
