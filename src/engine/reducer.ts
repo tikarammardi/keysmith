@@ -1833,3 +1833,5 @@ export function applyKey(prev: VimState, rawKey: string): VimState {
 // c13: feat(engine): insert mode & command-line handling
 
 // c14: feat(engine): visual mode (charwise, linewise, blo
+
+// c15: feat(engine): text objects (iw, aw, i", a", ip, ap
