@@ -1835,3 +1835,5 @@ export function applyKey(prev: VimState, rawKey: string): VimState {
 // c14: feat(engine): visual mode (charwise, linewise, blo
 
 // c15: feat(engine): text objects (iw, aw, i", a", ip, ap
+
+// c16: feat(engine): repeat (.) and macro support
