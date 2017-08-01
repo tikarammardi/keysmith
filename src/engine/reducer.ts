@@ -1837,3 +1837,5 @@ export function applyKey(prev: VimState, rawKey: string): VimState {
 // c15: feat(engine): text objects (iw, aw, i", a", ip, ap
 
 // c16: feat(engine): repeat (.) and macro support
+
+// c17: feat(engine): undo/redo stack with branch support
