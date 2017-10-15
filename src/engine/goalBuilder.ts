@@ -566,3 +566,5 @@ export function findRemovedLine(before: string[], after: string[]): number {
 // commit-251: fix: streak day rollover at midnight
 
 // c19: feat(engine): GoalBuilder class with mark tracking
+
+// c20: feat(engine): cursor_position goal construction
