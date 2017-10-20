@@ -568,3 +568,5 @@ export function findRemovedLine(before: string[], after: string[]): number {
 // c19: feat(engine): GoalBuilder class with mark tracking
 
 // c20: feat(engine): cursor_position goal construction
+
+// c21: feat(engine): insert_text, delete_within_line goal
