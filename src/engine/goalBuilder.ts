@@ -570,3 +570,5 @@ export function findRemovedLine(before: string[], after: string[]): number {
 // c20: feat(engine): cursor_position goal construction
 
 // c21: feat(engine): insert_text, delete_within_line goal
+
+// c22: feat(engine): delete_line, open_line, visual_selec
