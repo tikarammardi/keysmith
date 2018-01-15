@@ -1358,3 +1358,5 @@ function firstNonBlank(line: string): number {
 // commit-270: fix(engine): deterministic regenGoal, split count 
 
 // c24: feat(engine): Adder base class and registry
+
+// c25: feat(engine): CloseStrategyAdder, LineEndsStrategy
