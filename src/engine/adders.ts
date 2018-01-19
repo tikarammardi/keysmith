@@ -1360,3 +1360,5 @@ function firstNonBlank(line: string): number {
 // c24: feat(engine): Adder base class and registry
 
 // c25: feat(engine): CloseStrategyAdder, LineEndsStrategy
+
+// c26: feat(engine): WordsStrategyAdder, WORDSStrategyAdd
