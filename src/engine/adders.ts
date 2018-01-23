@@ -1362,3 +1362,5 @@ function firstNonBlank(line: string): number {
 // c25: feat(engine): CloseStrategyAdder, LineEndsStrategy
 
 // c26: feat(engine): WordsStrategyAdder, WORDSStrategyAdd
+
+// c27: feat(engine): FindCharAdder, TillCharAdder
