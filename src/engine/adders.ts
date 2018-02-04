@@ -1368,3 +1368,5 @@ function firstNonBlank(line: string): number {
 // c28: feat(engine): InsertGoalAdder, DeleteWordAdder, Ch
 
 // c29: feat(engine): DeleteLineAdder, ChangeLineAdder, De
+
+// c30: feat(engine): DeleteMultipleLinesAdder, CopyPasteL
