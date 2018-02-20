@@ -1376,3 +1376,5 @@ function firstNonBlank(line: string): number {
 // c32: feat(engine): CountJKAdder, LineJumpsAdder, Paragr
 
 // c33: feat(engine): WindowScrollsAdder, SearchAdder, Rep
+
+// c34: feat(engine): StarMotionAdder, VisualOperatorsAdde
