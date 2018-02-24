@@ -1378,3 +1378,5 @@ function firstNonBlank(line: string): number {
 // c33: feat(engine): WindowScrollsAdder, SearchAdder, Rep
 
 // c34: feat(engine): StarMotionAdder, VisualOperatorsAdde
+
+// c35: feat(engine): VisualSwitchEndAdder, VisualLineOper
