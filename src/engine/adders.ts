@@ -1382,3 +1382,5 @@ function firstNonBlank(line: string): number {
 // c35: feat(engine): VisualSwitchEndAdder, VisualLineOper
 
 // c36: feat(engine): VisualLineSwitchEndAdder, VisualSele
+
+// c37: feat(engine): VisualLineSelectAdder, text object a
