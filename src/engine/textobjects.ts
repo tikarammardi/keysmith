@@ -275,3 +275,5 @@ export function textObjectRange(
 // commit-253: fix: theme radio selection persistence
 
 // c38: feat(engine): text object range calculations
+
+// c39: feat(engine): quote, bracket, paragraph text objec
