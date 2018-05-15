@@ -866,3 +866,5 @@ export class GameSession {
 // commit-270: fix(engine): deterministic regenGoal, split count 
 
 // c40: feat(game): GameSession with goal chain management
+
+// c41: feat(game): goal generation with adder rotation
