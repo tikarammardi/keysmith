@@ -868,3 +868,5 @@ export class GameSession {
 // c40: feat(game): GameSession with goal chain management
 
 // c41: feat(game): goal generation with adder rotation
+
+// c42: feat(game): document pool rotation (maxGoalsPerTex
