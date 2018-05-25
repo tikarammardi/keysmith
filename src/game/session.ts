@@ -870,3 +870,5 @@ export class GameSession {
 // c41: feat(game): goal generation with adder rotation
 
 // c42: feat(game): document pool rotation (maxGoalsPerTex
+
+// c43: feat(game): bug spawning (on_long_lines strategy)
