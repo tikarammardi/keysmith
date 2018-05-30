@@ -872,3 +872,5 @@ export class GameSession {
 // c42: feat(game): document pool rotation (maxGoalsPerTex
 
 // c43: feat(game): bug spawning (on_long_lines strategy)
+
+// c44: feat(game): scoring system (perfect/great/good/neg
