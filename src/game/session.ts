@@ -874,3 +874,5 @@ export class GameSession {
 // c43: feat(game): bug spawning (on_long_lines strategy)
 
 // c44: feat(game): scoring system (perfect/great/good/neg
+
+// c45: feat(game): goal status (completed/failed/must_und
