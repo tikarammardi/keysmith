@@ -876,3 +876,5 @@ export class GameSession {
 // c44: feat(game): scoring system (perfect/great/good/neg
 
 // c45: feat(game): goal status (completed/failed/must_und
+
+// c46: feat(game): applyGoalStart with cursor/mode restor
