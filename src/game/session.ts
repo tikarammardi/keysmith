@@ -878,3 +878,5 @@ export class GameSession {
 // c45: feat(game): goal status (completed/failed/must_und
 
 // c46: feat(game): applyGoalStart with cursor/mode restor
+
+// c47: feat(game): regenerateGoal on failure with determi
