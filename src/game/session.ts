@@ -880,3 +880,5 @@ export class GameSession {
 // c46: feat(game): applyGoalStart with cursor/mode restor
 
 // c47: feat(game): regenerateGoal on failure with determi
+
+// c48: feat(game): command-line cleanup on goal boundary
