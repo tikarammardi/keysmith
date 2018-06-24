@@ -882,3 +882,5 @@ export class GameSession {
 // c47: feat(game): regenerateGoal on failure with determi
 
 // c48: feat(game): command-line cleanup on goal boundary
+
+// c49: feat(game): keystroke recording (capped at 31)
