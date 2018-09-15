@@ -1,0 +1,499 @@
+[
+  {
+    "name": "Basic Vim",
+    "lessons": [
+      {
+        "slug": "intro-to-modes",
+        "keys": [
+          "modes"
+        ],
+        "label": "Intro to modes"
+      },
+      {
+        "slug": "basic-movement",
+        "keys": [
+          "h",
+          "j",
+          "k",
+          "l"
+        ],
+        "label": "Basic Movement"
+      },
+      {
+        "slug": "moving-with-words",
+        "keys": [
+          "w",
+          "e",
+          "b"
+        ],
+        "label": "Moving by Words"
+      },
+      {
+        "slug": "insert",
+        "keys": [
+          "i",
+          "a",
+          "esc"
+        ],
+        "label": "Insert Mode"
+      }
+    ]
+  },
+  {
+    "name": "Insert Like a Pro",
+    "lessons": [
+      {
+        "slug": "uppercase-commands",
+        "keys": [
+          "shift"
+        ],
+        "label": "Uppercase Commands"
+      },
+      {
+        "slug": "insert-at-line-ends",
+        "keys": [
+          "I",
+          "A",
+          "esc"
+        ],
+        "label": "Insert at Line Ends"
+      },
+      {
+        "slug": "open",
+        "keys": [
+          "o",
+          "O"
+        ],
+        "label": "Opening New Lines"
+      },
+      {
+        "slug": "small-edits",
+        "keys": [
+          "s",
+          "x",
+          "r"
+        ],
+        "label": "Making Small Edits"
+      }
+    ]
+  },
+  {
+    "name": "Essential Motions",
+    "lessons": [
+      {
+        "slug": "moving-by-upper-words",
+        "keys": [
+          "W",
+          "E",
+          "B"
+        ],
+        "label": "Moving by WORDs"
+      },
+      {
+        "slug": "moving-to-line-ends",
+        "keys": [
+          "0",
+          "_",
+          "$"
+        ],
+        "label": "Moving to Line Ends"
+      },
+      {
+        "slug": "find",
+        "keys": [
+          "f",
+          "F",
+          ";"
+        ],
+        "label": "Find Character"
+      },
+      {
+        "slug": "till",
+        "keys": [
+          "t",
+          "T",
+          ";"
+        ],
+        "label": "Till Character"
+      }
+    ]
+  },
+  {
+    "name": "Basic Operators",
+    "lessons": [
+      {
+        "slug": "intro-to-operators",
+        "keys": [
+          "operators"
+        ],
+        "label": "Intro to Operators"
+      },
+      {
+        "slug": "delete-words",
+        "keys": [
+          "d",
+          "w"
+        ],
+        "label": "Delete Words"
+      },
+      {
+        "slug": "change-word",
+        "keys": [
+          "c",
+          "w"
+        ],
+        "label": "Change Words"
+      },
+      {
+        "slug": "delete-lines",
+        "keys": [
+          "d",
+          "d",
+          "D"
+        ],
+        "label": "Delete Lines"
+      },
+      {
+        "slug": "delete-multiple-lines",
+        "keys": [
+          "d",
+          "j",
+          "k"
+        ],
+        "label": "Delete Multiple Lines"
+      },
+      {
+        "slug": "copy-paste-lines",
+        "keys": [
+          "y",
+          "p",
+          "P"
+        ],
+        "label": "Copy/Paste Lines"
+      }
+    ]
+  },
+  {
+    "name": "Advanced Vertical Movement",
+    "lessons": [
+      {
+        "slug": "relative-line-jumps",
+        "keys": [
+          "{n}",
+          "j",
+          "k"
+        ],
+        "label": "Relative Line Jumps"
+      },
+      {
+        "slug": "absolute-line-jumps",
+        "keys": [
+          "g",
+          "g",
+          "G"
+        ],
+        "label": "Absolute Line Jumps"
+      },
+      {
+        "slug": "paragraph-jumps",
+        "keys": [
+          "}",
+          "{"
+        ],
+        "label": "Paragraph Jumps"
+      },
+      {
+        "slug": "window-scrolls",
+        "keys": [
+          "Ctrl+u",
+          "Ctrl+d"
+        ],
+        "label": "Window Scrolls"
+      }
+    ]
+  },
+  {
+    "name": "Search",
+    "lessons": [
+      {
+        "slug": "search",
+        "keys": [
+          "/",
+          "?"
+        ],
+        "label": "Search"
+      },
+      {
+        "slug": "repeat-search",
+        "keys": [
+          "n",
+          "N"
+        ],
+        "label": "Repeat Search"
+      },
+      {
+        "slug": "quick-word-search",
+        "keys": [
+          "*",
+          "#"
+        ],
+        "label": "Quick Word Search"
+      },
+      {
+        "slug": "search-review",
+        "keys": [
+          "Review"
+        ],
+        "label": "Search Review"
+      }
+    ]
+  },
+  {
+    "name": "Text Objects - Bracket Pairs",
+    "lessons": [
+      {
+        "slug": "intro-to-text-objects",
+        "keys": [
+          "text objects"
+        ],
+        "label": "Intro to Text Objects"
+      },
+      {
+        "slug": "delete-inside-brackets",
+        "keys": [
+          "d",
+          "i",
+          "{"
+        ],
+        "label": "Delete Inside Brackets"
+      },
+      {
+        "slug": "delete-around-brackets",
+        "keys": [
+          "d",
+          "a",
+          "{"
+        ],
+        "label": "Delete Around Brackets"
+      },
+      {
+        "slug": "change-inside-brackets",
+        "keys": [
+          "c",
+          "i",
+          "{"
+        ],
+        "label": "Change Inside Brackets"
+      },
+      {
+        "slug": "change-around-brackets",
+        "keys": [
+          "c",
+          "a",
+          "{"
+        ],
+        "label": "Change Around Brackets"
+      },
+      {
+        "slug": "brackets-review",
+        "keys": [
+          "Review"
+        ],
+        "label": "Brackets Review"
+      }
+    ]
+  },
+  {
+    "name": "Text Objects - Quotes",
+    "lessons": [
+      {
+        "slug": "delete-inside-quotes",
+        "keys": [
+          "d",
+          "i",
+          "\""
+        ],
+        "label": "Delete Inside Quotes"
+      },
+      {
+        "slug": "delete-around-quotes",
+        "keys": [
+          "d",
+          "a",
+          "\""
+        ],
+        "label": "Delete Around Quotes"
+      },
+      {
+        "slug": "change-inside-quotes",
+        "keys": [
+          "c",
+          "i",
+          "\""
+        ],
+        "label": "Change Inside Quotes"
+      },
+      {
+        "slug": "change-around-quotes",
+        "keys": [
+          "c",
+          "a",
+          "\""
+        ],
+        "label": "Change Around Quotes"
+      },
+      {
+        "slug": "quotes-review",
+        "keys": [
+          "Review"
+        ],
+        "label": "Quotes Review"
+      }
+    ]
+  },
+  {
+    "name": "Text Objects - Words",
+    "lessons": [
+      {
+        "slug": "delete-inside-word",
+        "keys": [
+          "d",
+          "i",
+          "w"
+        ],
+        "label": "Delete Inside Word"
+      },
+      {
+        "slug": "delete-around-word",
+        "keys": [
+          "d",
+          "a",
+          "w"
+        ],
+        "label": "Delete Around Word"
+      },
+      {
+        "slug": "change-inside-word",
+        "keys": [
+          "c",
+          "i",
+          "w"
+        ],
+        "label": "Change Inside Word"
+      },
+      {
+        "slug": "words-review",
+        "keys": [
+          "Review"
+        ],
+        "label": "Words Review"
+      }
+    ]
+  },
+  {
+    "name": "Text Objects - Paragraphs",
+    "lessons": [
+      {
+        "slug": "delete-inside-paragraph",
+        "keys": [
+          "d",
+          "i",
+          "p"
+        ],
+        "label": "Delete Inside Paragraph"
+      },
+      {
+        "slug": "delete-around-paragraph",
+        "keys": [
+          "d",
+          "a",
+          "p"
+        ],
+        "label": "Delete Around Paragraph"
+      },
+      {
+        "slug": "change-inside-paragraph",
+        "keys": [
+          "c",
+          "i",
+          "p"
+        ],
+        "label": "Change Inside Paragraph"
+      },
+      {
+        "slug": "paragraphs-review",
+        "keys": [
+          "Review"
+        ],
+        "label": "Paragraphs Review"
+      }
+    ]
+  },
+  {
+    "name": "Text Objects - Mega Review",
+    "lessons": [
+      {
+        "slug": "text-objects-mega-review",
+        "keys": [
+          "Mega Review"
+        ],
+        "label": "Text Objects Mega Review"
+      }
+    ]
+  },
+  {
+    "name": "Visual Mode",
+    "lessons": [
+      {
+        "slug": "intro-to-visual-mode",
+        "keys": [
+          "v",
+          "esc"
+        ],
+        "label": "Intro to Visual Mode"
+      },
+      {
+        "slug": "visual-mode-operators",
+        "keys": [
+          "d",
+          "c",
+          "y"
+        ],
+        "label": "Visual Mode Operators"
+      },
+      {
+        "slug": "visual-mode-switch-end",
+        "keys": [
+          "v",
+          "o"
+        ],
+        "label": "Switch Selection Ends"
+      },
+      {
+        "slug": "visual-line-mode",
+        "keys": [
+          "V",
+          "esc"
+        ],
+        "label": "Visual Line Mode"
+      },
+      {
+        "slug": "visual-line-switch-end",
+        "keys": [
+          "V",
+          "o"
+        ],
+        "label": "Switch Visual Line Ends"
+      },
+      {
+        "slug": "visual-line-operators",
+        "keys": [
+          "V",
+          "d",
+          "y"
+        ],
+        "label": "Visual Line Operators"
+      }
+    ]
+  }
+]
