@@ -1,0 +1,340 @@
+[
+  {
+    "id": "morning-playlist",
+    "brackets": false,
+    "text": "const title = \"Morning mix\";\nconst tracks = [intro, sunrise, home];\nconst refresh = auto ? true : false;\nconst volume = 24;\n\n// Start with a comfortable volume.\nplayTrack(sunrise, volume);\nconst status = \"Playing next track\";\nshowMessage(status);\n",
+    "lang": "js"
+  },
+  {
+    "id": "shopping-cart",
+    "brackets": false,
+    "text": "const basket = [bread, apples, tea];\n\nconst subtotal = 28;\nconst delivery = 4;\nconst total = subtotal + delivery;\n\nformatPrice(total, currency);\nshowCheckout(basket, total);\n",
+    "lang": "js"
+  },
+  {
+    "id": "weather-report",
+    "brackets": false,
+    "text": "const city = \"Portland\";\nconst temperature = 18;\nconst conditions = \"Cloudy with sunshine\";\nconst forecast = [today, tomorrow];\n\n// Summarize the day before showing the forecast.\nformatWeather(city, temperature);\nrenderForecast(forecast, conditions);\n",
+    "lang": "js"
+  },
+  {
+    "id": "image-preview",
+    "brackets": false,
+    "text": "const width = 640;\nconst height = 480;\nconst caption = \"A quiet mountain lake\";\nconst image = { width: 640, height: 480 };\n\nresizeImage(source, width, height);\nshowPreview(image, caption);\n",
+    "lang": "js"
+  },
+  {
+    "id": "reading-list",
+    "brackets": false,
+    "text": "const shelves = [fiction, history, science];\nconst title = \"The Long Way Home\";\nconst pages = 240;\nconst progress = 80;\n\n// Pick up where the reader left off.\nsaveBookmark(title, progress);\nshowReadingList(shelves, pages);\n",
+    "lang": "js"
+  },
+  {
+    "id": "train-journey",
+    "brackets": false,
+    "text": "const stops = [central, riverside, airport];\nconst departure = \"08:45\";\nconst platform = 3;\nconst ticket = { seat: 12, coach: 2 };\n\nreserveSeat(ticket, departure);\nannounceTrain(platform, stops);\n",
+    "lang": "js"
+  },
+  {
+    "id": "request-cache",
+    "brackets": true,
+    "text": "type Response = Promise<Payload>;\nconst pending = [];\nconst headers = { accept: \"json\", retries: 2 };\nconst keys = [profile, settings, messages];\nfetchRecord(endpoint, headers);\n\n// Keep frequently used records nearby.\nconst cached = [\n  profile,\n  settings\n];\nstoreRecords(\n  cache,\n  cached\n);\n",
+    "lang": "js"
+  },
+  {
+    "id": "work-queue",
+    "brackets": true,
+    "text": "type Queue = Array<Job>;\nconst pending = [email, report, backup];\nconst overrides = {};\nconst worker = { concurrency: 2, paused: false };\nstartWorker(queue, worker);\n\n// Give failed jobs another chance.\nconst retry = {\n  attempts: 3,\n  delay: 500\n};\nreschedule(\n  backup,\n  retry\n);\n",
+    "lang": "js"
+  },
+  {
+    "id": "map-markers",
+    "brackets": true,
+    "text": "type Markers = Array<Marker>;\nconst center = { latitude: 45, longitude: 12 };\nconst layers = [streets, parks, transit];\nmoveCamera(center, zoom);\n\n// Show just the nearby landmarks.\nonReady();\nconst visible = [\n  station,\n  museum\n];\nplaceMarkers(\n  map,\n  visible\n);\n",
+    "lang": "js"
+  },
+  {
+    "id": "theme-palette",
+    "brackets": true,
+    "text": "type Palette = Readonly<Colors>;\ntype Pending = Queue<\n>;\nconst spacing = [4, 8, 16, 24];\nconst theme = { contrast: 2, rounded: true };\napplyTheme(theme, palette);\n\n// A small set of highlight colors.\nconst accents = {\n  primary: \"teal\",\n  secondary: \"amber\"\n};\ntype Preview = Promise<\n  Theme\n>;\n",
+    "lang": "js"
+  },
+  {
+    "id": "scoreboard",
+    "brackets": true,
+    "text": "type Scores = Array<Score>;\nconst teams = [falcons, otters, foxes];\nconst pending = [\n];\nconst match = { round: 3, points: 12 };\nupdateScore(team, points);\n\n// Two teams advance to the final.\nconst finalists = [\n  falcons,\n  otters\n];\ntype Standings = Promise<\n  Ranking\n>;\n",
+    "lang": "js"
+  },
+  {
+    "id": "photo-export",
+    "brackets": true,
+    "text": "type Photos = Array<Photo>;\nconst sizes = [320, 640, 1280];\nconst exportOptions = { quality: 80, format: \"webp\" };\nexportPhoto(source, exportOptions);\n\n// Fit the image to the preview area.\nconst overrides = {};\nconst crop = {\n  width: 640,\n  height: 480\n};\nwriteImage(\n  destination,\n  crop\n);\n",
+    "lang": "js"
+  },
+  {
+    "id": "notification-copy",
+    "brackets": true,
+    "quotes": true,
+    "text": "type Notice = Promise<Message>;\nonReady();\nconst placeholder = \"\";\nconst heading = \"All caught up\";\nconst action = 'View messages';\nconst channel = `inbox`;\n\n// Keep the notification brief.\nconst options = { timeout: 3000, quiet: true };\nconst recipients = [owner, reviewer];\nshowNotice(heading, action);\nsendNotice(\n  recipients,\n  options\n);\n",
+    "lang": "js"
+  },
+  {
+    "id": "file-labels",
+    "brackets": true,
+    "quotes": true,
+    "text": "type Files = Array<Document>;\nconst folder = 'project-notes';\ntype Pending = Queue<>;\nconst placeholder = '';\nconst label = \"Recent documents\";\nconst suffix = `draft`;\n\n// Show the newest files first.\nconst sorting = { newest: true, limit: 8 };\nconst pinned = [readme, summary];\nlistFiles(folder, sorting);\nrenderFiles(\n  pinned,\n  label\n);\n",
+    "lang": "js"
+  },
+  {
+    "id": "search-labels",
+    "brackets": true,
+    "quotes": true,
+    "text": "type Results = Promise<Matches>;\nconst prompt = `Search articles`;\nconst emptyMessage = 'No matches yet';\nconst pending = [];\nconst placeholder = ``;\nconst category = \"Guides\";\n\n// Start with a focused search.\nconst options = { limit: 12, exact: false };\nconst sources = [handbook, journal];\nsearchArticles(category, options);\nshowResults(\n  sources,\n  emptyMessage\n);\n",
+    "lang": "js"
+  },
+  {
+    "id": "retry-delays",
+    "style": "numeric-list",
+    "brackets": true,
+    "quotes": true,
+    "openLines": true,
+    "text": "type Delays = Array<number>;\nconst placeholder = \"\";\nconst overrides = {\n};\nconst label = 'Retry delays';\n\n// Give the service time to recover.\nconst delays = [\n  100,\n  250,\n  500,\n  1000,\n];\nconst options = { jitter: true };\nscheduleRetries(label, delays, options);\n",
+    "lang": "js"
+  },
+  {
+    "id": "chart-bands",
+    "style": "numeric-list",
+    "brackets": true,
+    "quotes": true,
+    "openLines": true,
+    "text": "type Bands = Array<number>;\nconst title = \"Response times\";\n\n// Keep the scale easy to read.\nconst placeholder = '';\nonReady(\n);\nconst bands = [\n  200,\n  400,\n  800,\n  1600,\n];\nconst options = { stacked: false };\ndrawChart(title, bands, options);\n",
+    "lang": "js"
+  },
+  {
+    "id": "spacing-scale",
+    "style": "numeric-list",
+    "brackets": true,
+    "quotes": true,
+    "openLines": true,
+    "text": "type Sizes = Array<number>;\nconst name = 'Layout spacing';\n\n// Shared spacing for the page.\nconst sizes = [\n  0.25,\n  0.5,\n  1.5,\n  2.5,\n];\nconst placeholder = ``;\ntype Pending = Queue<>;\nconst options = { unit: 'rem' };\ncreateScale(name, sizes, options);\n",
+    "lang": "js"
+  },
+  {
+    "id": "pet-names",
+    "style": "string-list",
+    "brackets": true,
+    "quotes": true,
+    "openLines": true,
+    "text": "type Pets = Array<string>;\n// Names shown on the adoption page.\nconst pending = [];\nconst placeholder = \"\";\nconst pets = [\n  'fox',\n  'owl',\n  'cat',\n  'dog',\n];\nconst card = { compact: true };\nshowPets(pets, card);\n",
+    "lang": "js"
+  },
+  {
+    "id": "request-methods",
+    "style": "arguments",
+    "brackets": true,
+    "quotes": true,
+    "openLines": true,
+    "text": "type Methods = Array<string>;\nconst placeholder = '';\nconst overrides = {};\nconst route = { path: '/api' };\n\n// Keep the supported verbs explicit.\nallowMethods(\n  route,\n  'GET',\n  'PUT',\n  'DEL',\n  'HEAD'\n);\n",
+    "lang": "js"
+  },
+  {
+    "id": "frame-bounds",
+    "style": "object",
+    "brackets": true,
+    "quotes": true,
+    "openLines": true,
+    "text": "type Bounds = Record<string, number>;\nconst placeholder = ``;\nconst axes = ['x', 'y'];\n\n// Position and size of the preview.\nonReady();\nconst frame = {\n  x: 1,\n  y: 2,\n  w: 80,\n  h: 40,\n};\ndrawFrame(frame, axes);\n",
+    "lang": "js"
+  },
+  {
+    "id": "task-lifecycle",
+    "style": "function",
+    "brackets": true,
+    "quotes": true,
+    "openLines": true,
+    "text": "type Task = Promise<void>;\ntype Pending = Queue<>;\nconst tags = ['task', 'ready'];\nconst placeholder = \"\";\nconst options = { quiet: true };\n\n// Keep each lifecycle step visible.\nfunction processTask() {\n  log();\n  run();\n  end();\n  pop();\n}\nregisterTask(processTask, tags, options);\n",
+    "lang": "js"
+  },
+  {
+    "id": "vector-imports",
+    "style": "imports",
+    "brackets": true,
+    "quotes": true,
+    "openLines": true,
+    "text": "import {\n  add,\n  sub,\n  dot,\n  norm,\n} from './vectors';\n\ntype Vector = Array<number>;\nconst placeholder = '';\nconst pending = [];\nconst origin = [0, 0];\nconst options = { rounded: true };\nrenderVector(add(origin, offset), options);\n",
+    "lang": "js"
+  },
+  {
+    "id": "menu-labels",
+    "style": "string-list",
+    "brackets": true,
+    "quotes": true,
+    "openLines": true,
+    "text": "type Menu = Array<string>;\nconst style = { compact: false };\nconst placeholder = ``;\nconst overrides = {};\nconst actions = [\n  \"New\",\n  \"Run\",\n  \"Log\",\n  \"End\",\n];\n\n// Keep labels short in the toolbar.\nrenderMenu(actions, style);\n",
+    "lang": "js"
+  },
+  {
+    "id": "axis-imports",
+    "style": "imports",
+    "brackets": true,
+    "quotes": true,
+    "openLines": true,
+    "text": "import {\n  x,\n  y,\n  z,\n  w,\n} from './axes';\ntype Axes = Array<number>;\nonReady();\nconst placeholder = \"\";\nconst origin = [0, 0];\nconst options = { unit: 'px' };\nplotAxes(origin, options);\n",
+    "lang": "js"
+  },
+  {
+    "id": "point-fields",
+    "style": "object",
+    "brackets": true,
+    "quotes": true,
+    "openLines": true,
+    "text": "type Point = Array<number>;\nconst labels = ['x', 'y'];\n// Use the current coordinates.\ntype Pending = Queue<>;\nconst placeholder = '';\nconst point = {\n  x,\n  y,\n  z,\n  w,\n};\ndrawPoint(point, labels);\n",
+    "lang": "js"
+  },
+  {
+    "id": "tiny-labels",
+    "style": "string-list",
+    "brackets": true,
+    "quotes": true,
+    "openLines": true,
+    "text": "type Labels = Array<string>;\nconst placeholder = ``;\nconst options = { title: 'Axes' };\n// Short labels fit beside each tick.\nconst pending = [];\nconst labels = [\n  '',\n  'x',\n  'y',\n  'z',\n  ''\n];\ndrawLabels(labels, options);\n",
+    "lang": "js"
+  },
+  {
+    "id": "bit-pattern",
+    "style": "arguments",
+    "brackets": true,
+    "quotes": true,
+    "openLines": true,
+    "text": "type Bits = Array<number>;\nconst overrides = {};\nconst tags = ['status'];\nconst placeholder = \"\";\nconst options = { invert: false };\n// Send a compact status pattern.\nsendBits(\n  0,\n  1,\n  0,\n  1,\n  0\n);\nshowStatus(tags, options);\n",
+    "lang": "js"
+  },
+  {
+    "id": "queue-paragraphs",
+    "brackets": false,
+    "paragraphs": true,
+    "text": "const queue = [first, second];\nconst limit = 3;\n\n\ntick();\n\nconst ready = queue.slice(0, limit);\nshowQueue(ready);\n",
+    "lang": "js"
+  },
+  {
+    "id": "cache-paragraphs",
+    "brackets": false,
+    "paragraphs": true,
+    "text": "const cache = loadCache();\nconst entries = cache.entries();\n\n\nflush();\n\nconst count = entries.length;\nshowCount(count);\n",
+    "lang": "js"
+  },
+  {
+    "id": "screen-paragraphs",
+    "brackets": false,
+    "paragraphs": true,
+    "text": "const theme = loadTheme();\nsetTheme(theme);\n\n\nrender();\n\nconst status = readStatus();\nshowStatus(status);\n",
+    "lang": "js"
+  },
+  {
+    "id": "user-search",
+    "brackets": false,
+    "search": true,
+    "text": "const user = loadUser();\nconst name = user.name;\n\nshowName(name);\ncheckAccess(user);\n\nconst status = user.active;\nshowStatus(status);\nsaveUser(user);\n",
+    "lang": "js"
+  },
+  {
+    "id": "result-search",
+    "brackets": false,
+    "search": true,
+    "text": "const result = runQuery();\nconst count = result.length;\n\nshowCount(count);\nvalidateResult(result);\n\nconst first = result.at(0);\nshowEntry(first);\ncacheResult(result);\n",
+    "lang": "js"
+  },
+  {
+    "id": "config-search",
+    "brackets": false,
+    "search": true,
+    "text": "const config = loadConfig();\nconst theme = config.theme;\n\napplyTheme(theme);\nvalidateConfig(config);\n\nconst locale = config.locale;\nsetLocale(locale);\nsaveConfig(config);\n",
+    "lang": "js"
+  },
+  {
+    "id": "playlist-search",
+    "brackets": false,
+    "search": true,
+    "text": "function playNext(track) {\n  const title = track.title;\n  showTitle(title);\n\n  if (track.muted) {\n    skipTrack(track);\n  } else {\n    setVolume(track.volume);\n    playAudio(track);\n  }\n}\n",
+    "lang": "js"
+  },
+  {
+    "id": "upload-search",
+    "brackets": false,
+    "search": true,
+    "text": "async function uploadFile(file) {\n  const size = file.size;\n  showProgress(size);\n\n  const checksum = hashFile(file);\n  await sendFile(file, checksum);\n\n  markUploaded(file);\n  showPreview(file);\n}\n",
+    "lang": "js"
+  },
+  {
+    "id": "order-search",
+    "brackets": false,
+    "search": true,
+    "text": "const order = readOrder();\nconst receipt = {\n  number: order.id,\n  customer: order.customer,\n  total: order.total\n};\n\nprintReceipt(receipt);\nchargeCard(order);\narchiveOrder(order);\n",
+    "lang": "js"
+  },
+  {
+    "id": "canvas-search",
+    "brackets": false,
+    "search": true,
+    "text": "function drawScene(canvas) {\n  clearCanvas(canvas);\n  const width = canvas.width;\n  const height = canvas.height;\n\n  drawGrid(canvas, width, height);\n  drawMarkers(canvas);\n\n  saveImage(canvas);\n}\n",
+    "lang": "js"
+  },
+  {
+    "id": "message-search",
+    "brackets": false,
+    "search": true,
+    "text": "for (const message of inbox) {\n  if (message.read) {\n    archiveMessage(message);\n    continue;\n  }\n\n  const sender = message.sender;\n  showSender(sender);\n  displayMessage(message);\n}\n",
+    "lang": "js"
+  },
+  {
+    "id": "route-search",
+    "brackets": false,
+    "search": true,
+    "text": "const route = findRoute(destination);\nconst distance = route.distance;\n\nshowDistance(distance);\ndrawPath(route.points);\n\nif (route.closed) {\n  suggestDetour(route);\n} else {\n  startNavigation(route);\n}\n",
+    "lang": "js"
+  },
+  {
+    "id": "sensor-search",
+    "brackets": false,
+    "search": true,
+    "text": "function readSensor(sensor) {\n  const value = sensor.read();\n  const unit = sensor.unit;\n\n  logReading(sensor, value);\n  showReading(value, unit);\n\n  if (value > sensor.limit) {\n    raiseAlert(sensor);\n  }\n}\n",
+    "lang": "js"
+  },
+  {
+    "id": "cache-entry-search",
+    "brackets": false,
+    "search": true,
+    "text": "const entry = cache.get(key);\nconst expires = entry.expires;\n\nif (entry.stale) {\n  refreshEntry(entry);\n} else {\n  touchEntry(entry);\n}\n\nshowExpiry(expires);\nrenderEntry(entry);\n",
+    "lang": "js"
+  },
+  {
+    "id": "go-service",
+    "brackets": true,
+    "lang": "go",
+    "text": "// orderapi serves the v1 order endpoints.\n\nfmt.Println(\"exact match?\", ok)\ntype Order struct {\n\tID        string    `json:\"id\"`\n\tUser      string    `json:\"user\"`\n\tTotal     int       `json:\"total_cents\"`\n\tStatus    string    `json:\"status\"`\n\tCreatedAt time.Time `json:\"created_at\"`\n}\n\nfunc (s *Server) listOrders(w http.ResponseWriter, r *http.Request) {\n\tif s.cache == nil {\n\t\ts.cache = loadOrders(s.db)\n\t}\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tjson.NewEncoder(w).Encode(s.cache)\n}\n\nfunc loadOrders(db *sql.DB) map[string]Order {\n\trows, err := db.Query(\"SELECT id, user FROM orders\")\n\tif err != nil {\n\t\treturn nil\n\t}\n\torders := map[string]Order{}\n\tfor rows.Next() {\n\t\tvar o Order\n\t\trows.Scan(&o.ID, &o.User, &o.Total)\n\t\torders[o.ID] = o\n\t}\n\treturn orders\n}\n"
+  },
+  {
+    "id": "ts-endpoint",
+    "brackets": true,
+    "lang": "ts",
+    "text": "// PATCH /v1/users/:id - update a user profile.\n\ntype Query = { page?: number; q?: string };\nimport { Router, type Request } from \"express\";\n\nconst router = Router();\n\nrouter.patch(\"/users/:id\", async (req: Request, res) => {\n  const { id } = req.params;\n  const { name, email } = req.body as UpdateInput;\n\n  if (!name && !email) {\n    return res.status(400).json({ error: \"nothing to update\" });\n  }\n\n  const user = await updateUser(id, { name, email });\n  if (!user) {\n    return res.status(404).json({ error: \"user not found\" });\n  }\n\n  res.json({ ok: true, user });\n});\n\nexport default router;\n"
+  },
+  {
+    "id": "sql-migration",
+    "brackets": true,
+    "lang": "sql",
+    "text": "-- 0042_add_velocity_index.sql\n-- the velocity report waits on this index\n\nCREATE TABLE IF NOT EXISTS deploys (\n  id          BIGSERIAL PRIMARY KEY,\n  service     VARCHAR NOT NULL,\n  env         VARCHAR NOT NULL DEFAULT \"staging\",\n  status      VARCHAR NOT NULL CHECK (status IN (\"ok\", \"hotfix\")),\n  deployed_at TIMESTAMPTZ NOT NULL DEFAULT now()\n);\n\nCREATE INDEX idx_deploys_service ON deploys (service, deployed_at);\n\nSELECT service\nFROM deploys\nWHERE env = \"prod\"\n  AND status = \"ok\"\n  AND deployed_at > now() - INTERVAL \"30 days\"\nORDER BY deployed_at DESC\nLIMIT 20;\n"
+  },
+  {
+    "id": "python-cli",
+    "brackets": true,
+    "lang": "python",
+    "text": "#!/usr/bin/env python3\n\"\"\"reap stale job keys from the edge cache.\"\"\"\nanswer = input(\"play again? (y/n) \")\n\nimport argparse\n\n\ndef find_stale(buckets, older_than):\n    out = []\n    for name, entry in buckets.items():\n        if datetime.now() - entry[\"ts\"] > timedelta(hours=older_than):\n            out.append(entry)\n    return out\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"reap stale keys\")\n    args = parser.parse_args()\n    jobs = Buckets.from_env()\n    stale = find_stale(jobs, args.hours)\n    print(f\"reaping {len(stale)} of {len(jobs)}\")\n    jobs.drop([s.name for s in stale])\n"
+  },
+  {
+    "id": "yaml-pipeline",
+    "brackets": false,
+    "lang": "yaml",
+    "text": "name: deploy-api\non:\n  push:\n    branches: [ main ]\n\nenv:\n  REGISTRY: registry.internal/api\n\njobs:\n  build:\n    runs-on: self-hosted\n    steps:\n      - uses: actions/checkout@v4\n\n      - name: build image\n        run: ./scripts/build.sh api \"${GITHUB_SHA::7}\"\n\n      - name: push image\n        run: ./scripts/push.sh api \"${GITHUB_SHA::7}\"\n\n  deploy:\n    needs: build\n    strategy:\n      matrix:\n        env: [ staging, prod ]\n    steps:\n      - name: rolling deploy\n        run: ./scripts/deploy.sh api \"${{ matrix.env }}\"\n"
+  }
+]
