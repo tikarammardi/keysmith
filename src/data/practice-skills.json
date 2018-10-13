@@ -1,0 +1,217 @@
+[
+ {
+  "id": "upper-word-movement",
+  "name": "Move by WORDs",
+  "commands": "W E B"
+ },
+ {
+  "id": "line-ends",
+  "name": "Move to line ends",
+  "commands": "0 _ $"
+ },
+ {
+  "id": "relative-line-jumps",
+  "name": "Relative line jumps",
+  "commands": "3j 3k"
+ },
+ {
+  "id": "absolute-line-jumps",
+  "name": "Absolute line jumps",
+  "commands": "gg G"
+ },
+ {
+  "id": "paragraph-jumps",
+  "name": "Paragraph jumps",
+  "commands": "{ }"
+ },
+ {
+  "id": "window-scrolls",
+  "name": "Window scrolls",
+  "commands": "Ctrl+u Ctrl+d"
+ },
+ {
+  "id": "till-character",
+  "name": "Till a character",
+  "commands": "t T ;"
+ },
+ {
+  "id": "search",
+  "name": "Search forward and backward",
+  "commands": "/ ?"
+ },
+ {
+  "id": "repeat-search",
+  "name": "Repeat a search",
+  "commands": "n N"
+ },
+ {
+  "id": "quick-word-search",
+  "name": "Search the current word",
+  "commands": "* #"
+ },
+ {
+  "id": "delete-multiple-lines",
+  "name": "Delete multiple lines",
+  "commands": "dj dk"
+ },
+ {
+  "id": "copy-paste-lines",
+  "name": "Copy and paste lines",
+  "commands": "yy p P"
+ },
+ {
+  "id": "delete-inside-word",
+  "name": "Delete inside word",
+  "commands": "diw"
+ },
+ {
+  "id": "delete-inside-upper-word",
+  "name": "Delete inside WORD",
+  "commands": "diW"
+ },
+ {
+  "id": "delete-around-word",
+  "name": "Delete around word",
+  "commands": "daw"
+ },
+ {
+  "id": "change-inside-word",
+  "name": "Change inside word",
+  "commands": "ciw"
+ },
+ {
+  "id": "delete-inside-paragraph",
+  "name": "Delete inside paragraph",
+  "commands": "dip"
+ },
+ {
+  "id": "delete-around-paragraph",
+  "name": "Delete around paragraph",
+  "commands": "dap"
+ },
+ {
+  "id": "change-inside-paragraph",
+  "name": "Change inside paragraph",
+  "commands": "cip"
+ },
+ {
+  "id": "delete-around-quotes",
+  "name": "Delete around quotes",
+  "commands": "da\\\" da' da`"
+ },
+ {
+  "id": "change-inside-quotes",
+  "name": "Change inside quotes",
+  "commands": "ci\\\" ci' ci`"
+ },
+ {
+  "id": "change-around-quotes",
+  "name": "Change around quotes",
+  "commands": "ca\\\" ca' ca`"
+ },
+ {
+  "id": "delete-around-brackets",
+  "name": "Delete around brackets",
+  "commands": "da( da[ da{ da<"
+ },
+ {
+  "id": "change-around-brackets",
+  "name": "Change around brackets",
+  "commands": "ca( ca[ ca{ ca<"
+ },
+ {
+  "id": "visual-mode",
+  "name": "Visual mode",
+  "commands": "v Esc"
+ },
+ {
+  "id": "visual-operators",
+  "name": "Visual operators",
+  "commands": "v d c y"
+ },
+ {
+  "id": "visual-switch-end",
+  "name": "Visual switch end",
+  "commands": "v o"
+ },
+ {
+  "id": "visual-line-mode",
+  "name": "Visual line mode",
+  "commands": "V Esc"
+ },
+ {
+  "id": "visual-line-operators",
+  "name": "Visual line operators",
+  "commands": "V d y"
+ },
+ {
+  "id": "visual-line-switch-end",
+  "name": "Visual line switch end",
+  "commands": "V o"
+ },
+ {
+  "id": "insert-mode",
+  "name": "Insert and append",
+  "commands": "i a Esc"
+ },
+ {
+  "id": "insert-at-line-ends",
+  "name": "Insert at line ends",
+  "commands": "I A"
+ },
+ {
+  "id": "open-lines",
+  "name": "Open lines",
+  "commands": "o O"
+ },
+ {
+  "id": "delete-words",
+  "name": "Delete words",
+  "commands": "dw de"
+ },
+ {
+  "id": "change-words",
+  "name": "Change words",
+  "commands": "cw ce"
+ },
+ {
+  "id": "line-edits",
+  "name": "Line edits",
+  "commands": "dd cc D C"
+ },
+ {
+  "id": "small-edits",
+  "name": "Small edits",
+  "commands": "x r s"
+ },
+ {
+  "id": "basic-movement",
+  "name": "Basic movement",
+  "commands": "h j k l"
+ },
+ {
+  "id": "word-movement",
+  "name": "Word movement",
+  "commands": "w b e"
+ },
+ {
+  "id": "find-character",
+  "name": "Find a character",
+  "commands": "f F"
+ },
+ {
+  "id": "delete-inside-quotes",
+  "name": "Delete inside quotes",
+  "commands": "di\\\" di' di`"
+ },
+ {
+  "id": "delete-inside-brackets",
+  "name": "Delete inside brackets",
+  "commands": "di( di[ di{ di<"
+ },
+ {
+  "id": "change-inside-brackets",
+  "name": "Change inside brackets",
+  "commands": "ci( ci[ ci{ ci<"
+ }
+]
