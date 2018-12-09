@@ -1,0 +1,2789 @@
+{
+ "basic-movement": {
+  "title": "Basic Movement",
+  "blocks": [
+   {
+    "type": "h1",
+    "blocks": [
+     "Basic Movement"
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "While in normal mode you have access to many powerful motions to help you navigate through code."
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "Let's start by learning the basics. Use the ",
+     {
+      "inline": "kbd",
+      "text": "hjkl"
+     },
+     " keys as indicated below to move one character in any direction."
+    ]
+   },
+   {
+    "type": "component",
+    "name": "BasicMovementKeysExample"
+   },
+   {
+    "type": "h2",
+    "blocks": [
+     "Now it's your turn!"
+    ]
+   },
+   {
+    "type": "ol",
+    "items": [
+     {
+      "blocks": [
+       "Try moving your cursor to the",
+       " ",
+       {
+        "inline": "span",
+        "text": "green target:",
+        "className": "font-bold text-emerald-400"
+       },
+       " ",
+       {
+        "inline": "span",
+        "text": " ",
+        "className": "-mx-[2px] -my-[2px] border-2 border-emerald-400"
+       },
+       " "
+      ]
+     },
+     {
+      "blocks": [
+       "Make sure that you are using the ",
+       {
+        "inline": "strong",
+        "text": "correct fingers!"
+       },
+       " ",
+       "(see above diagram)"
+      ]
+     },
+     {
+      "blocks": [
+       "See how fast you can complete ",
+       {
+        "inline": "strong",
+        "text": "15 targets"
+       },
+       "."
+      ]
+     }
+    ]
+   },
+   {
+    "type": "raw",
+    "node": {
+     "tag": "div",
+     "className": "space-y-14",
+     "children": [
+      {
+       "rawComponent": "Playground"
+      },
+      {
+       "tag": "div",
+       "className": "prose-sm prose max-w-[75ch] font-medium sm:prose-base",
+       "children": [
+        {
+         "tag": "h2",
+         "className": "font-sans font-semibold text-fg",
+         "children": [
+          {
+           "inline": "a",
+           "text": "#",
+           "href": "#why-not-use-arrow-keys"
+          },
+          "Why not use the arrow keys?"
+         ]
+        },
+        {
+         "tag": "p",
+         "children": [
+          "Vim is about ",
+          {
+           "inline": "strong",
+           "text": "efficiency"
+          },
+          ", which means staying as close as possible to the home row keys."
+         ]
+        },
+        {
+         "tag": "p",
+         "children": "The arrow keys are intuitive, but using them requires you to move your right hand completely away from the home row keys. This is inefficient."
+        },
+        {
+         "tag": "h2",
+         "className": "font-sans font-semibold text-fg",
+         "children": [
+          {
+           "inline": "a",
+           "text": "#",
+           "href": "#where-to-rest-fingers"
+          },
+          "Where should I rest my fingers?"
+         ]
+        },
+        {
+         "tag": "p",
+         "children": [
+          "You should rest with your fingers on the home row keys, even though this makes your right index finger responsible for hitting both",
+          " ",
+          {
+           "inline": "kbd",
+           "text": "h"
+          },
+          " and",
+          " ",
+          {
+           "inline": "kbd",
+           "text": "j"
+          },
+          " keys."
+         ]
+        },
+        {
+         "tag": "ul",
+         "children": [
+          {
+           "tag": "li",
+           "children": [
+            "Your right hand fingers should rest on",
+            " ",
+            {
+             "tag": "span",
+             "className": "space-x-1",
+             "children": [
+              {
+               "inline": "kbd",
+               "text": "j"
+              },
+              {
+               "inline": "kbd",
+               "text": "k"
+              },
+              {
+               "inline": "kbd",
+               "text": "l"
+              },
+              {
+               "inline": "kbd",
+               "text": ";"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "li",
+           "children": [
+            "Your left  hand fingers should rest on",
+            " ",
+            {
+             "tag": "span",
+             "className": "space-x-1",
+             "children": [
+              {
+               "inline": "kbd",
+               "text": "a"
+              },
+              {
+               "inline": "kbd",
+               "text": "s"
+              },
+              {
+               "inline": "kbd",
+               "text": "d"
+              },
+              {
+               "inline": "kbd",
+               "text": "f"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "playground": {
+   "challenge": {
+    "id": "basic-movement",
+    "version": "0.0.1",
+    "text": "// Welcome to this interactive Vim Playground!\n// Try moving your cursor to the green target\nfunction setGreeting(greeting: string) {\n  const element = document.getElementById('greeting');\n  element.innerText = greeting;\n}\n\nsetGreeting('Hello World!');\n",
+    "goalsToComplete": 15,
+    "targetSecondsToComplete": 20,
+    "nextGoalStrategy": "close",
+    "motionsOnly": true,
+    "parTimePerKeystroke": 250
+   },
+   "miniGame": {
+    "id": "basic-movement-minigame",
+    "version": "0.0.1",
+    "text": "// Welcome to this interactive Vim Playground!\n// Try moving your cursor to the green target\nfunction setGreeting(greeting: string) {\n  const element = document.getElementById('greeting');\n  element.innerText = greeting;\n}\n\nsetGreeting('Hello World!');\n",
+    "goalsToComplete": 15,
+    "targetSecondsToComplete": 25,
+    "nextGoalStrategy": "close",
+    "spawnBugsStrategy": "on_long_lines",
+    "motionsOnly": true
+   }
+  }
+ },
+ "find": {
+  "title": "Find Motion",
+  "blocks": [
+   {
+    "type": "h1",
+    "blocks": [
+     "Find Motion"
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "Use the find motions to quickly jump to a specific character within a line."
+    ]
+   },
+   {
+    "type": "keyExample",
+    "char": "f",
+    "label": [
+     {
+      "inline": "span",
+      "text": "move forward to the next occurrence of {char} within the line."
+     }
+    ],
+    "exampleCode": "const { username, userId } = useSelector(selectUser);",
+    "keysToApply": [
+     "f",
+     "("
+    ],
+    "chars": [
+     "f",
+     "char"
+    ]
+   },
+   {
+    "type": "keyExample",
+    "char": "F",
+    "label": [
+     {
+      "inline": "span",
+      "text": "move backward to the previous occurrence of  {char} within the line."
+     }
+    ],
+    "exampleCode": "const { username, userId } = useSelector(selectUser);",
+    "keysToApply": [
+     "F",
+     ","
+    ],
+    "chars": [
+     "F",
+     "char"
+    ],
+    "keysToApplyBeforeExample": [
+     "$"
+    ]
+   },
+   {
+    "type": "keyExample",
+    "char": ";",
+    "label": [
+     {
+      "inline": "span",
+      "text": "repeat the last find motion."
+     }
+    ],
+    "exampleCode": "const s = getHighScore({ user: 'id123:456' });",
+    "keysToApply": [
+     "f",
+     ":",
+     ";"
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     {
+      "inline": "strong",
+      "text": "Note:"
+     },
+     " The find motions can ",
+     {
+      "inline": "strong",
+      "text": "only"
+     },
+     " be used to navigate to characters ",
+     {
+      "inline": "span",
+      "text": "within the current line",
+      "className": "italic"
+     },
+     ". If no matching character is found in the current line, the cursor will not move."
+    ]
+   },
+   {
+    "type": "h2",
+    "blocks": [
+     {
+      "inline": "a",
+      "text": "#",
+      "href": "#why-not-use-arrow-keys"
+     },
+     "When to use ",
+     {
+      "inline": "kbd",
+      "text": "f"
+     },
+     " and ",
+     {
+      "inline": "kbd",
+      "text": "F"
+     },
+     " motions?"
+    ],
+    "id": "why-not-use-arrow-keys"
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "The find motions are useful when you want to quickly jump to a specific character within a line, especially if the character is far from the current position."
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "These motions are frequently used to jump to symbols such as ",
+     {
+      "inline": "kbd",
+      "text": "("
+     },
+     " and ",
+     {
+      "inline": "kbd",
+      "text": "{"
+     },
+     "."
+    ]
+   }
+  ],
+  "playground": {
+   "challenge": {
+    "id": "find",
+    "version": "0.0.1",
+    "text": "// use f to jump to the target\nconst result = calculateSum(10, 20, { round: true });\nconst activeUsers = users.filter((user) => user.isActive);\n",
+    "goalsToComplete": 10,
+    "targetSecondsToComplete": 30,
+    "extraTopPadding": true,
+    "goalAdders": [
+     "FindCharAdder"
+    ],
+    "nextGoalStrategy": "hardCoded",
+    "startingPosition": {
+     "x": 0,
+     "y": 1
+    }
+   }
+  }
+ },
+ "insert-at-line-ends": {
+  "title": "Inserting at Line Ends",
+  "blocks": [
+   {
+    "type": "h1",
+    "blocks": [
+     "Inserting at Line Ends"
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "In this lesson, you will learn how to enter ",
+     {
+      "inline": "strong",
+      "text": "insert mode"
+     },
+     " at the beginning and end of a line."
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     {
+      "inline": "kbd",
+      "text": "I"
+     },
+     " and ",
+     {
+      "inline": "kbd",
+      "text": "A"
+     },
+     " are the uppercase variations of ",
+     {
+      "inline": "kbd",
+      "text": "i"
+     },
+     " and ",
+     {
+      "inline": "kbd",
+      "text": "a"
+     },
+     ": hold ",
+     {
+      "inline": "kbd",
+      "text": "Shift"
+     },
+     " and they reach all the way to the ends of the line."
+    ]
+   },
+   {
+    "type": "keyExample",
+    "char": "I",
+    "label": [
+     {
+      "inline": "span",
+      "text": "enter insert mode at the beginning of a line"
+     }
+    ],
+    "exampleCode": "onst testing = 'Hello World!';",
+    "keysToApply": [
+     "I",
+     "c"
+    ],
+    "keysToApplyBeforeExample": [
+     "w",
+     "w",
+     "w",
+     "w"
+    ],
+    "goalType": "insert_text",
+    "codeAreaClassName": "pl-2"
+   },
+   {
+    "type": "keyExample",
+    "char": "A",
+    "label": [
+     {
+      "inline": "span",
+      "text": "enter insert mode at the end of a line"
+     }
+    ],
+    "exampleCode": "const testing = 'Hello World!'",
+    "keysToApply": [
+     "A",
+     ";"
+    ],
+    "keysToApplyBeforeExample": [
+     "w"
+    ],
+    "goalType": "insert_text"
+   },
+   {
+    "type": "keyExample",
+    "char": "esc",
+    "label": [
+     {
+      "inline": "span",
+      "text": "go back to normal mode"
+     }
+    ],
+    "exampleCode": "const testin = 'Hello World!';",
+    "keysToApply": [
+     "Escape",
+     "b"
+    ],
+    "keysToApplyBeforeExample": [
+     "w",
+     "e",
+     "a"
+    ],
+    "goalType": "cursor_position"
+   },
+   {
+    "type": "h2",
+    "blocks": [
+     {
+      "inline": "a",
+      "text": "#",
+      "href": "#mapping-caps-lock-to-escape"
+     },
+     "Mapping Caps Lock to Escape"
+    ],
+    "id": "mapping-caps-lock-to-escape"
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "Most Vim users map their ",
+     {
+      "inline": "kbd",
+      "text": "Caps Lock"
+     },
+     " key to ",
+     {
+      "inline": "kbd",
+      "text": "Escape"
+     },
+     ". This is because it is much easier to reach the Caps Lock key than the Escape key."
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "If you are using Mac OS, you can map Caps Lock to Escape by going to ",
+     {
+      "inline": "kbd",
+      "text": "System Preferences > Keyboard > Modifier Keys"
+     },
+     " and selecting Escape from the dropdown for Caps Lock."
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "If you are using Windows, you can use software such as ",
+     {
+      "inline": "a",
+      "text": "Uncap",
+      "href": "https://github.com/susam/uncap"
+     },
+     " to map Caps Lock to Escape."
+    ]
+   }
+  ],
+  "playground": {
+   "challenge": {
+    "id": "insert-at-line-ends",
+    "version": "0.0.1",
+    "text": "// Welcome to this interactive Vim Playground\nunction createGreetingForUser(userName) {\n  onst greetingForUser = `hello ${userName}!`\n  eturn greetingForUser\n}\n\nonst greetingForGeorge = createGreetingForUse('George')\net greetingForClare = createGreetingForUser('Clare'\n",
+    "goalsToComplete": 10,
+    "targetSecondsToComplete": 80,
+    "nextGoalStrategy": "hardCoded",
+    "hardCodedGoals": [
+     {
+      "type": "insert_text",
+      "solution": [
+       "A",
+       "!"
+      ],
+      "initialCode": null,
+      "textBeforeUpdate": "// Welcome to this interactive Vim Playground\nunction createGreetingForUser(userName) {\n  onst greetingForUser = `hello ${userName}!`\n  eturn greetingForUser\n}\n\nonst greetingForGeorge = createGreetingForUse('George')\net greetingForClare = createGreetingForUser('Clare'\n",
+      "textAfterUpdate": "// Welcome to this interactive Vim Playground!\nunction createGreetingForUser(userName) {\n  onst greetingForUser = `hello ${userName}!`\n  eturn greetingForUser\n}\n\nonst greetingForGeorge = createGreetingForUse('George')\net greetingForClare = createGreetingForUser('Clare'\n",
+      "startInsertPosition": {
+       "x": 44,
+       "y": 0
+      },
+      "textToInsert": "!"
+     },
+     {
+      "type": "insert_text",
+      "solution": [
+       "Escape",
+       "j",
+       "I",
+       "f"
+      ],
+      "initialCode": null,
+      "textBeforeUpdate": "// Welcome to this interactive Vim Playground!\nunction createGreetingForUser(userName) {\n  onst greetingForUser = `hello ${userName}!`\n  eturn greetingForUser\n}\n\nonst greetingForGeorge = createGreetingForUse('George')\net greetingForClare = createGreetingForUser('Clare'\n",
+      "textAfterUpdate": "// Welcome to this interactive Vim Playground!\nfunction createGreetingForUser(userName) {\n  onst greetingForUser = `hello ${userName}!`\n  eturn greetingForUser\n}\n\nonst greetingForGeorge = createGreetingForUse('George')\net greetingForClare = createGreetingForUser('Clare'\n",
+      "startInsertPosition": {
+       "x": -1,
+       "y": 1
+      },
+      "textToInsert": "f"
+     },
+     {
+      "type": "insert_text",
+      "solution": [
+       "Escape",
+       "j",
+       "A",
+       ";"
+      ],
+      "initialCode": null,
+      "textBeforeUpdate": "// Welcome to this interactive Vim Playground!\nfunction createGreetingForUser(userName) {\n  onst greetingForUser = `hello ${userName}!`\n  eturn greetingForUser\n}\n\nonst greetingForGeorge = createGreetingForUse('George')\net greetingForClare = createGreetingForUser('Clare'\n",
+      "textAfterUpdate": "// Welcome to this interactive Vim Playground!\nfunction createGreetingForUser(userName) {\n  onst greetingForUser = `hello ${userName}!`;\n  eturn greetingForUser\n}\n\nonst greetingForGeorge = createGreetingForUse('George')\net greetingForClare = createGreetingForUser('Clare'\n",
+      "startInsertPosition": {
+       "x": 44,
+       "y": 2
+      },
+      "textToInsert": ";"
+     },
+     {
+      "type": "insert_text",
+      "solution": [
+       "Escape",
+       "I",
+       "c"
+      ],
+      "initialCode": null,
+      "textBeforeUpdate": "// Welcome to this interactive Vim Playground!\nfunction createGreetingForUser(userName) {\n  onst greetingForUser = `hello ${userName}!`;\n  eturn greetingForUser\n}\n\nonst greetingForGeorge = createGreetingForUse('George')\net greetingForClare = createGreetingForUser('Clare'\n",
+      "textAfterUpdate": "// Welcome to this interactive Vim Playground!\nfunction createGreetingForUser(userName) {\n  const greetingForUser = `hello ${userName}!`;\n  eturn greetingForUser\n}\n\nonst greetingForGeorge = createGreetingForUse('George')\net greetingForClare = createGreetingForUser('Clare'\n",
+      "startInsertPosition": {
+       "x": 1,
+       "y": 2
+      },
+      "textToInsert": "c"
+     },
+     {
+      "type": "insert_text",
+      "solution": [
+       "Escape",
+       "j",
+       "A",
+       ";"
+      ],
+      "initialCode": null,
+      "textBeforeUpdate": "// Welcome to this interactive Vim Playground!\nfunction createGreetingForUser(userName) {\n  const greetingForUser = `hello ${userName}!`;\n  eturn greetingForUser\n}\n\nonst greetingForGeorge = createGreetingForUse('George')\net greetingForClare = createGreetingForUser('Clare'\n",
+      "textAfterUpdate": "// Welcome to this interactive Vim Playground!\nfunction createGreetingForUser(userName) {\n  const greetingForUser = `hello ${userName}!`;\n  eturn greetingForUser;\n}\n\nonst greetingForGeorge = createGreetingForUse('George')\net greetingForClare = createGreetingForUser('Clare'\n",
+      "startInsertPosition": {
+       "x": 22,
+       "y": 3
+      },
+      "textToInsert": ";"
+     },
+     {
+      "type": "insert_text",
+      "solution": [
+       "Escape",
+       "I",
+       "r"
+      ],
+      "initialCode": null,
+      "textBeforeUpdate": "// Welcome to this interactive Vim Playground!\nfunction createGreetingForUser(userName) {\n  const greetingForUser = `hello ${userName}!`;\n  eturn greetingForUser;\n}\n\nonst greetingForGeorge = createGreetingForUse('George')\net greetingForClare = createGreetingForUser('Clare'\n",
+      "textAfterUpdate": "// Welcome to this interactive Vim Playground!\nfunction createGreetingForUser(userName) {\n  const greetingForUser = `hello ${userName}!`;\n  return greetingForUser;\n}\n\nonst greetingForGeorge = createGreetingForUse('George')\net greetingForClare = createGreetingForUser('Clare'\n",
+      "startInsertPosition": {
+       "x": 1,
+       "y": 3
+      },
+      "textToInsert": "r"
+     },
+     {
+      "type": "insert_text",
+      "solution": [
+       "Escape",
+       "j",
+       "j",
+       "j",
+       "A",
+       ";"
+      ],
+      "initialCode": null,
+      "textBeforeUpdate": "// Welcome to this interactive Vim Playground!\nfunction createGreetingForUser(userName) {\n  const greetingForUser = `hello ${userName}!`;\n  return greetingForUser;\n}\n\nonst greetingForGeorge = createGreetingForUse('George')\net greetingForClare = createGreetingForUser('Clare'\n",
+      "textAfterUpdate": "// Welcome to this interactive Vim Playground!\nfunction createGreetingForUser(userName) {\n  const greetingForUser = `hello ${userName}!`;\n  return greetingForUser;\n}\n\nonst greetingForGeorge = createGreetingForUse('George');\net greetingForClare = createGreetingForUser('Clare'\n",
+      "startInsertPosition": {
+       "x": 54,
+       "y": 6
+      },
+      "textToInsert": ";"
+     },
+     {
+      "type": "insert_text",
+      "solution": [
+       "Escape",
+       "I",
+       "c"
+      ],
+      "initialCode": null,
+      "textBeforeUpdate": "// Welcome to this interactive Vim Playground!\nfunction createGreetingForUser(userName) {\n  const greetingForUser = `hello ${userName}!`;\n  return greetingForUser;\n}\n\nonst greetingForGeorge = createGreetingForUse('George');\net greetingForClare = createGreetingForUser('Clare'\n",
+      "textAfterUpdate": "// Welcome to this interactive Vim Playground!\nfunction createGreetingForUser(userName) {\n  const greetingForUser = `hello ${userName}!`;\n  return greetingForUser;\n}\n\nconst greetingForGeorge = createGreetingForUse('George');\net greetingForClare = createGreetingForUser('Clare'\n",
+      "startInsertPosition": {
+       "x": -1,
+       "y": 6
+      },
+      "textToInsert": "c"
+     },
+     {
+      "type": "insert_text",
+      "solution": [
+       "Escape",
+       "j",
+       "A",
+       ")"
+      ],
+      "initialCode": null,
+      "textBeforeUpdate": "// Welcome to this interactive Vim Playground!\nfunction createGreetingForUser(userName) {\n  const greetingForUser = `hello ${userName}!`;\n  return greetingForUser;\n}\n\nconst greetingForGeorge = createGreetingForUse('George');\net greetingForClare = createGreetingForUser('Clare'\n",
+      "textAfterUpdate": "// Welcome to this interactive Vim Playground!\nfunction createGreetingForUser(userName) {\n  const greetingForUser = `hello ${userName}!`;\n  return greetingForUser;\n}\n\nconst greetingForGeorge = createGreetingForUse('George');\net greetingForClare = createGreetingForUser('Clare')\n",
+      "startInsertPosition": {
+       "x": 50,
+       "y": 7
+      },
+      "textToInsert": ")"
+     },
+     {
+      "type": "insert_text",
+      "solution": [
+       "Escape",
+       "I",
+       "l"
+      ],
+      "initialCode": null,
+      "textBeforeUpdate": "// Welcome to this interactive Vim Playground!\nfunction createGreetingForUser(userName) {\n  const greetingForUser = `hello ${userName}!`;\n  return greetingForUser;\n}\n\nconst greetingForGeorge = createGreetingForUse('George');\net greetingForClare = createGreetingForUser('Clare')\n",
+      "textAfterUpdate": "// Welcome to this interactive Vim Playground!\nfunction createGreetingForUser(userName) {\n  const greetingForUser = `hello ${userName}!`;\n  return greetingForUser;\n}\n\nconst greetingForGeorge = createGreetingForUse('George');\nlet greetingForClare = createGreetingForUser('Clare')\n",
+      "startInsertPosition": {
+       "x": -1,
+       "y": 7
+      },
+      "textToInsert": "l"
+     }
+    ]
+   }
+  }
+ },
+ "insert": {
+  "title": "Insert Mode",
+  "blocks": [
+   {
+    "type": "h1",
+    "blocks": [
+     "Insert Mode"
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "So far you have learned how to move in ",
+     {
+      "inline": "strong",
+      "text": "normal mode"
+     },
+     ". In order to edit text, you will need to enter ",
+     {
+      "inline": "strong",
+      "text": "insert mode"
+     },
+     "."
+    ]
+   },
+   {
+    "type": "keyExample",
+    "char": "i",
+    "label": [
+     {
+      "inline": "span",
+      "text": "enter insert mode before your cursor"
+     }
+    ],
+    "exampleCode": "const esting = 'Hello World!';",
+    "keysToApply": [
+     "b",
+     "i",
+     "t"
+    ],
+    "keysToApplyBeforeExample": [
+     "w",
+     "e"
+    ],
+    "goalType": "insert_text"
+   },
+   {
+    "type": "keyExample",
+    "char": "a",
+    "label": [
+     {
+      "inline": "span",
+      "text": "enter insert mode after your cursor"
+     }
+    ],
+    "exampleCode": "const testin = 'Hello World!';",
+    "keysToApply": [
+     "e",
+     "a",
+     "g"
+    ],
+    "keysToApplyBeforeExample": [
+     "w"
+    ],
+    "goalType": "insert_text"
+   },
+   {
+    "type": "keyExample",
+    "char": "esc",
+    "label": [
+     {
+      "inline": "span",
+      "text": "go back to normal mode"
+     }
+    ],
+    "exampleCode": "const testin = 'Hello World!';",
+    "keysToApply": [
+     "Escape",
+     "b"
+    ],
+    "keysToApplyBeforeExample": [
+     "w",
+     "e",
+     "a"
+    ],
+    "goalType": "cursor_position"
+   },
+   {
+    "type": "h2",
+    "blocks": [
+     {
+      "inline": "a",
+      "text": "#",
+      "href": "#mapping-caps-lock-to-escape"
+     },
+     "Mapping Caps Lock to Escape"
+    ],
+    "id": "mapping-caps-lock-to-escape"
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "Most Vim users map their ",
+     {
+      "inline": "kbd",
+      "text": "Caps Lock"
+     },
+     " key to ",
+     {
+      "inline": "kbd",
+      "text": "Escape"
+     },
+     ". This is because it is much easier to reach the Caps Lock key than the Escape key."
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "If you are using Mac OS, you can map Caps Lock to Escape by going to ",
+     {
+      "inline": "kbd",
+      "text": "System Preferences > Keyboard > Modifier Keys"
+     },
+     " and selecting Escape from the dropdown for Caps Lock."
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "If you are using Windows, you can use software such as ",
+     {
+      "inline": "a",
+      "text": "Uncap",
+      "href": "https://github.com/susam/uncap"
+     },
+     " to map Caps Lock to Escape."
+    ]
+   }
+  ],
+  "playground": {
+   "challenge": {
+    "id": "insert",
+    "version": "1.0.0",
+    "text": "const foo = findOldestUser(users);\nconst bar = findYoungestUser(users);\nconsole.log(foo, bar);\nconsole.log(oldestUser, youngestUser);",
+    "goalsToComplete": 10,
+    "targetSecondsToComplete": 20,
+    "nextGoalStrategy": "hardCoded",
+    "goalAdders": [
+     "InsertGoalAdder"
+    ],
+    "extraTopPadding": true
+   }
+  }
+ },
+ "intro-to-modes": {
+  "title": "Introduction to Vim Modes",
+  "blocks": [
+   {
+    "type": "h1",
+    "blocks": [
+     "Introduction to Vim Modes"
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "The first key vim concept to understand is ",
+     {
+      "inline": "strong",
+      "text": "modes"
+     },
+     "."
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "You can switch between two primary modes: ",
+     {
+      "inline": "strong",
+      "text": "normal mode"
+     },
+     " and ",
+     {
+      "inline": "strong",
+      "text": "insert mode"
+     },
+     " to perform different actions."
+    ]
+   },
+   {
+    "type": "raw",
+    "node": {
+     "tag": "div",
+     "className": "prose-sm prose max-w-[75ch] font-medium sm:prose-base mb-10",
+     "children": [
+      "Used for:",
+      {
+       "tag": "ul",
+       "className": "leading-tight",
+       "children": [
+        {
+         "tag": "li",
+         "children": "Moving the cursor"
+        },
+        {
+         "tag": "li",
+         "children": "Deleting characters, words, lines, etc"
+        },
+        {
+         "tag": "li",
+         "children": "Performing operations like Copy / Paste"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "demo",
+    "gameConfig": {
+     "id": "normal-mode-example",
+     "version": "0.0.1",
+     "text": "const test = 1;\nfunction sendGreeting() {\n  console.log(\"Hello, asdfasdf world!\");\n  \"complete jibberish line\";\n}",
+     "disableCallouts": true,
+     "goalsToComplete": 10,
+     "targetSecondsToComplete": 20,
+     "startingPosition": {
+      "x": 5,
+      "y": 0
+     },
+     "autoplay": true,
+     "lineNumberMode": "none",
+     "nextGoalStrategy": "hardCoded",
+     "hardCodedGoals": [
+      {
+       "type": "cursor_position",
+       "solution": [
+        "j",
+        "j",
+        "w",
+        "w"
+       ],
+       "initialCode": null,
+       "position": {
+        "x": 10,
+        "y": 2
+       }
+      },
+      {
+       "type": "delete_within_line",
+       "position": {
+        "x": 22,
+        "y": 2
+       },
+       "positionRange": {
+        "start": {
+         "x": 22,
+         "y": 2
+        },
+        "end": {
+         "x": 30,
+         "y": 2
+        }
+       },
+       "solution": [
+        "W",
+        "d",
+        "w"
+       ],
+       "deletedWord": "asdfasdf ",
+       "originalLine": "  console.log(\"Hello, asdfasdf world!\");",
+       "desiredDiff": [
+        {
+         "count": 22,
+         "value": "  console.log(\"Hello, "
+        },
+        {
+         "count": 9,
+         "added": null,
+         "removed": true,
+         "value": "asdfasdf "
+        },
+        {
+         "count": 9,
+         "value": "world!\");"
+        }
+       ]
+      },
+      {
+       "type": "delete_line",
+       "lineY": 3,
+       "deletedLine": "  \"complete jibberish line\";",
+       "solution": [
+        "j",
+        "d",
+        "d"
+       ],
+       "desiredDiff": [
+        {
+         "count": 3,
+         "value": [
+          "const test = 1;",
+          "function sendGreeting() {",
+          "  console.log(\"Hello, world!\");"
+         ]
+        },
+        {
+         "count": 1,
+         "added": null,
+         "removed": true,
+         "value": [
+          "  \"complete jibberish line\";"
+         ]
+        },
+        {
+         "count": 1,
+         "value": [
+          "}"
+         ]
+        }
+       ],
+       "originalText": "const test = 1;\nfunction sendGreeting() {\n  console.log(\"Hello, world!\");\n  \"complete jibberish line\";\n}",
+       "linePositionRange": {
+        "start": {
+         "x": 0,
+         "y": 3
+        },
+        "end": {
+         "x": 27,
+         "y": 3
+        }
+       }
+      },
+      {
+       "type": "copy_paste_line",
+       "positionBeforeCopy": {
+        "x": 0,
+        "y": 0,
+        "preferredX": 0
+       },
+       "positionAfterPaste": {
+        "x": 0,
+        "y": 4,
+        "preferredX": 0
+       },
+       "copyPositionRange": {
+        "start": {
+         "x": 0,
+         "y": 0
+        },
+        "end": {
+         "x": 14,
+         "y": 0
+        }
+       },
+       "lineAdded": "const test = 1;",
+       "solution": [
+        "k",
+        "k",
+        "k",
+        "y",
+        "y",
+        "j",
+        "j",
+        "j",
+        "p"
+       ],
+       "desiredDiff": [
+        {
+         "count": 4,
+         "value": [
+          "const test = 1;",
+          "function sendGreeting() {",
+          "  console.log(\"Hello, world!\");",
+          "}"
+         ]
+        },
+        {
+         "count": 1,
+         "added": true,
+         "removed": null,
+         "value": [
+          "const test = 1;"
+         ]
+        }
+       ],
+       "originalText": "const test = 1;\nfunction sendGreeting() {\n  console.log(\"Hello, world!\");\n}"
+      }
+     ]
+    },
+    "timeBetweenKeystrokes": 300
+   },
+   {
+    "type": "raw",
+    "node": {
+     "tag": "div",
+     "className": "prose-sm prose max-w-[75ch] font-medium sm:prose-base mb-10",
+     "children": [
+      {
+       "tag": "p",
+       "children": "Used for editing and inserting text."
+      },
+      {
+       "tag": "p",
+       "children": "You can think of insert mode as the default behavior in the editors you are already used to."
+      }
+     ]
+    }
+   },
+   {
+    "type": "demo",
+    "gameConfig": {
+     "id": "insert-mode-example",
+     "version": "0.0.1",
+     "text": "const test = \"\";",
+     "startingPosition": {
+      "x": 13,
+      "y": 0
+     },
+     "startingMode": "insert",
+     "goalsToComplete": 10,
+     "targetSecondsToComplete": 20,
+     "disableCallouts": true,
+     "nextGoalStrategy": "hardCoded",
+     "hardCodedGoals": [
+      {
+       "type": "invisible_keys_to_apply_goal",
+       "solution": [
+        "h",
+        "e",
+        "l",
+        "l",
+        "o",
+        ",",
+        " ",
+        "w",
+        "o",
+        "r",
+        "l",
+        "d",
+        "!"
+       ]
+      }
+     ],
+     "autoplay": true,
+     "lineNumberMode": "none"
+    },
+    "timeBetweenKeystrokes": 100
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "Pressing the same key can have different effects depending on which mode you are in. For example:"
+    ]
+   },
+   {
+    "type": "ul",
+    "items": [
+     {
+      "blocks": [
+       "the ",
+       {
+        "inline": "kbd",
+        "text": "w"
+       },
+       " key in",
+       " ",
+       {
+        "inline": "strong",
+        "text": "normal mode"
+       },
+       " moves the cursor forward one word"
+      ]
+     },
+     {
+      "blocks": [
+       "the ",
+       {
+        "inline": "kbd",
+        "text": "w"
+       },
+       " key in",
+       " ",
+       {
+        "inline": "strong",
+        "text": "insert mode"
+       },
+       " types the character ",
+       "\"w\""
+      ]
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "In the next few lessons, you will learn the basics of each mode and how to switch between them."
+    ]
+   }
+  ],
+  "playground": null
+ },
+ "intro-to-operators": {
+  "title": "Intro to Operators",
+  "blocks": [
+   {
+    "type": "h1",
+    "blocks": [
+     "Intro to Operators"
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "So far, you've learned how to move through text with motions. Now it's time to take action on text using ",
+     {
+      "inline": "strong",
+      "text": "operators"
+     },
+     "."
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     {
+      "inline": "strong",
+      "text": "Operators"
+     },
+     " are commands that perform actions on text. Think of them as verbs in Vim's language."
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "Operators must be followed by a motion to specify what part of the text to operate on."
+    ]
+   },
+   {
+    "type": "raw",
+    "node": {
+     "tag": "div",
+     "className": "mb-10 flex items-center",
+     "children": [
+      {
+       "tag": "div",
+       "className": "flex flex-col items-center",
+       "children": [
+        {
+         "tag": "div",
+         "className": "flex min-h-[80px] items-center",
+         "children": [
+          {
+           "tag": "span",
+           "className": "font-mono text-lg py-2 rounded-md border-2 border-dashed border-amber-400 text-amber-400 bg-amber-900/40 px-16",
+           "children": "operator"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "className": "mt-2",
+         "children": [
+          {
+           "tag": "span",
+           "className": "block w-fit text-center text-sm text-amber-400 sm:text-base",
+           "style": {
+            "minWidth": "7.5ch"
+           },
+           "children": [
+            "the action to perform,",
+            {
+             "inline": "br"
+            },
+            "such as delete or copy."
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "className": "flex h-full flex-col items-center justify-center px-8",
+       "children": [
+        {
+         "tag": "span",
+         "className": "font-mono text-4xl font-bold text-mut",
+         "children": "+"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "className": "flex flex-col items-center",
+       "children": [
+        {
+         "tag": "div",
+         "className": "flex min-h-[80px] items-center",
+         "children": [
+          {
+           "tag": "span",
+           "className": "font-mono text-lg py-2 rounded-md border-2 border-dashed border-emerald-400 text-emerald-400 bg-emerald-900/40 px-20",
+           "children": "motion"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "className": "mt-2",
+         "children": [
+          {
+           "tag": "span",
+           "className": "block w-fit text-center text-sm text-emerald-400 sm:text-base",
+           "style": {
+            "minWidth": "7.5ch"
+           },
+           "children": [
+            "the range of text",
+            {
+             "inline": "br"
+            },
+            "to perform the action on"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "For example, the ",
+     {
+      "inline": "code",
+      "text": "d"
+     },
+     " operator deletes text. When followed by a motion, it deletes the text in the specified range:"
+    ]
+   },
+   {
+    "type": "keyExample",
+    "char": "dw",
+    "label": [
+     {
+      "inline": "span",
+      "text": "delete a word"
+     }
+    ],
+    "exampleCode": "const username = \"john_doe\";",
+    "keysToApply": [
+     "d",
+     "w"
+    ],
+    "chars": [
+     "d",
+     "w"
+    ],
+    "keysToApplyBeforeExample": [
+     "w"
+    ],
+    "goalType": "diff_chars"
+   },
+   {
+    "type": "keyExample",
+    "char": "d$",
+    "label": [
+     {
+      "inline": "span",
+      "text": "delete to end of line"
+     }
+    ],
+    "exampleCode": "const username = 'john_doe';",
+    "keysToApply": [
+     "d",
+     "$"
+    ],
+    "chars": [
+     "d",
+     "$"
+    ],
+    "keysToApplyBeforeExample": [
+     "w"
+    ],
+    "goalType": "diff_chars"
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "After learning a handful of operators and motions, you can mix and match them to perform a wide variety of text operations."
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "In the next several lessons, you'll learn about the core operators and practice combining them with motions to perform powerful text operations."
+    ]
+   }
+  ],
+  "playground": null
+ },
+ "moving-by-upper-words": {
+  "title": "Moving by Uppercase WORDs",
+  "blocks": [
+   {
+    "type": "h1",
+    "blocks": [
+     "Moving by Uppercase WORDs"
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "In a previous lesson, you learned that word motions stop at symbols such as \".\". That's great for precision, but sometimes you need to blaze through chunks of text without getting stuck on symbols."
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "That's where ",
+     {
+      "inline": "strong",
+      "text": "WORD"
+     },
+     " (all caps) motions come in. They treat everything between spaces as one chunk, symbols and all:"
+    ]
+   },
+   {
+    "type": "wordExample",
+    "code": "return Math.max(-12345, 9001)",
+    "wordOrWORD": "W",
+    "showIndex": false
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "Use the ",
+     {
+      "inline": "strong",
+      "text": "uppercase"
+     },
+     " variants of the word motions you've already learned to move by WORDs:"
+    ]
+   },
+   {
+    "type": "keyExample",
+    "char": "W",
+    "label": [
+     {
+      "inline": "span",
+      "text": "move to the next WORD"
+     }
+    ],
+    "exampleCode": "return Math.max(-12345, 9001)",
+    "keysToApply": [
+     "W"
+    ],
+    "keysToApplyBeforeExample": [
+     "w"
+    ]
+   },
+   {
+    "type": "keyExample",
+    "char": "E",
+    "label": [
+     {
+      "inline": "span",
+      "text": "move to the end of a WORD"
+     }
+    ],
+    "exampleCode": "return Math.max(-12345, 9001)",
+    "keysToApply": [
+     "E"
+    ],
+    "keysToApplyBeforeExample": [
+     "w"
+    ]
+   },
+   {
+    "type": "keyExample",
+    "char": "B",
+    "label": [
+     {
+      "inline": "span",
+      "text": "move back a WORD"
+     }
+    ],
+    "exampleCode": "return Math.max(-12345, 9001)",
+    "keysToApply": [
+     "B",
+     "B"
+    ],
+    "keysToApplyBeforeExample": [
+     "$"
+    ]
+   },
+   {
+    "type": "h2",
+    "blocks": [
+     {
+      "inline": "a",
+      "text": "#",
+      "href": "#what-defines-a-word"
+     },
+     "What defines a WORD?"
+    ],
+    "id": "what-defines-a-word"
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "In Vim, a WORD (all caps) is any group of characters separated by whitespace. That means it treats letters, numbers, symbols—everything—as a single unit, as long as there are no spaces in between."
+    ]
+   },
+   {
+    "type": "component",
+    "name": "WordVsUpperWordExample"
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "With practice, you will intuitively use the most efficient motion. For now, spend a minute looking at the above visuals to get a feel the difference between words and WORDs."
+    ]
+   }
+  ],
+  "playground": {
+   "challenge": {
+    "id": "moving-by-upper-words",
+    "version": "0.0.1",
+    "text": "t = Math.max(i, 4200), Math.min(j, 4900)];\nr = Object.entries({ abc: `${i}+${j}`, def: 42 });\nreturn Promise.resolve([1, Math.floor(j), 4200]);\n",
+    "goalsToComplete": 15,
+    "targetSecondsToComplete": 25,
+    "nextGoalStrategy": "hardCoded",
+    "extraTopPadding": true,
+    "goalAdders": [
+     "MoveByUpperWordGoalAdder"
+    ],
+    "motionsOnly": true,
+    "parTimePerKeystroke": 500
+   }
+  }
+ },
+ "moving-to-line-ends": {
+  "title": "Moving to Line Ends",
+  "blocks": [
+   {
+    "type": "h1",
+    "blocks": [
+     "Moving to Line Ends"
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "Use the following keys to move to the beginning or end of a line:"
+    ]
+   },
+   {
+    "type": "keyExample",
+    "char": "0",
+    "label": [
+     {
+      "inline": "span",
+      "text": "move to the beginning of a line"
+     }
+    ],
+    "exampleCode": "const test = \"Hello, world!\";",
+    "keysToApply": [
+     "0"
+    ],
+    "keysToApplyBeforeExample": [
+     "W",
+     "W",
+     "W"
+    ]
+   },
+   {
+    "type": "keyExample",
+    "char": "$",
+    "label": [
+     {
+      "inline": "span",
+      "text": "move to the end of a line"
+     }
+    ],
+    "exampleCode": "const test = \"Hello, world!\";",
+    "keysToApply": [
+     "$"
+    ],
+    "keysToApplyBeforeExample": [
+     "W"
+    ]
+   },
+   {
+    "type": "keyExample",
+    "char": "_",
+    "label": [
+     {
+      "inline": "span",
+      "text": "move to the first word in a line"
+     }
+    ],
+    "exampleCode": "const user = {\n    firstName: 'test',\n    lastName: 'tester'\n};",
+    "keysToApply": [
+     "_"
+    ],
+    "keysToApplyBeforeExample": [
+     "j",
+     "$"
+    ]
+   }
+  ],
+  "playground": {
+   "challenge": {
+    "text": "(function someDemo() {\n  const test = \"Hello World!\";\n  console.log(test);\n})();\n\n// test\n\nreturn () => <App />;",
+    "goalsToComplete": 15,
+    "targetSecondsToComplete": 20,
+    "nextGoalStrategy": "line_ends",
+    "id": "moving-to-line-ends",
+    "version": "0.0.1",
+    "parTimePerKeystroke": 600
+   }
+  }
+ },
+ "moving-with-words": {
+  "title": "Moving by Words",
+  "blocks": [
+   {
+    "type": "h1",
+    "blocks": [
+     "Moving by Words"
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     {
+      "inline": "strong",
+      "text": "Words"
+     },
+     " are the building blocks of every program. They conveniently create natural targets for navigation. Take this line of code for example:"
+    ]
+   },
+   {
+    "type": "wordExample",
+    "code": "const test = document.getElementById(\"test\");"
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "Think of the 9 words in this line of code as ",
+     {
+      "inline": "strong",
+      "text": "stepping stones"
+     },
+     " in a platformer game — each one is a target you can jump to."
+    ]
+   },
+   {
+    "type": "keyExample",
+    "char": "w",
+    "label": [
+     {
+      "inline": "span",
+      "text": "move to the next word"
+     }
+    ],
+    "exampleCode": "const test = document.getElementById('testing-123')",
+    "keysToApply": [
+     "w",
+     "w",
+     "w",
+     "w"
+    ]
+   },
+   {
+    "type": "keyExample",
+    "char": "e",
+    "label": [
+     {
+      "inline": "span",
+      "text": "move to the end of a word"
+     }
+    ],
+    "exampleCode": "const test = document.getElementById('testing-123')",
+    "keysToApply": [
+     "e",
+     "e",
+     "e",
+     "e"
+    ]
+   },
+   {
+    "type": "keyExample",
+    "char": "b",
+    "label": [
+     {
+      "inline": "span",
+      "text": "move back a word"
+     }
+    ],
+    "exampleCode": "const test = document.getElementById('testing-123')",
+    "keysToApply": [
+     "b",
+     "b",
+     "b",
+     "b"
+    ],
+    "startingPosition": {
+     "x": 49,
+     "y": 0
+    }
+   },
+   {
+    "type": "h2",
+    "blocks": [
+     {
+      "inline": "a",
+      "text": "#",
+      "href": "#what-defines-a-word"
+     },
+     "What defines a word?"
+    ],
+    "id": "what-defines-a-word"
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "In Vim, a word consists of a sequence of letters, digits and underscores separated with white space:"
+    ]
+   },
+   {
+    "type": "wordExample",
+    "code": "test one test1234 snake_case_is_cool"
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "Words are also formed when switching between the characters defined above and special symbols - Vim treats each group as a separate word:"
+    ]
+   },
+   {
+    "type": "wordExample",
+    "code": "alphanumeric#$%#@!    Alice-->Bob    test@gmail.com"
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "Source: ",
+     {
+      "inline": "a",
+      "text": "Vim Help Page",
+      "href": "https://vimhelp.org/motion.txt.html#word"
+     }
+    ]
+   }
+  ],
+  "playground": {
+   "challenge": {
+    "id": "moving-with-words",
+    "version": "0.0.1",
+    "text": "function setGreeting(greeting: string) {\n  const element = document.getElementById('greeting');\n  element.innerText = greeting;\n}\n\nsetGreeting('Hello World!');\n",
+    "goalsToComplete": 15,
+    "targetSecondsToComplete": 20,
+    "nextGoalStrategy": "hardCoded",
+    "goalAdders": [
+     "MoveByWordGoalAdder"
+    ],
+    "motionsOnly": true,
+    "parTimePerKeystroke": 500
+   }
+  }
+ },
+ "open": {
+  "title": "Opening New Lines",
+  "blocks": [
+   {
+    "type": "h1",
+    "blocks": [
+     "Opening New Lines"
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "Use the ",
+     {
+      "inline": "strong",
+      "text": "open"
+     },
+     " operator to add a new line above or below your cursor and then enter insert mode on that line."
+    ]
+   },
+   {
+    "type": "keyExample",
+    "char": "o",
+    "label": [
+     {
+      "inline": "span",
+      "text": "open a new line below the cursor"
+     }
+    ],
+    "exampleCode": "// Insert \"a\" Below Me\n// Insert \"a\" Above Me\n        ",
+    "keysToApply": [
+     "o",
+     "a"
+    ],
+    "keysToApplyBeforeExample": [
+     "w",
+     "e"
+    ],
+    "goalType": "open_line"
+   },
+   {
+    "type": "keyExample",
+    "char": "O",
+    "label": [
+     {
+      "inline": "span",
+      "text": "open a new line above the cursor"
+     }
+    ],
+    "exampleCode": "// Insert \"a\" Above Me\n        ",
+    "keysToApply": [
+     "O",
+     "a"
+    ],
+    "keysToApplyBeforeExample": [
+     "w",
+     "e"
+    ],
+    "goalType": "open_line"
+   },
+   {
+    "type": "h2",
+    "blocks": [
+     {
+      "inline": "a",
+      "text": "#",
+      "href": "#indentation-level"
+     },
+     "Indentation Level"
+    ],
+    "id": "indentation-level"
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "Whenever you use the ",
+     {
+      "inline": "strong",
+      "text": "open"
+     },
+     " operator to create a new line, the new line will automatically match the indentation level of the lines around it."
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "Also note that you can use the ",
+     {
+      "inline": "strong",
+      "text": "open"
+     },
+     " operator from anywhere within a line. You do not need to be at the end or beginning of a line to use it."
+    ]
+   }
+  ],
+  "playground": {
+   "challenge": {
+    "id": "open-line",
+    "version": "0.0.1",
+    "text": "birds:\n  jay\nmammals:\n  dog\ninsects:\n  bee\n",
+    "goalsToComplete": 12,
+    "targetSecondsToComplete": 38,
+    "nextGoalStrategy": "hardCoded",
+    "hardCodedGoals": [
+     {
+      "type": "open_line",
+      "targetDocument": {
+       "before": "birds:\n  jay\nmammals:\n  dog\ninsects:\n  bee\n",
+       "after": "birds:\n  jay\n  owl\nmammals:\n  dog\ninsects:\n  bee\n"
+      },
+      "openLineY": 2,
+      "solution": [
+       "j",
+       "o",
+       "o",
+       "w",
+       "l"
+      ],
+      "addedLine": "  owl"
+     },
+     {
+      "type": "open_line",
+      "targetDocument": {
+       "before": "birds:\n  jay\n  owl\nmammals:\n  dog\ninsects:\n  bee\n",
+       "after": "birds:\n  jay\n  owl\nmammals:\n  dog\n  cat\ninsects:\n  bee\n"
+      },
+      "openLineY": 5,
+      "solution": [
+       "Escape",
+       "j",
+       "j",
+       "o",
+       "c",
+       "a",
+       "t"
+      ],
+      "addedLine": "  cat"
+     },
+     {
+      "type": "open_line",
+      "targetDocument": {
+       "before": "birds:\n  jay\n  owl\nmammals:\n  dog\n  cat\ninsects:\n  bee\n",
+       "after": "birds:\n  jay\n  owl\nmammals:\n  pig\n  dog\n  cat\ninsects:\n  bee\n"
+      },
+      "openLineY": 4,
+      "solution": [
+       "Escape",
+       "k",
+       "O",
+       "p",
+       "i",
+       "g"
+      ],
+      "addedLine": "  pig"
+     },
+     {
+      "type": "open_line",
+      "targetDocument": {
+       "before": "birds:\n  jay\n  owl\nmammals:\n  pig\n  dog\n  cat\ninsects:\n  bee\n",
+       "after": "birds:\n  emu\n  jay\n  owl\nmammals:\n  pig\n  dog\n  cat\ninsects:\n  bee\n"
+      },
+      "openLineY": 1,
+      "solution": [
+       "Escape",
+       "k",
+       "k",
+       "k",
+       "O",
+       "e",
+       "m",
+       "u"
+      ],
+      "addedLine": "  emu"
+     },
+     {
+      "type": "open_line",
+      "targetDocument": {
+       "before": "birds:\n  emu\n  jay\n  owl\nmammals:\n  pig\n  dog\n  cat\ninsects:\n  bee\n",
+       "after": "animals\nbirds:\n  emu\n  jay\n  owl\nmammals:\n  pig\n  dog\n  cat\ninsects:\n  bee\n"
+      },
+      "openLineY": 0,
+      "solution": [
+       "Escape",
+       "k",
+       "O",
+       "a",
+       "n",
+       "i",
+       "m",
+       "a",
+       "l",
+       "s"
+      ],
+      "addedLine": "animals"
+     },
+     {
+      "type": "open_line",
+      "targetDocument": {
+       "before": "animals\nbirds:\n  emu\n  jay\n  owl\nmammals:\n  pig\n  dog\n  cat\ninsects:\n  bee\n",
+       "after": "animals\nbirds:\n  emu\n  jay\n  owl\nmammals:\n  ape\n  pig\n  dog\n  cat\ninsects:\n  bee\n"
+      },
+      "openLineY": 6,
+      "solution": [
+       "Escape",
+       "j",
+       "j",
+       "j",
+       "j",
+       "j",
+       "o",
+       "a",
+       "p",
+       "e"
+      ],
+      "addedLine": "  ape"
+     },
+     {
+      "type": "open_line",
+      "targetDocument": {
+       "before": "animals\nbirds:\n  emu\n  jay\n  owl\nmammals:\n  ape\n  pig\n  dog\n  cat\ninsects:\n  bee\n",
+       "after": "animals\nbirds:\n  emu\n  jay\n  owl\nmammals:\n  ape\n  pig\n  dog\n  bat\n  cat\ninsects:\n  bee\n"
+      },
+      "openLineY": 9,
+      "solution": [
+       "Escape",
+       "j",
+       "j",
+       "o",
+       "b",
+       "a",
+       "t"
+      ],
+      "addedLine": "  bat"
+     },
+     {
+      "type": "open_line",
+      "targetDocument": {
+       "before": "animals\nbirds:\n  emu\n  jay\n  owl\nmammals:\n  ape\n  pig\n  dog\n  bat\n  cat\ninsects:\n  bee\n",
+       "after": "animals\nbirds:\n  emu\n  jay\n  owl\nmammals:\n  ape\n  pig\n  dog\n  bat\n  cat\ninsects:\n  fly\n  bee\n"
+      },
+      "openLineY": 12,
+      "solution": [
+       "Escape",
+       "j",
+       "j",
+       "o",
+       "f",
+       "l",
+       "y"
+      ],
+      "addedLine": "  fly"
+     },
+     {
+      "type": "open_line",
+      "targetDocument": {
+       "before": "animals\nbirds:\n  emu\n  jay\n  owl\nmammals:\n  ape\n  pig\n  dog\n  bat\n  cat\ninsects:\n  fly\n  bee\n",
+       "after": "animals\nbirds:\n  emu\n  jay\n  owl\nmammals:\n  ape\n  pig\n  dog\n  bat\n  cat\ninsects:\n  fly\n  bee\n  ant\n"
+      },
+      "openLineY": 14,
+      "solution": [
+       "Escape",
+       "j",
+       "o",
+       "a",
+       "n",
+       "t"
+      ],
+      "addedLine": "  ant"
+     },
+     {
+      "type": "open_line",
+      "targetDocument": {
+       "before": "animals\nbirds:\n  emu\n  jay\n  owl\nmammals:\n  ape\n  pig\n  dog\n  bat\n  cat\ninsects:\n  fly\n  bee\n  ant\n",
+       "after": "animals\nbirds:\n  emu\n  jay\n  owl\nmammals:\n  ape\n  pig\n  dog\n  cow\n  bat\n  cat\ninsects:\n  fly\n  bee\n  ant\n"
+      },
+      "openLineY": 9,
+      "solution": [
+       "Escape",
+       "k",
+       "k",
+       "k",
+       "k",
+       "k",
+       "O",
+       "c",
+       "o",
+       "w"
+      ],
+      "addedLine": "  cow"
+     },
+     {
+      "type": "open_line",
+      "targetDocument": {
+       "before": "animals\nbirds:\n  emu\n  jay\n  owl\nmammals:\n  ape\n  pig\n  dog\n  cow\n  bat\n  cat\ninsects:\n  fly\n  bee\n  ant\n",
+       "after": "animals\nbirds:\n  emu\n  jay\n  owl\nmammals:\n  ape\n  pig\n  dog\n  cow\n  bat\n  rat\n  cat\ninsects:\n  fly\n  bee\n  ant\n"
+      },
+      "openLineY": 11,
+      "solution": [
+       "Escape",
+       "j",
+       "o",
+       "r",
+       "a",
+       "t"
+      ],
+      "addedLine": "  rat"
+     },
+     {
+      "type": "open_line",
+      "targetDocument": {
+       "before": "animals\nbirds:\n  emu\n  jay\n  owl\nmammals:\n  ape\n  pig\n  dog\n  cow\n  bat\n  rat\n  cat\ninsects:\n  fly\n  bee\n  ant\n",
+       "after": "animals\nbirds:\n  emu\n  jay\n  owl\nmammals:\n  ape\n  pig\n  dog\n  fox\n  cow\n  bat\n  rat\n  cat\ninsects:\n  fly\n  bee\n  ant\n"
+      },
+      "openLineY": 9,
+      "solution": [
+       "Escape",
+       "k",
+       "k",
+       "O",
+       "f",
+       "o",
+       "x"
+      ],
+      "addedLine": "  fox"
+     }
+    ]
+   }
+  }
+ },
+ "small-edits": {
+  "title": "Making Small Edits",
+  "blocks": [
+   {
+    "type": "h1",
+    "blocks": [
+     "Making Small Edits"
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "In this lesson, you will learn how to make small edits to your text using the ",
+     {
+      "inline": "kbd",
+      "text": "s"
+     },
+     ", ",
+     {
+      "inline": "kbd",
+      "text": "x"
+     },
+     ", and ",
+     {
+      "inline": "kbd",
+      "text": "r"
+     },
+     " operators."
+    ]
+   },
+   {
+    "type": "component",
+    "name": "SmallEditsExampleKeys"
+   },
+   {
+    "type": "h2",
+    "blocks": [
+     {
+      "inline": "a",
+      "text": "#",
+      "href": "#why-not-use-arrow-keys"
+     },
+     "When to use ",
+     {
+      "inline": "kbd",
+      "text": "r"
+     },
+     " vs ",
+     {
+      "inline": "kbd",
+      "text": "s"
+     }
+    ],
+    "id": "why-not-use-arrow-keys"
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "The ",
+     {
+      "inline": "kbd",
+      "text": "r"
+     },
+     " operator is useful when you want to replace a single character with another character. It's a nice way to quickly correct a typo without leaving normal mode."
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "The ",
+     {
+      "inline": "kbd",
+      "text": "s"
+     },
+     " operator is useful when you want to replace a single character with multiple characters via insert mode."
+    ]
+   }
+  ],
+  "playground": {
+   "challenge": {
+    "id": "small-edits",
+    "version": "1.0.0",
+    "text": "const foo = findOldestUser(users);\nconst bar = findYoungestUser(users);\nconsole.log(oldestUser, youngestUser);",
+    "goalsToComplete": 10,
+    "targetSecondsToComplete": 50,
+    "nextGoalStrategy": "hardCoded",
+    "goalAdders": [
+     "SubstituteGoalAdder",
+     "DeleteCharAdder",
+     "ReplaceCharAdder"
+    ],
+    "extraTopPadding": true
+   }
+  }
+ },
+ "till": {
+  "title": "Till Motion",
+  "blocks": [
+   {
+    "type": "h1",
+    "blocks": [
+     "Till Motion"
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "Use the till motions to quickly jump till (just before) a specific character within a line."
+    ]
+   },
+   {
+    "type": "keyExample",
+    "char": "t",
+    "label": [
+     {
+      "inline": "span",
+      "text": "move forward till (just before) the next occurrence of {char} within the line."
+     }
+    ],
+    "exampleCode": "const { username, userId } = useSelector(selectUser);",
+    "keysToApply": [
+     "t",
+     "("
+    ],
+    "chars": [
+     "t",
+     "char"
+    ]
+   },
+   {
+    "type": "keyExample",
+    "char": "T",
+    "label": [
+     {
+      "inline": "span",
+      "text": "move backward till (just before) the previous occurrence of  {char} within the line."
+     }
+    ],
+    "exampleCode": "const { username, userId } = useSelector(selectUser);",
+    "keysToApply": [
+     "T",
+     ","
+    ],
+    "chars": [
+     "T",
+     "char"
+    ],
+    "keysToApplyBeforeExample": [
+     "$"
+    ]
+   },
+   {
+    "type": "keyExample",
+    "char": ";",
+    "label": [
+     {
+      "inline": "span",
+      "text": "repeat the last till motion."
+     }
+    ],
+    "exampleCode": "const s = getHighScore({ user: 'id123:456' });",
+    "keysToApply": [
+     "t",
+     ":",
+     ";"
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     {
+      "inline": "strong",
+      "text": "Note:"
+     },
+     " The till motions can ",
+     {
+      "inline": "strong",
+      "text": "only"
+     },
+     " be used to navigate till characters ",
+     {
+      "inline": "span",
+      "text": "within the current line",
+      "className": "italic"
+     },
+     ". If no matching character is found in the current line, the cursor will not move."
+    ]
+   },
+   {
+    "type": "h2",
+    "blocks": [
+     {
+      "inline": "a",
+      "text": "#",
+      "href": "#why-not-use-arrow-keys"
+     },
+     "When to use ",
+     {
+      "inline": "kbd",
+      "text": "t"
+     },
+     " and ",
+     {
+      "inline": "kbd",
+      "text": "T"
+     },
+     " motions?"
+    ],
+    "id": "why-not-use-arrow-keys"
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "The till motions are useful when you want to quickly jump till (just before) a specific character within a line, especially if the character is far from the current position."
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "These motions are frequently used to jump till symbols such as ",
+     {
+      "inline": "kbd",
+      "text": "("
+     },
+     " and ",
+     {
+      "inline": "kbd",
+      "text": "{"
+     },
+     ", or till capital letters in camelCase or PascalCase identifiers."
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "The main difference between find (",
+     {
+      "inline": "kbd",
+      "text": "f"
+     },
+     ") and till (",
+     {
+      "inline": "kbd",
+      "text": "t"
+     },
+     ") is that find jumps to the character, while till jumps till (just before) the character. This is particularly useful when you want to make changes or selections that don't include the target character itself."
+    ]
+   }
+  ],
+  "playground": {
+   "challenge": {
+    "id": "till",
+    "version": "0.0.1",
+    "text": "// use t to jump till the target\nconst total = sum(items.filter(x => x.active));\nconst users = getUsers({ active: true });\n",
+    "goalsToComplete": 10,
+    "targetSecondsToComplete": 30,
+    "extraTopPadding": true,
+    "goalAdders": [
+     "TillCharAdder"
+    ],
+    "nextGoalStrategy": "hardCoded",
+    "startingPosition": {
+     "x": 0,
+     "y": 1
+    }
+   }
+  }
+ },
+ "uppercase-commands": {
+  "title": "Uppercase Commands",
+  "blocks": [
+   {
+    "type": "h1",
+    "blocks": [
+     "Uppercase Commands"
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "Many vim commands have an ",
+     {
+      "inline": "strong",
+      "text": "uppercase"
+     },
+     " variation."
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "Hold ",
+     {
+      "inline": "kbd",
+      "text": "Shift"
+     },
+     " and the command does ",
+     {
+      "inline": "strong",
+      "text": "a bigger version of the same thing"
+     },
+     "."
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "You already know ",
+     {
+      "inline": "kbd",
+      "text": "i"
+     },
+     " and ",
+     {
+      "inline": "kbd",
+      "text": "a"
+     },
+     ", which enter insert mode right around the cursor. Their uppercase variations reach all the way to the ends of the line."
+    ]
+   },
+   {
+    "type": "h2",
+    "blocks": [
+     {
+      "inline": "a",
+      "text": "#",
+      "href": "#insert"
+     },
+     "Insert: ",
+     {
+      "inline": "kbd",
+      "text": "i"
+     },
+     " vs ",
+     {
+      "inline": "kbd",
+      "text": "I"
+     }
+    ],
+    "id": "insert"
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "Both start insert mode, but ",
+     {
+      "inline": "kbd",
+      "text": "I"
+     },
+     " doesn't care where the cursor is. It always jumps to the start of the line."
+    ]
+   },
+   {
+    "type": "keyExample",
+    "char": "i",
+    "label": [
+     {
+      "inline": "span",
+      "text": "insert before the cursor"
+     }
+    ],
+    "exampleCode": "const mesage = 'hi';",
+    "keysToApply": [
+     "i",
+     "s"
+    ],
+    "keysToApplyBeforeExample": [
+     "w",
+     "l",
+     "l"
+    ],
+    "goalType": "insert_text"
+   },
+   {
+    "type": "keyExample",
+    "char": "I",
+    "label": [
+     {
+      "inline": "span",
+      "text": "insert at the start of the line"
+     }
+    ],
+    "exampleCode": "onst message = 'hi';",
+    "keysToApply": [
+     "I",
+     "c"
+    ],
+    "keysToApplyBeforeExample": [
+     "w",
+     "l",
+     "l"
+    ],
+    "goalType": "insert_text",
+    "codeAreaClassName": "pl-2"
+   },
+   {
+    "type": "h2",
+    "blocks": [
+     {
+      "inline": "a",
+      "text": "#",
+      "href": "#append"
+     },
+     "Append: ",
+     {
+      "inline": "kbd",
+      "text": "a"
+     },
+     " vs ",
+     {
+      "inline": "kbd",
+      "text": "A"
+     }
+    ],
+    "id": "append"
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "The same goes for ",
+     {
+      "inline": "kbd",
+      "text": "a"
+     },
+     ": lowercase appends just after the cursor, and ",
+     {
+      "inline": "kbd",
+      "text": "A"
+     },
+     " appends at the very end of the line."
+    ]
+   },
+   {
+    "type": "keyExample",
+    "char": "a",
+    "label": [
+     {
+      "inline": "span",
+      "text": "append after the cursor"
+     }
+    ],
+    "exampleCode": "const nme = 'Ada';",
+    "keysToApply": [
+     "a",
+     "a"
+    ],
+    "keysToApplyBeforeExample": [
+     "w"
+    ],
+    "goalType": "insert_text"
+   },
+   {
+    "type": "keyExample",
+    "char": "A",
+    "label": [
+     {
+      "inline": "span",
+      "text": "append at the end of the line"
+     }
+    ],
+    "exampleCode": "const name = 'Ada'",
+    "keysToApply": [
+     "A",
+     ";"
+    ],
+    "keysToApplyBeforeExample": [
+     "w"
+    ],
+    "goalType": "insert_text"
+   },
+   {
+    "type": "h2",
+    "blocks": [
+     {
+      "inline": "a",
+      "text": "#",
+      "href": "#everywhere"
+     },
+     "You'll See It Everywhere"
+    ],
+    "id": "everywhere"
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "As you learn more commands, look for their uppercase variations. A few you'll meet soon:"
+    ]
+   },
+   {
+    "type": "raw",
+    "node": {
+     "tag": "ul",
+     "className": "mb-6 grid gap-y-3 font-medium sm:grid-cols-[max-content_auto_1fr] sm:items-center sm:gap-x-4 sm:gap-y-4",
+     "children": [
+      {
+       "tag": "li",
+       "className": "contents",
+       "children": [
+        {
+         "tag": "span",
+         "className": "flex items-center gap-3 text-base-content/60",
+         "children": [
+          {
+           "inline": "kbd",
+           "text": "w"
+          },
+          "next word"
+         ]
+        },
+        {
+         "tag": "span",
+         "className": "hidden text-base-content/40 sm:block",
+         "children": "→"
+        },
+        {
+         "tag": "span",
+         "className": "flex items-center gap-3",
+         "children": [
+          {
+           "inline": "kbd",
+           "text": "W"
+          },
+          {
+           "tag": "span",
+           "className": "text-fg",
+           "children": "next WORD, skipping punctuation"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "li",
+       "className": "contents",
+       "children": [
+        {
+         "tag": "span",
+         "className": "flex items-center gap-3 text-base-content/60",
+         "children": [
+          {
+           "inline": "kbd",
+           "text": "d"
+          },
+          "delete"
+         ]
+        },
+        {
+         "tag": "span",
+         "className": "hidden text-base-content/40 sm:block",
+         "children": "→"
+        },
+        {
+         "tag": "span",
+         "className": "flex items-center gap-3",
+         "children": [
+          {
+           "inline": "kbd",
+           "text": "D"
+          },
+          {
+           "tag": "span",
+           "className": "text-fg",
+           "children": "delete to the end of the line"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "li",
+       "className": "contents",
+       "children": [
+        {
+         "tag": "span",
+         "className": "flex items-center gap-3 text-base-content/60",
+         "children": [
+          {
+           "inline": "kbd",
+           "text": "c"
+          },
+          "change"
+         ]
+        },
+        {
+         "tag": "span",
+         "className": "hidden text-base-content/40 sm:block",
+         "children": "→"
+        },
+        {
+         "tag": "span",
+         "className": "flex items-center gap-3",
+         "children": [
+          {
+           "inline": "kbd",
+           "text": "C"
+          },
+          {
+           "tag": "span",
+           "className": "text-fg",
+           "children": "change to the end of the line"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "Not every uppercase key follows the rule. For example, ",
+     {
+      "inline": "kbd",
+      "text": "O"
+     },
+     " opens a new line above instead of below. But when you meet a capital letter, “a bigger version” is a great first guess."
+    ]
+   },
+   {
+    "type": "p",
+    "blocks": [
+     "Next, you'll put ",
+     {
+      "inline": "kbd",
+      "text": "I"
+     },
+     " and ",
+     {
+      "inline": "kbd",
+      "text": "A"
+     },
+     " to work in Insert at Line Ends."
+    ]
+   }
+  ],
+  "playground": null
+ }
+}

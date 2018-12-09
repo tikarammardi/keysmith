@@ -1,0 +1,26 @@
+[
+ {
+  "id": "scroll-task-list",
+  "brackets": true,
+  "text": "const tasks = [draft, review, publish];\nconst options = { limit: 10, sort: \"recent\" };\n\nfunction loadTasks() {\n  const cached = readCache();\n  if (cached) {\n    return cached;\n  }\n  return fetchTasks(options);\n}\n\nfunction showTasks(items) {\n  clearList();\n  for (const item of items) {\n    const label = formatLabel(item);\n    appendRow(label);\n  }\n  updateCount(items.length);\n}\n\nfunction completeTask(task) {\n  task.done = true;\n  saveTask(task);\n  showTasks(tasks);\n}\n\nfunction refreshTasks() {\n  const latest = loadTasks();\n  saveCache(latest);\n  showTasks(latest);\n}\n\nrefreshTasks();\n",
+  "lang": "js"
+ },
+ {
+  "id": "scroll-image-gallery",
+  "brackets": true,
+  "text": "const photos = [forest, coast, city];\nconst settings = { width: 640, quality: \"high\" };\n\nfunction loadPhoto(id) {\n  const photo = findPhoto(id);\n  if (!photo) {\n    return placeholder;\n  }\n  return resizePhoto(photo, settings);\n}\n\nfunction renderGallery(items) {\n  clearGallery();\n  for (const item of items) {\n    const preview = loadPhoto(item.id);\n    appendPreview(preview);\n  }\n  updateCaption(items.length);\n}\n\nfunction favoritePhoto(photo) {\n  photo.favorite = true;\n  savePhoto(photo);\n  renderGallery(photos);\n}\n\nfunction refreshGallery() {\n  const latest = fetchPhotos();\n  cachePhotos(latest);\n  renderGallery(latest);\n}\n\nrefreshGallery();\n",
+  "lang": "js"
+ },
+ {
+  "id": "scroll-go-router",
+  "brackets": true,
+  "lang": "go",
+  "text": "// router.go - the api gateway route table.\n\ntype Route struct {\n\tMethod  string\n\tPath    string\n\tHandler Handler\n\tTimeout time.Duration\n}\n\nvar routes = []Route{\n\t{\"GET\", \"/health\", healthCheck, 2 * time.Second},\n\t{\"GET\", \"/v1/orders\", listOrders, 5 * time.Second},\n\t{\"POST\", \"/v1/orders\", createOrder, 10 * time.Second},\n\t{\"PATCH\", \"/v1/users/:id\", updateUser, 5 * time.Second},\n\t{\"DELETE\", \"/v1/cache\", flushCache, 15 * time.Second},\n}\n\nfunc route(method, path string) (Handler, bool) {\n\tfor _, r := range routes {\n\t\tif r.Method == method && r.Path == path {\n\t\t\treturn r.Handler, true\n\t\t}\n\t}\n\treturn nil, false\n}\n\nfunc gateway(w http.ResponseWriter, r *http.Request) {\n\thandler, ok := route(r.Method, r.URL.Path)\n\tif !ok {\n\t\tw.WriteHeader(http.StatusNotFound)\n\t\treturn\n\t}\n\tctx, cancel := context.WithTimeout(r.Context(), routeTimeout)\n\tdefer cancel()\n\thandler(ctx, w, r)\n}\n\nfunc flushCache(ctx context.Context, w http.ResponseWriter, r *http.Request) {\n\tif err := cache.Flush(ctx); err != nil {\n\t\tw.WriteHeader(http.StatusBadGateway)\n\t\treturn\n\t}\n\tw.WriteHeader(http.StatusNoContent)\n}\n"
+ },
+ {
+  "id": "scroll-yaml-manifest",
+  "brackets": false,
+  "lang": "yaml",
+  "text": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: api\n  labels:\n    app: api\n\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: api\n  template:\n    metadata:\n      labels:\n        app: api\n    spec:\n      containers:\n        - name: api\n          image: registry.internal/api:1.42.0\n          ports:\n            - containerPort: 8080\n          env:\n            - name: LOG_LEVEL\n              value: \"warn\"\n            - name: DB_HOST\n              value: \"postgres.internal\"\n          readinessProbe:\n            httpGet:\n              path: /health\n              port: 8080\n            initialDelaySeconds: 3\n          resources:\n            limits:\n              memory: 512Mi\n              cpu: \"750m\"\n---\n\napiVersion: v1\nkind: Service\nmetadata:\n  name: api\nspec:\n  selector:\n    app: api\n  ports:\n    - port: 80\n      targetPort: 8080\n  type: ClusterIP\n"
+ }
+]
