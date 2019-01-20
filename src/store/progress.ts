@@ -371,3 +371,5 @@ export function longestStreak(goalsByDay: Record<string, number>): number {
 // commit-268: docs: asset captures of original app
 
 // c61: feat(store): progress persistence with localStorag
+
+// c62: feat(store): streak calculation (local date bucket
