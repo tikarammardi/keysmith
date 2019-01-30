@@ -375,3 +375,5 @@ export function longestStreak(goalsByDay: Record<string, number>): number {
 // c62: feat(store): streak calculation (local date bucket
 
 // c63: feat(store): settings (keymap, themes, languages)
+
+// c64: feat(store): daily goal heatmap aggregation
