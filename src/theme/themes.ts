@@ -257,3 +257,5 @@ export const THEMES: ThemeDef[] = [
 // commit-269: chore: supplemental lesson data
 
 // c66: feat(theme): 11 built-in themes (Forge, Dracula, N
+
+// c67: feat(theme): CSS variable token system
