@@ -1,0 +1,433 @@
+@import "tailwindcss";
+
+/* ── Keysmith token system (themeable) ─────────────────────────────────────
+   Themes set `--t-*` primitives on <html> (src/theme/themes.ts → applyTheme).
+   Tailwind color utilities compile INLINE from them, so `[data-theme]` swaps
+   the whole chrome instantly. Forge is the :root baseline below.
+   Surface tokens (edge/card/editor) fall back to color-mix derivations of the
+   core quintet, so a theme only needs: ink, panel, mut, fg, acc (+ onacc and
+   the mode/syntax family if it wants its own voice).                        */
+
+:root {
+  /* forge — warm iron charcoals, molten-ember accent */
+  --t-ink: #16120d; /* page background */
+  --t-panel: #1e1913; /* nav / sidebar / pills */
+  --t-card: #251f17; /* cards */
+  --t-editor: #100d0a; /* editor background (recessed) */
+  --t-edge: #372e22; /* borders */
+  --t-fg: #ede4d3; /* primary text (parchment) */
+  --t-mut: #9c8f7b; /* muted text */
+  --t-acc: #ee8a2d; /* primary accent */
+  --t-onacc: #16120d; /* text on accent surfaces */
+
+  /* vim mode colors — normal / visual / command */
+  --t-blu: #9db8c9; /* steel */
+  --t-pnk: #cf8fb4; /* mauve */
+  --t-amb: #d8b96a; /* gold */
+
+  /* syntax highlighting */
+  --t-copper: #e8a87c;
+  --t-lav: #c4a7e8;
+  --t-gold: #d4b95f;
+  --t-rust: #dd7a62;
+  --t-smoke: #75695a;
+  --t-steel: #9db8c9;
+  --t-parch: #e6ddce;
+  --t-iron: #8d8271;
+
+  /* ember heat scale (stats heatmap) */
+  --t-ember-1: #4a3418;
+  --t-ember-2: #7c4e22;
+  --t-ember-3: #b3702e;
+}
+
+@theme inline {
+  --color-ink: var(--t-ink);
+  --color-panel: var(--t-panel);
+  --color-card: var(
+    --t-card,
+    color-mix(in oklab, var(--t-panel) 45%, var(--t-ink))
+  );
+  --color-editor: var(
+    --t-editor,
+    color-mix(in oklab, var(--t-ink) 70%, black)
+  );
+  --color-edge: var(
+    --t-edge,
+    color-mix(in oklab, var(--t-fg) 14%, var(--t-ink))
+  );
+  --color-fg: var(--t-fg);
+  --color-mut: var(--t-mut);
+
+  --color-acc: var(--t-acc);
+  --color-onacc: var(--t-onacc, #14110c);
+  --color-blu: var(--t-blu);
+  --color-pnk: var(--t-pnk);
+  --color-amb: var(--t-amb);
+
+  --color-copper: var(--t-copper);
+  --color-lav: var(--t-lav);
+  --color-gold: var(--t-gold);
+  --color-rust: var(--t-rust);
+  --color-smoke: var(--t-smoke);
+  --color-steel: var(--t-steel);
+  --color-parch: var(--t-parch);
+  --color-iron: var(--t-iron);
+
+  --color-ember-1: var(--t-ember-1);
+  --color-ember-2: var(--t-ember-2);
+  --color-ember-3: var(--t-ember-3);
+
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, "Cascadia Code", Menlo,
+    Consolas, monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif;
+}
+
+/* mirror block: JS-side styles may reference var(--color-*) directly
+   (e.g. TopNav's SVG fill). Keep them resolvable alongside the utilities. */
+:root {
+  --color-ink: var(--t-ink);
+  --color-panel: var(--t-panel);
+  --color-card: var(
+    --t-card,
+    color-mix(in oklab, var(--t-panel) 45%, var(--t-ink))
+  );
+  --color-edge: var(
+    --t-edge,
+    color-mix(in oklab, var(--t-fg) 14%, var(--t-ink))
+  );
+  --color-fg: var(--t-fg);
+  --color-mut: var(--t-mut);
+  --color-acc: var(--t-acc);
+}
+
+html,
+body {
+  background: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+}
+
+/* ── keycaps (iron plate) ─────────────────────────────────────────────── */
+
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 0.375rem;
+  border: 1px solid color-mix(in oklab, var(--t-fg) 20%, var(--t-panel));
+  border-bottom-width: 2px;
+  background: var(--t-panel);
+  color: color-mix(in oklab, var(--t-fg) 82%, var(--t-mut));
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ── keyrow navigation (Keysmith's own) ──────────────────────────────────
+   The nav is a keyboard row: brand typed from a keycap, items that hammer
+   down like keys, and the active route rendered as a struck-hot key.      */
+
+.keynav-brand {
+  display: inline-grid;
+  place-items: center;
+  height: 1.8rem;
+  min-width: 2rem;
+  border-radius: 0.45rem;
+  border: 1px solid color-mix(in oklab, var(--t-acc) 38%, var(--t-edge));
+  border-bottom-width: 3px;
+  background: var(--t-panel);
+  color: var(--color-acc);
+  font-family: var(--font-mono);
+  font-weight: 900;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.keynav-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.75rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--color-edge);
+  border-bottom-width: 3px;
+  background: linear-gradient(
+    color-mix(in oklab, var(--t-card) 90%, white 4%),
+    var(--t-panel)
+  );
+  color: var(--color-mut);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    transform 0.08s ease,
+    border-color 0.12s ease,
+    background 0.12s ease,
+    color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.keynav-key:hover {
+  color: var(--color-fg);
+  border-color: color-mix(in oklab, var(--t-fg) 20%, var(--t-panel));
+  transform: translateY(-1px);
+}
+
+.keynav-key:focus-visible {
+  outline: none;
+  border-color: var(--color-acc);
+  color: var(--color-fg);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--t-acc) 35%, transparent);
+}
+
+/* struck key: plate compresses, ember heat bleeding up from beneath */
+.keynav-key[data-active='true'],
+.keynav-key[data-flash='true'] {
+  color: var(--color-fg);
+  border-color: color-mix(in oklab, var(--t-acc) 45%, var(--t-edge));
+  background: color-mix(in oklab, var(--t-acc) 16%, var(--t-panel));
+  transform: translateY(1px);
+  /* keep the text baseline stable while the bottom bevel compresses */
+  padding-bottom: calc(0.32rem + 2px);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--t-acc) 15%, transparent),
+    inset 0 -3px 8px -2px color-mix(in oklab, var(--t-acc) 55%, transparent);
+}
+
+.keynav-key[data-active='true'] .keynav-hint,
+.keynav-key[data-flash='true'] .keynav-hint {
+  color: var(--color-acc);
+  border-color: color-mix(in oklab, var(--t-acc) 45%, var(--t-edge));
+}
+
+.keynav-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.05rem;
+  padding: 0.12rem 0.25rem;
+  border: 1px solid var(--color-edge);
+  border-radius: 0.25rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1;
+  color: currentColor;
+  opacity: 0.75;
+}
+
+.keynav-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 0.45rem;
+  border: 1px solid transparent;
+  padding: 0.3rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-mut);
+  transition: color 0.12s ease;
+}
+
+.keynav-streak:hover {
+  color: var(--color-acc);
+}
+
+.keynav-streak:focus-visible {
+  outline: none;
+  border-color: var(--color-acc);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--t-acc) 35%, transparent);
+}
+
+/* ── the keychain — lesson sidebar, our own chrome ───────────────────────
+   Tracks are "keyarks": number + name + alive ember heat bar of completion.
+   Lessons hang on a rail like keys; done keys are struck, the active lesson
+   is hot. A lesson's keys collapse into one chord chip.                    */
+
+.keymark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.keymark__strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-edge);
+  overflow: hidden;
+}
+
+.keymark__heat {
+  position: absolute;
+  inset: 0;
+  background: var(--color-acc);
+}
+
+.keyrail {
+  position: relative;
+}
+
+.keyrail::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--color-edge);
+}
+
+.keynode {
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  border: 1px solid var(--color-edge);
+  background: color-mix(in oklab, var(--t-panel) 72%, var(--t-ink));
+  color: var(--color-acc);
+  font-size: 9px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* struck key: this lesson is done */
+.keynode[data-done='true'] {
+  border-color: color-mix(in oklab, var(--t-acc) 38%, var(--t-edge));
+  background: color-mix(in oklab, var(--t-acc) 16%, var(--t-panel));
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--t-acc) 20%, transparent),
+    inset 0 -2px 5px -1px color-mix(in oklab, var(--t-acc) 50%, transparent);
+}
+
+/* hot key: the lesson you are reading */
+.keynode[data-hot='true'] {
+  border-color: color-mix(in oklab, var(--t-acc) 45%, var(--t-edge));
+  background: color-mix(in oklab, var(--t-acc) 16%, var(--t-panel));
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--t-acc) 25%, transparent),
+    inset 0 -3px 7px -1px color-mix(in oklab, var(--t-acc) 60%, transparent);
+  transform: scale(1.25);
+}
+
+.keychord {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 0.3rem;
+  border: 1px solid var(--color-edge);
+  border-bottom-width: 2px;
+  background: color-mix(in oklab, var(--t-panel) 68%, var(--t-ink));
+  color: var(--color-iron);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 0.18rem 0.5rem;
+  white-space: nowrap;
+}
+
+/* ── blinking insert caret (molten) ───────────────────────────────────── */
+
+@keyframes vh-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.vh-caret {
+  animation: vh-blink 1.1s steps(1) infinite;
+}
+
+/* ── must-undo wiggle ─────────────────────────────────────────────────── */
+
+@keyframes vh-wiggle {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+.vh-wiggle {
+  animation: vh-wiggle 0.45s ease-in-out;
+}
+
+/* ── callout pop ──────────────────────────────────────────────────────── */
+
+@keyframes vh-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.vh-pop {
+  animation: vh-pop 0.18s ease-out;
+}
+
+/* ── goal target marker (emerald outline, like the original) ──────────── */
+
+@keyframes vh-target-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.vh-target-in {
+  animation: vh-target-in 0.15s ease-out;
+}
+
+/* ── scrollbar (subtle, warm) ─────────────────────────────────────────── */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-edge) transparent;
+}
+
+/* commit-73: feat(web): app shell, routing, global styles */
+
+/* commit-70: feat(web): app shell, routing, global styles */
+
+/* c69: feat(web): app shell, routing, global styles (webp */
