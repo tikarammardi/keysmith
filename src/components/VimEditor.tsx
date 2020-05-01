@@ -425,3 +425,5 @@ export function VimEditor({
 // commit-261: fix: regenerateGoal pure seed function
 
 // c71: feat(web): VimEditor component
+
+// c90: refactor(web): interactive example components
