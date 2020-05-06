@@ -278,3 +278,5 @@ export function CodeView({
 // commit-262: fix: applyGoalStart clears commandPrefix
 
 // c72: feat(web): CodeView component
+
+// c91: refactor(web): playground panel resize handling
