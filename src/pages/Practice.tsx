@@ -228,3 +228,5 @@ export function PracticePage(): React.JSX.Element {
 // commit-263: feat: web keyseq 93/93 winnable validation
 
 // c86: feat(web): Practice page
+
+// c92: refactor(web): lesson sidebar collapse/expand
