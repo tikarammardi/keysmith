@@ -403,3 +403,5 @@ export function SettingsPage(): React.JSX.Element {
 // commit-264: feat: full Playwright journey (128 steps)
 
 // c87: feat(web): Settings page
+
+// c93: refactor(web): practice skill list with categories
