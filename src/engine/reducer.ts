@@ -1839,3 +1839,5 @@ export function applyKey(prev: VimState, rawKey: string): VimState {
 // c16: feat(engine): repeat (.) and macro support
 
 // c17: feat(engine): undo/redo stack with branch support
+
+// c94: refactor(web): settings dialog confirmations
