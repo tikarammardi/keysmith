@@ -417,3 +417,5 @@ export function searchPattern(
 // commit-266: fix: TUI journey exit code handling
 
 // c10: feat(engine): motion primitives (word, line, parag
+
+// c95: refactor(web): stats command mastery table
