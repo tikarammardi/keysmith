@@ -1384,3 +1384,5 @@ function firstNonBlank(line: string): number {
 // c36: feat(engine): VisualLineSwitchEndAdder, VisualSele
 
 // c37: feat(engine): VisualLineSelectAdder, text object a
+
+// c96: feat(a11y): VimEditor ARIA labels and focus manage
