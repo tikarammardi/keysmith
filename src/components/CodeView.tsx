@@ -280,3 +280,5 @@ export function CodeView({
 // c72: feat(web): CodeView component
 
 // c91: refactor(web): playground panel resize handling
+
+// c98: feat(a11y): focus trap in modals and dialogs
