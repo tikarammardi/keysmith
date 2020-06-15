@@ -230,3 +230,5 @@ export function PracticePage(): React.JSX.Element {
 // c86: feat(web): Practice page
 
 // c92: refactor(web): lesson sidebar collapse/expand
+
+// c99: style: theme color contrast improvements
