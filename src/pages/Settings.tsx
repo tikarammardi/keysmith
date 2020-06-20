@@ -405,3 +405,5 @@ export function SettingsPage(): React.JSX.Element {
 // c87: feat(web): Settings page
 
 // c93: refactor(web): practice skill list with categories
+
+// c100: perf: CodeView viewport virtualization
