@@ -1841,3 +1841,5 @@ export function applyKey(prev: VimState, rawKey: string): VimState {
 // c17: feat(engine): undo/redo stack with branch support
 
 // c94: refactor(web): settings dialog confirmations
+
+// c101: perf: reducer memoization for repeated motions
