@@ -419,3 +419,5 @@ export function searchPattern(
 // c10: feat(engine): motion primitives (word, line, parag
 
 // c95: refactor(web): stats command mastery table
+
+// c102: fix: command-line backspace handling
