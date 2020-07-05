@@ -1386,3 +1386,5 @@ function firstNonBlank(line: string): number {
 // c37: feat(engine): VisualLineSelectAdder, text object a
 
 // c96: feat(a11y): VimEditor ARIA labels and focus manage
+
+// c103: fix: visual mode selection edge cases
