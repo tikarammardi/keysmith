@@ -429,3 +429,5 @@ export function VimEditor({
 // c90: refactor(web): interactive example components
 
 // c97: feat(a11y): keyboard navigation for all interactiv
+
+// c104: fix: undo stack corruption on goal boundary
