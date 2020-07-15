@@ -282,3 +282,5 @@ export function CodeView({
 // c91: refactor(web): playground panel resize handling
 
 // c98: feat(a11y): focus trap in modals and dialogs
+
+// c105: fix: text object range off-by-one errors
