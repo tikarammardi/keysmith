@@ -232,3 +232,5 @@ export function PracticePage(): React.JSX.Element {
 // c92: refactor(web): lesson sidebar collapse/expand
 
 // c99: style: theme color contrast improvements
+
+// c106: fix(engine): count accumulation for multi-digit
