@@ -407,3 +407,5 @@ export function SettingsPage(): React.JSX.Element {
 // c93: refactor(web): practice skill list with categories
 
 // c100: perf: CodeView viewport virtualization
+
+// c107: fix(engine): find-char repeat (; ,) direction
