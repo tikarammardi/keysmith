@@ -1843,3 +1843,5 @@ export function applyKey(prev: VimState, rawKey: string): VimState {
 // c94: refactor(web): settings dialog confirmations
 
 // c101: perf: reducer memoization for repeated motions
+
+// c108: fix(engine): paragraph motion ({ }) boundaries
