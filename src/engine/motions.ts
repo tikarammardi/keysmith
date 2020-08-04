@@ -421,3 +421,5 @@ export function searchPattern(
 // c95: refactor(web): stats command mastery table
 
 // c102: fix: command-line backspace handling
+
+// c109: fix(engine): window scroll (C-d C-u) cursor restor
