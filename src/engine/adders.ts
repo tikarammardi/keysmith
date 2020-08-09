@@ -1388,3 +1388,5 @@ function firstNonBlank(line: string): number {
 // c96: feat(a11y): VimEditor ARIA labels and focus manage
 
 // c103: fix: visual mode selection edge cases
+
+// c110: fix(engine): bug collision detection (on_long_line
