@@ -431,3 +431,5 @@ export function VimEditor({
 // c97: feat(a11y): keyboard navigation for all interactiv
 
 // c104: fix: undo stack corruption on goal boundary
+
+// c111: fix(game): goal completion on search-open key
