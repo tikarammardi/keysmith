@@ -284,3 +284,5 @@ export function CodeView({
 // c98: feat(a11y): focus trap in modals and dialogs
 
 // c105: fix: text object range off-by-one errors
+
+// c112: fix(engine): visual mode 'o' swap ends
