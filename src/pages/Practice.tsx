@@ -234,3 +234,5 @@ export function PracticePage(): React.JSX.Element {
 // c99: style: theme color contrast improvements
 
 // c106: fix(engine): count accumulation for multi-digit
+
+// c113: fix(engine): text object 'ip'/'ap' blank line hand
