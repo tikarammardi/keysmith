@@ -409,3 +409,5 @@ export function SettingsPage(): React.JSX.Element {
 // c100: perf: CodeView viewport virtualization
 
 // c107: fix(engine): find-char repeat (; ,) direction
+
+// c114: fix(engine): 'gE' motion end-of-word
