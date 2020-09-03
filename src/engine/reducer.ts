@@ -1845,3 +1845,5 @@ export function applyKey(prev: VimState, rawKey: string): VimState {
 // c101: perf: reducer memoization for repeated motions
 
 // c108: fix(engine): paragraph motion ({ }) boundaries
+
+// c115: fix(engine): 'ge' motion cross-line
