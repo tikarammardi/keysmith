@@ -423,3 +423,5 @@ export function searchPattern(
 // c102: fix: command-line backspace handling
 
 // c109: fix(engine): window scroll (C-d C-u) cursor restor
+
+// c116: fix(engine): '0' motion with count
