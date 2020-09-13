@@ -1390,3 +1390,5 @@ function firstNonBlank(line: string): number {
 // c103: fix: visual mode selection edge cases
 
 // c110: fix(engine): bug collision detection (on_long_line
+
+// c117: fix(engine): '_' motion first non-blank
