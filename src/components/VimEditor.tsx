@@ -433,3 +433,5 @@ export function VimEditor({
 // c104: fix: undo stack corruption on goal boundary
 
 // c111: fix(game): goal completion on search-open key
+
+// c118: fix(engine): '$' motion end-of-line with count
