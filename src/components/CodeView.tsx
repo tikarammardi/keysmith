@@ -286,3 +286,5 @@ export function CodeView({
 // c105: fix: text object range off-by-one errors
 
 // c112: fix(engine): visual mode 'o' swap ends
+
+// c119: feat(web): Tab+Enter restart on win overlay
