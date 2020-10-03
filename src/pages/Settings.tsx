@@ -411,3 +411,5 @@ export function SettingsPage(): React.JSX.Element {
 // c107: fix(engine): find-char repeat (; ,) direction
 
 // c114: fix(engine): 'gE' motion end-of-word
+
+// c121: feat(web): 404 page for unknown routes
