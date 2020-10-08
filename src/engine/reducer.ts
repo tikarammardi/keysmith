@@ -1847,3 +1847,5 @@ export function applyKey(prev: VimState, rawKey: string): VimState {
 // c108: fix(engine): paragraph motion ({ }) boundaries
 
 // c115: fix(engine): 'ge' motion cross-line
+
+// c122: feat(web): keyboard shortcuts (g/p/t/l) globally
