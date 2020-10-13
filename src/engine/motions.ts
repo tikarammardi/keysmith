@@ -425,3 +425,5 @@ export function searchPattern(
 // c109: fix(engine): window scroll (C-d C-u) cursor restor
 
 // c116: fix(engine): '0' motion with count
+
+// c123: feat(web): editor blocks shortcuts in normal mode
