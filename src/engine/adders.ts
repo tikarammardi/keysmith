@@ -1392,3 +1392,5 @@ function firstNonBlank(line: string): number {
 // c110: fix(engine): bug collision detection (on_long_line
 
 // c117: fix(engine): '_' motion first non-blank
+
+// c124: fix(web): goal task callout positioning
