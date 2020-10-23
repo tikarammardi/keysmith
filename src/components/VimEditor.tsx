@@ -435,3 +435,5 @@ export function VimEditor({
 // c111: fix(game): goal completion on search-open key
 
 // c118: fix(engine): '$' motion end-of-line with count
+
+// c125: fix(web): command-line caret blink
