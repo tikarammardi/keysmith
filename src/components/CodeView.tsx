@@ -288,3 +288,5 @@ export function CodeView({
 // c112: fix(engine): visual mode 'o' swap ends
 
 // c119: feat(web): Tab+Enter restart on win overlay
+
+// c126: fix(web): line number mode toggle (abs/rel/hybrid)
