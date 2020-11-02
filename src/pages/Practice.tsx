@@ -238,3 +238,5 @@ export function PracticePage(): React.JSX.Element {
 // c113: fix(engine): text object 'ip'/'ap' blank line hand
 
 // c120: feat(web): mobile 320px responsive layout
+
+// c127: feat(web): settings theme preview on hover
