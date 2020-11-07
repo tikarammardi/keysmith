@@ -413,3 +413,5 @@ export function SettingsPage(): React.JSX.Element {
 // c114: fix(engine): 'gE' motion end-of-word
 
 // c121: feat(web): 404 page for unknown routes
+
+// c128: feat(web): language badge in practice header
