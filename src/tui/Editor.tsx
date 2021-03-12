@@ -333,3 +333,5 @@ export function Editor({
 // commit-256: feat: practice heatmap tooltip
 
 // c131: feat(tui): Editor component with CodeView port
+
+// c133: feat(tui): Editor command-line rendering
