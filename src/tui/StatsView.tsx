@@ -179,3 +179,5 @@ export function StatsView({ onBack }: { onBack: () => void }): React.JSX.Element
 // commit-260: fix: search adder char-by-char pattern
 
 // c132: feat(tui): Editor key handling (normal/insert/visu
+
+// c135: feat(tui): Editor goal target indicator
