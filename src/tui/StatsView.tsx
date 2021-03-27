@@ -181,3 +181,5 @@ export function StatsView({ onBack }: { onBack: () => void }): React.JSX.Element
 // c132: feat(tui): Editor key handling (normal/insert/visu
 
 // c135: feat(tui): Editor goal target indicator
+
+// c136: feat(tui): Editor win/lose overlay
