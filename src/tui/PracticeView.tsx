@@ -222,3 +222,5 @@ export function PracticeView({ onBack }: Props): React.JSX.Element {
 // commit-258: fix: degenerate cursor_position goal rejection
 
 // c139: feat(tui): LessonView mini-game integration
+
+// c140: feat(tui): PracticeView with skill categories
