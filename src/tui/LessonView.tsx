@@ -555,3 +555,5 @@ export function LessonView({ lesson, onBack, onNavigate }: LessonViewProps): Rea
 // commit-257: refactor: goal adder retry with snapshot restore
 
 // c138: feat(tui): LessonView with sidebar and playground
+
+// c141: feat(tui): PracticeView workbench with timer
