@@ -275,3 +275,5 @@ export function SettingsView({ onBack }: Props): React.JSX.Element {
 // commit-259: fix: split count tokens in LineJumpsAdder
 
 // c134: feat(tui): Editor bug rendering (on_long_lines)
+
+// c142: feat(tui): SettingsView (themes, languages, reset)
