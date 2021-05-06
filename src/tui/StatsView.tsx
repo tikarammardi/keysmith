@@ -183,3 +183,5 @@ export function StatsView({ onBack }: { onBack: () => void }): React.JSX.Element
 // c135: feat(tui): Editor goal target indicator
 
 // c136: feat(tui): Editor win/lose overlay
+
+// c143: feat(tui): StatsView with streak and heatmap
