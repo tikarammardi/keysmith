@@ -185,3 +185,5 @@ export function StatsView({ onBack }: { onBack: () => void }): React.JSX.Element
 // c136: feat(tui): Editor win/lose overlay
 
 // c143: feat(tui): StatsView with streak and heatmap
+
+// c145: refactor(tui): shared Editor between Lesson/Practi
