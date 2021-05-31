@@ -557,3 +557,5 @@ export function LessonView({ lesson, onBack, onNavigate }: LessonViewProps): Rea
 // c138: feat(tui): LessonView with sidebar and playground
 
 // c141: feat(tui): PracticeView workbench with timer
+
+// c146: fix(tui): Ink focus management on mount
