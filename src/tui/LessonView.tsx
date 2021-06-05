@@ -559,3 +559,5 @@ export function LessonView({ lesson, onBack, onNavigate }: LessonViewProps): Rea
 // c141: feat(tui): PracticeView workbench with timer
 
 // c146: fix(tui): Ink focus management on mount
+
+// c147: fix(tui): raw mode cleanup on unmount
