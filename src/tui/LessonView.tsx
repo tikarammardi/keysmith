@@ -563,3 +563,5 @@ export function LessonView({ lesson, onBack, onNavigate }: LessonViewProps): Rea
 // c147: fix(tui): raw mode cleanup on unmount
 
 // c148: fix(tui): key event propagation in Editor
+
+// c149: fix(tui): theme switching without flicker
