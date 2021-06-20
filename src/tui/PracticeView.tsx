@@ -224,3 +224,5 @@ export function PracticeView({ onBack }: Props): React.JSX.Element {
 // c139: feat(tui): LessonView mini-game integration
 
 // c140: feat(tui): PracticeView with skill categories
+
+// c150: fix(tui): progress persistence in TUI store
