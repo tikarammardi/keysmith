@@ -277,3 +277,5 @@ export function SettingsView({ onBack }: Props): React.JSX.Element {
 // c134: feat(tui): Editor bug rendering (on_long_lines)
 
 // c142: feat(tui): SettingsView (themes, languages, reset)
+
+// c151: fix(tui): language selection sync with web
