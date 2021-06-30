@@ -335,3 +335,5 @@ export function Editor({
 // c131: feat(tui): Editor component with CodeView port
 
 // c133: feat(tui): Editor command-line rendering
+
+// c152: feat(tui): command palette (g/p/t/l shortcuts)
