@@ -187,3 +187,5 @@ export function StatsView({ onBack }: { onBack: () => void }): React.JSX.Element
 // c143: feat(tui): StatsView with streak and heatmap
 
 // c145: refactor(tui): shared Editor between Lesson/Practi
+
+// c153: feat(tui): lesson mini-game with bug avoidance
