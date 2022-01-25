@@ -189,3 +189,5 @@ export function StatsView({ onBack }: { onBack: () => void }): React.JSX.Element
 // c145: refactor(tui): shared Editor between Lesson/Practi
 
 // c153: feat(tui): lesson mini-game with bug avoidance
+
+// c154: feat(tui): practice timer modes (goals vs timed)
