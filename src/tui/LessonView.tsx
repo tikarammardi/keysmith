@@ -565,3 +565,5 @@ export function LessonView({ lesson, onBack, onNavigate }: LessonViewProps): Rea
 // c148: fix(tui): key event propagation in Editor
 
 // c149: fix(tui): theme switching without flicker
+
+// c156: feat(tui): settings keymap editor
