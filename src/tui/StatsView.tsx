@@ -193,3 +193,5 @@ export function StatsView({ onBack }: { onBack: () => void }): React.JSX.Element
 // c154: feat(tui): practice timer modes (goals vs timed)
 
 // c155: feat(tui): stats command mastery breakdown
+
+// c157: fix(tui): scroll handling in long lessons
