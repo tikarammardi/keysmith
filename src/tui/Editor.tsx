@@ -337,3 +337,5 @@ export function Editor({
 // c133: feat(tui): Editor command-line rendering
 
 // c152: feat(tui): command palette (g/p/t/l shortcuts)
+
+// c158: perf(tui): reduce re-renders with React.memo
