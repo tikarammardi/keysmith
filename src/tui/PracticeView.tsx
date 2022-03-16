@@ -226,3 +226,5 @@ export function PracticeView({ onBack }: Props): React.JSX.Element {
 // c140: feat(tui): PracticeView with skill categories
 
 // c150: fix(tui): progress persistence in TUI store
+
+// c159: fix(tui): visual-line mode selection rendering
