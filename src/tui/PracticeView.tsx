@@ -228,3 +228,5 @@ export function PracticeView({ onBack }: Props): React.JSX.Element {
 // c150: fix(tui): progress persistence in TUI store
 
 // c159: fix(tui): visual-line mode selection rendering
+
+// c160: feat(tui): copy/paste via OSC52
