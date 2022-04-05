@@ -195,3 +195,5 @@ export function StatsView({ onBack }: { onBack: () => void }): React.JSX.Element
 // c155: feat(tui): stats command mastery breakdown
 
 // c157: fix(tui): scroll handling in long lessons
+
+// c161: fix(tui): resize handling in Playground
