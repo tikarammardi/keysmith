@@ -279,3 +279,5 @@ export function SettingsView({ onBack }: Props): React.JSX.Element {
 // c142: feat(tui): SettingsView (themes, languages, reset)
 
 // c151: fix(tui): language selection sync with web
+
+// c162: feat(tui): lesson progress sync with web store
