@@ -230,3 +230,5 @@ export function PracticeView({ onBack }: Props): React.JSX.Element {
 // c159: fix(tui): visual-line mode selection rendering
 
 // c160: feat(tui): copy/paste via OSC52
+
+// c163: fix(tui): streak display off-by-one
