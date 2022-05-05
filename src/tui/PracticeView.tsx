@@ -232,3 +232,5 @@ export function PracticeView({ onBack }: Props): React.JSX.Element {
 // c160: feat(tui): copy/paste via OSC52
 
 // c163: fix(tui): streak display off-by-one
+
+// c164: refactor(tui): extract shared hooks
