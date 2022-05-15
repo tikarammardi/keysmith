@@ -567,3 +567,5 @@ export function LessonView({ lesson, onBack, onNavigate }: LessonViewProps): Rea
 // c149: fix(tui): theme switching without flicker
 
 // c156: feat(tui): settings keymap editor
+
+// c165: feat(tui): practice category filtering
