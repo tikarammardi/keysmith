@@ -234,3 +234,5 @@ export function PracticeView({ onBack }: Props): React.JSX.Element {
 // c163: fix(tui): streak display off-by-one
 
 // c164: refactor(tui): extract shared hooks
+
+// c166: feat(tui): search in command palette
