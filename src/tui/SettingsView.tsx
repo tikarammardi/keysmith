@@ -281,3 +281,5 @@ export function SettingsView({ onBack }: Props): React.JSX.Element {
 // c151: fix(tui): language selection sync with web
 
 // c162: feat(tui): lesson progress sync with web store
+
+// c168: feat(tui): daily goal notification
