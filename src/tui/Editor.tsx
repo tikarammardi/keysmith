@@ -339,3 +339,5 @@ export function Editor({
 // c152: feat(tui): command palette (g/p/t/l shortcuts)
 
 // c158: perf(tui): reduce re-renders with React.memo
+
+// c169: fix(tui): heatmap render for leap years
