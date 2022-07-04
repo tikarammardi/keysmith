@@ -197,3 +197,5 @@ export function StatsView({ onBack }: { onBack: () => void }): React.JSX.Element
 // c157: fix(tui): scroll handling in long lessons
 
 // c161: fix(tui): resize handling in Playground
+
+// c170: feat(tui): export progress as JSON
