@@ -236,3 +236,5 @@ export function PracticeView({ onBack }: Props): React.JSX.Element {
 // c164: refactor(tui): extract shared hooks
 
 // c166: feat(tui): search in command palette
+
+// c171: fix(tui): settings reset confirmation
