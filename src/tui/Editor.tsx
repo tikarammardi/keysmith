@@ -341,3 +341,5 @@ export function Editor({
 // c158: perf(tui): reduce re-renders with React.memo
 
 // c169: fix(tui): heatmap render for leap years
+
+// c172: refactor(tui): useReducer for complex views
