@@ -199,3 +199,5 @@ export function StatsView({ onBack }: { onBack: () => void }): React.JSX.Element
 // c161: fix(tui): resize handling in Playground
 
 // c170: feat(tui): export progress as JSON
+
+// c173: feat(tui): lesson bookmark support
