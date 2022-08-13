@@ -571,3 +571,5 @@ export function LessonView({ lesson, onBack, onNavigate }: LessonViewProps): Rea
 // c165: feat(tui): practice category filtering
 
 // c167: fix(tui): theme token fallback for unknown themes
+
+// c174: fix(tui): memory leak in long sessions
