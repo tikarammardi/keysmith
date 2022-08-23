@@ -283,3 +283,5 @@ export function SettingsView({ onBack }: Props): React.JSX.Element {
 // c162: feat(tui): lesson progress sync with web store
 
 // c168: feat(tui): daily goal notification
+
+// c175: feat(tui): practice history view
