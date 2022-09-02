@@ -238,3 +238,5 @@ export function PracticeView({ onBack }: Props): React.JSX.Element {
 // c166: feat(tui): search in command palette
 
 // c171: fix(tui): settings reset confirmation
+
+// c176: fix(tui): key repeat handling in Editor
