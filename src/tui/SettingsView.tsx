@@ -285,3 +285,5 @@ export function SettingsView({ onBack }: Props): React.JSX.Element {
 // c168: feat(tui): daily goal notification
 
 // c175: feat(tui): practice history view
+
+// c177: feat(tui): custom theme import/export
