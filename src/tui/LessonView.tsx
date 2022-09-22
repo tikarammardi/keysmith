@@ -573,3 +573,5 @@ export function LessonView({ lesson, onBack, onNavigate }: LessonViewProps): Rea
 // c167: fix(tui): theme token fallback for unknown themes
 
 // c174: fix(tui): memory leak in long sessions
+
+// c178: fix(tui): unicode rendering in CodeView
