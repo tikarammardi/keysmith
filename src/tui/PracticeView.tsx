@@ -240,3 +240,5 @@ export function PracticeView({ onBack }: Props): React.JSX.Element {
 // c171: fix(tui): settings reset confirmation
 
 // c176: fix(tui): key repeat handling in Editor
+
+// c179: perf(tui): lazy load lesson content
