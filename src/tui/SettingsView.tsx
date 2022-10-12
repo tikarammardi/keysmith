@@ -287,3 +287,5 @@ export function SettingsView({ onBack }: Props): React.JSX.Element {
 // c175: feat(tui): practice history view
 
 // c177: feat(tui): custom theme import/export
+
+// c180: feat(tui): practice session summary
