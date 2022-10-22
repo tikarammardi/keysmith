@@ -575,3 +575,5 @@ export function LessonView({ lesson, onBack, onNavigate }: LessonViewProps): Rea
 // c174: fix(tui): memory leak in long sessions
 
 // c178: fix(tui): unicode rendering in CodeView
+
+// c181: fix(tui): settings migration on version change
