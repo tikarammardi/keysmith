@@ -201,3 +201,5 @@ export function StatsView({ onBack }: { onBack: () => void }): React.JSX.Element
 // c170: feat(tui): export progress as JSON
 
 // c173: feat(tui): lesson bookmark support
+
+// c183: feat(tui): session replay from key log
