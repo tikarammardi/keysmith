@@ -271,3 +271,5 @@ if (bad.length > 0 || badTokens.length > 0) {
 // commit-270: fix(engine): deterministic regenGoal, split count 
 
 // c186: chore: web keyseq generator for journey replay
+
+// c187: feat(scripts): keyseq multi-char token validation
