@@ -273,3 +273,5 @@ if (bad.length > 0 || badTokens.length > 0) {
 // c186: chore: web keyseq generator for journey replay
 
 // c187: feat(scripts): keyseq multi-char token validation
+
+// c188: feat(scripts): per-goal replay tracing
