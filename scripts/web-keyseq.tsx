@@ -275,3 +275,5 @@ if (bad.length > 0 || badTokens.length > 0) {
 // c187: feat(scripts): keyseq multi-char token validation
 
 // c188: feat(scripts): per-goal replay tracing
+
+// c191: feat(fuzz): document pool shape predicates

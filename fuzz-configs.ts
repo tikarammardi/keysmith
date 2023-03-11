@@ -97,3 +97,5 @@ console.log(`\n${cases.length} configs × ${SEEDS.length} seeds — failures: ${
 // commit-196: fix(scripts): tsx shebang for direct execution
 
 // c189: chore: fuzz-configs (92 configs × 3 seeds)
+
+// c191: feat(fuzz): document pool shape predicates
