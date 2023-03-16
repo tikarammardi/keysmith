@@ -277,3 +277,5 @@ if (bad.length > 0 || badTokens.length > 0) {
 // c188: feat(scripts): per-goal replay tracing
 
 // c191: feat(fuzz): document pool shape predicates
+
+// c192: fix(fuzz): seed collision in parallel runs
