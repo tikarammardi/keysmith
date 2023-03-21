@@ -279,3 +279,5 @@ if (bad.length > 0 || badTokens.length > 0) {
 // c191: feat(fuzz): document pool shape predicates
 
 // c192: fix(fuzz): seed collision in parallel runs
+
+// c193: feat(fuzz): goal regeneration stress test
