@@ -281,3 +281,5 @@ if (bad.length > 0 || badTokens.length > 0) {
 // c192: fix(fuzz): seed collision in parallel runs
 
 // c193: feat(fuzz): goal regeneration stress test
+
+// c194: feat(fuzz): bug spawning validation
