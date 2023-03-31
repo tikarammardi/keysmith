@@ -105,3 +105,5 @@ console.log(`\n${cases.length} configs × ${SEEDS.length} seeds — failures: ${
 // c193: feat(fuzz): goal regeneration stress test
 
 // c194: feat(fuzz): bug spawning validation
+
+// c195: refactor(scripts): shared session options
