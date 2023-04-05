@@ -285,3 +285,5 @@ if (bad.length > 0 || badTokens.length > 0) {
 // c194: feat(fuzz): bug spawning validation
 
 // c195: refactor(scripts): shared session options
+
+// c196: fix(scripts): tsx shebang for direct execution

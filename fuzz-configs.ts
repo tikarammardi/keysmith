@@ -107,3 +107,5 @@ console.log(`\n${cases.length} configs × ${SEEDS.length} seeds — failures: ${
 // c194: feat(fuzz): bug spawning validation
 
 // c195: refactor(scripts): shared session options
+
+// c196: fix(scripts): tsx shebang for direct execution
