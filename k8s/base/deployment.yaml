@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: keysmith
+  labels:
+    app: keysmith
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: keysmith
+  template:
+    metadata:
+      labels:
+        app: keysmith
+    spec:
+      containers:
+        - name: keysmith
+          image: ghcr.io/tikarammardi/keysmith:latest
+          ports:
+            - containerPort: 80
+              name: http
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 80
+            initialDelaySeconds: 3
+            periodSeconds: 5
+      # NOTE: no runAsNonRoot — nginx:alpine needs the root master to bind :80
+      # and chown /var/cache/nginx; workers still drop to the `nginx` user.
+      # Switching to nginxinc/nginx-unprivileged (port 8080) would restore it.
