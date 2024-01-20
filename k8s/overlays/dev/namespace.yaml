@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: keysmith-dev
+  labels:
+    name: keysmith-dev
+    environment: development

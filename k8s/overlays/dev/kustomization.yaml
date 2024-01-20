@@ -1,0 +1,51 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: keysmith-dev
+
+resources:
+  - ../../base
+  - namespace.yaml
+
+images:
+  - name: ghcr.io/tikarammardi/keysmith
+    newName: 192.168.1.11:5001/keysmith
+    newTag: dev
+
+patches:
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: keysmith
+      spec:
+        replicas: 1
+        template:
+          spec:
+            containers:
+              - name: keysmith
+                resources:
+                  requests:
+                    cpu: "25m"
+                    memory: "32Mi"
+                  limits:
+                    cpu: "100m"
+                    memory: "64Mi"
+    target:
+      kind: Deployment
+  - patch: |-
+      apiVersion: v1
+      kind: Service
+      metadata:
+        name: keysmith
+      spec:
+        type: LoadBalancer
+        loadBalancerIP: 192.168.1.160
+    target:
+      kind: Service
+
+configMapGenerator:
+  - name: keysmith-config
+    literals:
+      - NODE_ENV=development
+      - LOG_LEVEL=debug
