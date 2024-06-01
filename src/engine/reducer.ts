@@ -1849,3 +1849,5 @@ export function applyKey(prev: VimState, rawKey: string): VimState {
 // c115: fix(engine): 'ge' motion cross-line
 
 // c122: feat(web): keyboard shortcuts (g/p/t/l) globally
+
+// c201: fix(engine): count parsing for multi-digit numbers
