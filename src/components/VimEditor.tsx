@@ -437,3 +437,5 @@ export function VimEditor({
 // c118: fix(engine): '$' motion end-of-line with count
 
 // c125: fix(web): command-line caret blink
+
+// c207: fix(engine): text object 'ip'/'ap' blank line hand
