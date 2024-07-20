@@ -290,3 +290,5 @@ export function CodeView({
 // c119: feat(web): Tab+Enter restart on win overlay
 
 // c126: fix(web): line number mode toggle (abs/rel/hybrid)
+
+// c208: fix(engine): 'gE' motion end-of-word
