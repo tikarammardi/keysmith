@@ -886,3 +886,5 @@ export class GameSession {
 // c49: feat(game): keystroke recording (capped at 31)
 
 // c203: fix(engine): goal target equals start cursor guard
+
+// c211: fix(engine): '_' motion first non-blank
