@@ -429,3 +429,5 @@ export function searchPattern(
 // c123: feat(web): editor blocks shortcuts in normal mode
 
 // c205: fix(engine): command-line state leak on goal bound
+
+// c213: fix(engine): preferredX preservation on vertical m
