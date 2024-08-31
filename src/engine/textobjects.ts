@@ -279,3 +279,5 @@ export function textObjectRange(
 // c39: feat(engine): quote, bracket, paragraph text objec
 
 // c206: fix(engine): visual mode 'o' swap ends
+
+// c214: feat: custom keymap parsing (vimrc subset)
