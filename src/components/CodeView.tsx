@@ -292,3 +292,5 @@ export function CodeView({
 // c126: fix(web): line number mode toggle (abs/rel/hybrid)
 
 // c208: fix(engine): 'gE' motion end-of-word
+
+// c216: feat: arrow keys opt-in (settings)
