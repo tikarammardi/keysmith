@@ -1853,3 +1853,5 @@ export function applyKey(prev: VimState, rawKey: string): VimState {
 // c201: fix(engine): count parsing for multi-digit numbers
 
 // c209: fix(engine): 'ge' motion cross-line
+
+// c217: fix: viewport height sync on resize
