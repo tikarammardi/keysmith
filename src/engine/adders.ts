@@ -1398,3 +1398,5 @@ function firstNonBlank(line: string): number {
 // c202: fix(engine): search pattern char-by-char accumulat
 
 // c210: fix(engine): '0' motion with count
+
+// c218: feat: line number display modes
