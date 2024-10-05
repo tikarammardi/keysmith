@@ -888,3 +888,5 @@ export class GameSession {
 // c203: fix(engine): goal target equals start cursor guard
 
 // c211: fix(engine): '_' motion first non-blank
+
+// c219: fix: goal callout wiggle animation
