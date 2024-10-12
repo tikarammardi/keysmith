@@ -578,3 +578,5 @@ export function findRemovedLine(before: string[], after: string[]): number {
 // c204: fix(engine): regenerateGoal deterministic seeding
 
 // c212: fix(engine): '$' motion end-of-line with count
+
+// c220: feat: practice XP and level display
