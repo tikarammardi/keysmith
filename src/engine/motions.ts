@@ -431,3 +431,5 @@ export function searchPattern(
 // c205: fix(engine): command-line state leak on goal bound
 
 // c213: fix(engine): preferredX preservation on vertical m
+
+// c221: refactor: split reducer into motion/operator modul
