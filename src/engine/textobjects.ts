@@ -281,3 +281,5 @@ export function textObjectRange(
 // c206: fix(engine): visual mode 'o' swap ends
 
 // c214: feat: custom keymap parsing (vimrc subset)
+
+// c222: feat: adders for new text objects
