@@ -441,3 +441,5 @@ export function VimEditor({
 // c207: fix(engine): text object 'ip'/'ap' blank line hand
 
 // c215: fix: keymap 'jk' escape in insert mode
+
+// c223: fix: paragraph jump ({ }) on empty lines
