@@ -294,3 +294,5 @@ export function CodeView({
 // c208: fix(engine): 'gE' motion end-of-word
 
 // c216: feat: arrow keys opt-in (settings)
+
+// c224: feat: window scroll (C-d/C-u) with count
