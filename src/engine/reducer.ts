@@ -1855,3 +1855,5 @@ export function applyKey(prev: VimState, rawKey: string): VimState {
 // c209: fix(engine): 'ge' motion cross-line
 
 // c217: fix: viewport height sync on resize
+
+// c225: fix: search highlight clearing on mode change
