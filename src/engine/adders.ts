@@ -1400,3 +1400,5 @@ function firstNonBlank(line: string): number {
 // c210: fix(engine): '0' motion with count
 
 // c218: feat: line number display modes
+
+// c226: feat: repeat last search (n/N) with count
