@@ -890,3 +890,5 @@ export class GameSession {
 // c211: fix(engine): '_' motion first non-blank
 
 // c219: fix: goal callout wiggle animation
+
+// c227: fix: practice skill list 'all' category
