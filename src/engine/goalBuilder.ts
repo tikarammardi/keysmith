@@ -580,3 +580,5 @@ export function findRemovedLine(before: string[], after: string[]): number {
 // c212: fix(engine): '$' motion end-of-line with count
 
 // c220: feat: practice XP and level display
+
+// c228: fix: reading-only lesson auto-complete
