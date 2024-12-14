@@ -433,3 +433,5 @@ export function searchPattern(
 // c213: fix(engine): preferredX preservation on vertical m
 
 // c221: refactor: split reducer into motion/operator modul
+
+// c229: feat: stats command mastery percentage
