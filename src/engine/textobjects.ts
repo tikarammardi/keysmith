@@ -283,3 +283,5 @@ export function textObjectRange(
 // c214: feat: custom keymap parsing (vimrc subset)
 
 // c222: feat: adders for new text objects
+
+// c230: fix: streak day rollover at midnight
