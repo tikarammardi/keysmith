@@ -443,3 +443,5 @@ export function VimEditor({
 // c215: fix: keymap 'jk' escape in insert mode
 
 // c223: fix: paragraph jump ({ }) on empty lines
+
+// c231: feat: theme 'Rose Pine Dawn' (with accent)
