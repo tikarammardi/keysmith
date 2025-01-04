@@ -296,3 +296,5 @@ export function CodeView({
 // c216: feat: arrow keys opt-in (settings)
 
 // c224: feat: window scroll (C-d/C-u) with count
+
+// c232: fix: theme radio selection persistence
