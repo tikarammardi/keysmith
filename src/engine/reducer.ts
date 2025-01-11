@@ -1857,3 +1857,5 @@ export function applyKey(prev: VimState, rawKey: string): VimState {
 // c217: fix: viewport height sync on resize
 
 // c225: fix: search highlight clearing on mode change
+
+// c233: feat: language filter in practice
