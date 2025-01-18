@@ -1402,3 +1402,5 @@ function firstNonBlank(line: string): number {
 // c218: feat: line number display modes
 
 // c226: feat: repeat last search (n/N) with count
+
+// c234: fix: language badge sync across views
