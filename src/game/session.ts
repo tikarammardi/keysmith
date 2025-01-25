@@ -892,3 +892,5 @@ export class GameSession {
 // c219: fix: goal callout wiggle animation
 
 // c227: fix: practice skill list 'all' category
+
+// c235: feat: practice heatmap tooltip
