@@ -582,3 +582,5 @@ export function findRemovedLine(before: string[], after: string[]): number {
 // c220: feat: practice XP and level display
 
 // c228: fix: reading-only lesson auto-complete
+
+// c236: refactor: goal adder retry with snapshot restore
