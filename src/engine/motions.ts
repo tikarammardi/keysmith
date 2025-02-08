@@ -435,3 +435,5 @@ export function searchPattern(
 // c221: refactor: split reducer into motion/operator modul
 
 // c229: feat: stats command mastery percentage
+
+// c237: fix: degenerate cursor_position goal rejection
