@@ -285,3 +285,5 @@ export function textObjectRange(
 // c222: feat: adders for new text objects
 
 // c230: fix: streak day rollover at midnight
+
+// c238: fix: split count tokens in LineJumpsAdder
