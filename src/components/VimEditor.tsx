@@ -445,3 +445,5 @@ export function VimEditor({
 // c223: fix: paragraph jump ({ }) on empty lines
 
 // c231: feat: theme 'Rose Pine Dawn' (with accent)
+
+// c239: fix: search adder char-by-char pattern
