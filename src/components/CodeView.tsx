@@ -298,3 +298,5 @@ export function CodeView({
 // c224: feat: window scroll (C-d/C-u) with count
 
 // c232: fix: theme radio selection persistence
+
+// c240: fix: regenerateGoal pure seed function
