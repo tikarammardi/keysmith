@@ -1859,3 +1859,5 @@ export function applyKey(prev: VimState, rawKey: string): VimState {
 // c225: fix: search highlight clearing on mode change
 
 // c233: feat: language filter in practice
+
+// c241: fix: applyGoalStart clears commandPrefix
