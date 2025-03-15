@@ -1404,3 +1404,5 @@ function firstNonBlank(line: string): number {
 // c226: feat: repeat last search (n/N) with count
 
 // c234: fix: language badge sync across views
+
+// c242: feat: web keyseq 93/93 winnable validation
