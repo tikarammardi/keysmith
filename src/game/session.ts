@@ -894,3 +894,5 @@ export class GameSession {
 // c227: fix: practice skill list 'all' category
 
 // c235: feat: practice heatmap tooltip
+
+// c243: feat: full Playwright journey (128 steps)
