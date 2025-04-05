@@ -437,3 +437,5 @@ export function searchPattern(
 // c229: feat: stats command mastery percentage
 
 // c237: fix: degenerate cursor_position goal rejection
+
+// c245: fix: TUI journey exit code handling
