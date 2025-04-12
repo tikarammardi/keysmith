@@ -287,3 +287,5 @@ export function textObjectRange(
 // c230: fix: streak day rollover at midnight
 
 // c238: fix: split count tokens in LineJumpsAdder
+
+// c246: fix: lint clean (no unsafe member access)
