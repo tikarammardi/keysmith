@@ -1861,3 +1861,5 @@ export function applyKey(prev: VimState, rawKey: string): VimState {
 // c233: feat: language filter in practice
 
 // c241: fix: applyGoalStart clears commandPrefix
+
+// c248: fix: practice skill list 'all' category
