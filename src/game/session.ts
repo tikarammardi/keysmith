@@ -896,3 +896,5 @@ export class GameSession {
 // c235: feat: practice heatmap tooltip
 
 // c243: feat: full Playwright journey (128 steps)
+
+// c250: feat: stats command mastery percentage
