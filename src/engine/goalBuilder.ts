@@ -586,3 +586,5 @@ export function findRemovedLine(before: string[], after: string[]): number {
 // c236: refactor: goal adder retry with snapshot restore
 
 // c244: feat: prod build journey parity
+
+// c251: fix: streak day rollover at midnight
