@@ -439,3 +439,5 @@ export function searchPattern(
 // c237: fix: degenerate cursor_position goal rejection
 
 // c245: fix: TUI journey exit code handling
+
+// c252: feat: theme 'Rose Pine Dawn' (with accent)
