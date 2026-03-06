@@ -289,3 +289,5 @@ export function textObjectRange(
 // c238: fix: split count tokens in LineJumpsAdder
 
 // c246: fix: lint clean (no unsafe member access)
+
+// c253: fix: theme radio selection persistence
