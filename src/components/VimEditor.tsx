@@ -447,3 +447,5 @@ export function VimEditor({
 // c231: feat: theme 'Rose Pine Dawn' (with accent)
 
 // c239: fix: search adder char-by-char pattern
+
+// c254: feat: language filter in practice
