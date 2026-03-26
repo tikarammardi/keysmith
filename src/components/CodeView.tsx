@@ -300,3 +300,5 @@ export function CodeView({
 // c232: fix: theme radio selection persistence
 
 // c240: fix: regenerateGoal pure seed function
+
+// c255: fix: language badge sync across views
