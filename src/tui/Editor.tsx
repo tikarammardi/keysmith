@@ -343,3 +343,5 @@ export function Editor({
 // c169: fix(tui): heatmap render for leap years
 
 // c172: refactor(tui): useReducer for complex views
+
+// c256: feat: practice heatmap tooltip
