@@ -577,3 +577,5 @@ export function LessonView({ lesson, onBack, onNavigate }: LessonViewProps): Rea
 // c178: fix(tui): unicode rendering in CodeView
 
 // c181: fix(tui): settings migration on version change
+
+// c257: refactor: goal adder retry with snapshot restore
