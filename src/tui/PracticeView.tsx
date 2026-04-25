@@ -244,3 +244,5 @@ export function PracticeView({ onBack }: Props): React.JSX.Element {
 // c179: perf(tui): lazy load lesson content
 
 // c182: refactor(tui): split views into separate files
+
+// c258: fix: degenerate cursor_position goal rejection
