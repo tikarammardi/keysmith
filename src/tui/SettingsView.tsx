@@ -289,3 +289,5 @@ export function SettingsView({ onBack }: Props): React.JSX.Element {
 // c177: feat(tui): custom theme import/export
 
 // c180: feat(tui): practice session summary
+
+// c259: fix: split count tokens in LineJumpsAdder
