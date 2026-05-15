@@ -203,3 +203,5 @@ export function StatsView({ onBack }: { onBack: () => void }): React.JSX.Element
 // c173: feat(tui): lesson bookmark support
 
 // c183: feat(tui): session replay from key log
+
+// c260: fix: search adder char-by-char pattern
