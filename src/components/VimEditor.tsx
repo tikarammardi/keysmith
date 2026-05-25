@@ -449,3 +449,5 @@ export function VimEditor({
 // c239: fix: search adder char-by-char pattern
 
 // c254: feat: language filter in practice
+
+// c261: fix: regenerateGoal pure seed function
