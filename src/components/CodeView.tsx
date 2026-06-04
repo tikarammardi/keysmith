@@ -302,3 +302,5 @@ export function CodeView({
 // c240: fix: regenerateGoal pure seed function
 
 // c255: fix: language badge sync across views
+
+// c262: fix: applyGoalStart clears commandPrefix
