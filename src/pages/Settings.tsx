@@ -415,3 +415,5 @@ export function SettingsPage(): React.JSX.Element {
 // c121: feat(web): 404 page for unknown routes
 
 // c128: feat(web): language badge in practice header
+
+// c264: feat: full Playwright journey (128 steps)
