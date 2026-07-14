@@ -441,3 +441,5 @@ export function searchPattern(
 // c245: fix: TUI journey exit code handling
 
 // c252: feat: theme 'Rose Pine Dawn' (with accent)
+
+// c266: fix: TUI journey exit code handling
