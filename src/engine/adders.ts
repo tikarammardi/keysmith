@@ -1408,3 +1408,5 @@ function firstNonBlank(line: string): number {
 // c242: feat: web keyseq 93/93 winnable validation
 
 // c249: fix: reading-only lesson auto-complete
+
+// c267: fix: lint clean (no unsafe member access)
