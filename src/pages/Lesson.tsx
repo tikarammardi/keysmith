@@ -1,9 +1,15 @@
 // /lessons/:slug — sidebar + prose blocks + playground + Back/Next cards.
 // Ctrl+J / Ctrl+K navigate next / previous.
 
-import { useEffect, useMemo } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, navigate, useCanonicalPath, useRoute } from '../router';
-import { resolvedPlayground, nextLesson, prevLesson, lessonBySlug, type Lesson } from '../data/lessons';
+import {
+  resolvedPlayground,
+  nextLesson,
+  prevLesson,
+  lessonBySlug,
+  type Lesson,
+} from '../data/lessons';
 import { progress, useProgress } from '../store/progress';
 import { BlockRenderer } from '../components/BlockRenderer';
 import { PlaygroundPanel } from '../components/PlaygroundPanel';
@@ -28,7 +34,7 @@ function NavCard({
         direction === 'next' ? 'text-right' : ''
       }`}
     >
-      <div className="font-mono text-[11px] uppercase tracking-widest text-mut">{label}</div>
+      <div className="font-mono text-[11px] tracking-widest text-mut uppercase">{label}</div>
       <div className="mt-1 font-mono text-sm text-fg group-hover:text-acc">
         {direction === 'back' ? '‹ ' : ''}
         {title}
@@ -85,8 +91,29 @@ function LessonView({ lesson }: { lesson: Lesson }): React.JSX.Element {
   // lessons keep the plain single column.
   const interactive = Boolean(playground || lesson.miniGame);
 
+  // The footer is sticky, so the panes have to stop short of it or their
+  // last line of content hides underneath. Measure the footer and publish
+  // its height as a custom property rather than hard-coding a guess.
+  const footerRef = useRef<HTMLElement>(null);
+  const [footerH, setFooterH] = useState(0);
+  useLayoutEffect(() => {
+    const el = footerRef.current;
+    if (!el) return;
+    const measure = (): void => setFooterH(el.offsetHeight);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // 3.5rem top nav + 2.5rem page padding + the footer + a 1rem breathing gap
+  // is baked into the .lesson-pane rule in index.css.
+
   return (
-    <main className="min-w-0 flex-1 px-6 py-10 sm:px-10">
+    <main
+      className="min-w-0 flex-1 px-6 py-10 sm:px-10"
+      style={{ '--lesson-footer-h': `${footerH}px` } as React.CSSProperties}
+    >
       {interactive ? (
         <SplitView
           storageKey="lesson-sidebar-width"
@@ -95,15 +122,15 @@ function LessonView({ lesson }: { lesson: Lesson }): React.JSX.Element {
           maxSize={720}
           minSecondarySize={320}
           collapsible
-          primaryClassName="max-h-[calc(100vh-3.5rem)] overflow-y-auto pr-6"
-          secondaryClassName="mt-10 lg:sticky lg:top-14 lg:self-start lg:pr-1 min-w-0"
+          primaryClassName="lesson-pane overflow-y-auto pr-6"
+          secondaryClassName="lg:sticky lg:top-14 lg:mt-0 lg:self-start lg:pr-1 min-w-0"
           secondary={
-            /* Secondary: Challenge + Mini-game + Navigation (right) */
-            <aside className="mt-10 lg:sticky lg:top-14 lg:self-start lg:pr-1 min-w-0">
+            /* Secondary: Challenge + Mini-game (right) */
+            <aside className="min-w-0 lg:sticky lg:top-14 lg:mt-0 lg:self-start lg:pr-1">
               {/* max-h lives on an inner scroll container — a scroll container
                   cannot itself be the sticky element (it would stick to its own
                   scrollport and never move) */}
-              <div className="flex max-h-[calc(100vh-3.5rem)] flex-col gap-8 overflow-y-auto lg:pr-1 min-w-0">
+              <div className="lesson-pane flex min-w-0 flex-col gap-8 overflow-y-auto lg:pr-1">
                 {playground && (
                   <section aria-label="Challenge">
                     <h2 className="mb-4 font-sans text-xl font-bold text-fg">Challenge</h2>
@@ -119,24 +146,13 @@ function LessonView({ lesson }: { lesson: Lesson }): React.JSX.Element {
                   <section aria-label="Mini-game">
                     <h2 className="mb-4 font-sans text-xl font-bold text-fg">
                       Mini-game{' '}
-                      <span className="font-mono text-sm text-mut">· {lesson.miniGame.goalsToComplete} goals</span>
+                      <span className="font-mono text-sm text-mut">
+                        · {lesson.miniGame.goalsToComplete} goals
+                      </span>
                     </h2>
                     <PlaygroundPanel config={lesson.miniGame} settings={settings} />
                   </section>
                 )}
-
-                <div className="flex items-stretch gap-4">
-                  {prev ? (
-                    <NavCard to={`/lessons/${prev.slug}`} label="back · ctrl+k" title={prev.label} direction="back" />
-                  ) : (
-                    <div className="flex-1" />
-                  )}
-                  {next ? (
-                    <NavCard to={`/lessons/${next.slug}`} label="next · ctrl+j" title={next.label} direction="next" />
-                  ) : (
-                    <div className="flex-1" />
-                  )}
-                </div>
               </div>
             </aside>
           }
@@ -145,25 +161,41 @@ function LessonView({ lesson }: { lesson: Lesson }): React.JSX.Element {
           <BlockRenderer blocks={lesson.blocks} />
         </SplitView>
       ) : (
-        <>
-          <div className="min-w-0">
-            <BlockRenderer blocks={lesson.blocks} />
-          </div>
-
-          <div className="mt-14 flex items-stretch gap-4">
-            {prev ? (
-              <NavCard to={`/lessons/${prev.slug}`} label="back · ctrl+k" title={prev.label} direction="back" />
-            ) : (
-              <div className="flex-1" />
-            )}
-            {next ? (
-              <NavCard to={`/lessons/${next.slug}`} label="next · ctrl+j" title={next.label} direction="next" />
-            ) : (
-              <div className="flex-1" />
-            )}
-          </div>
-        </>
+        <div className="min-w-0">
+          <BlockRenderer blocks={lesson.blocks} />
+        </div>
       )}
+
+      {/* Footer navigation — the same place on every lesson, whether it has a
+          challenge or not. Sticky to the bottom so it stays reachable while
+          you are typing in the editor. */}
+      <footer
+        ref={footerRef}
+        className="sticky bottom-0 z-20 -mx-6 mt-6 border-t border-edge bg-ink/95 px-6 py-4 backdrop-blur-sm sm:-mx-10 sm:px-10"
+      >
+        <div className="flex items-stretch gap-4">
+          {prev ? (
+            <NavCard
+              to={`/lessons/${prev.slug}`}
+              label="back · ctrl+k"
+              title={prev.label}
+              direction="back"
+            />
+          ) : (
+            <div className="flex-1" />
+          )}
+          {next ? (
+            <NavCard
+              to={`/lessons/${next.slug}`}
+              label="next · ctrl+j"
+              title={next.label}
+              direction="next"
+            />
+          ) : (
+            <div className="flex-1" />
+          )}
+        </div>
+      </footer>
     </main>
   );
 }
@@ -179,7 +211,10 @@ export function LessonPage(): React.JSX.Element {
     return (
       <main className="mx-auto max-w-3xl px-6 py-24 text-center">
         <div className="font-mono text-sm text-mut">lesson not found</div>
-        <Link to="/lessons/intro-to-modes" className="mt-4 inline-block font-mono text-sm text-acc hover:underline">
+        <Link
+          to="/lessons/intro-to-modes"
+          className="mt-4 inline-block font-mono text-sm text-acc hover:underline"
+        >
           ← back to the first lesson
         </Link>
       </main>

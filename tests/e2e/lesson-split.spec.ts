@@ -56,6 +56,87 @@ test('a lesson without a playground stays a single column and keeps its nav card
   await expect(page.getByRole('link', { name: /next · ctrl\+j/ })).toBeVisible();
 });
 
+test('the back/next cards live in a footer, not in the challenge pane', async ({ page }) => {
+  await page.goto('/lessons/basic-movement');
+
+  // the challenge pane holds the challenge, nothing else
+  const secondary = page.locator('#split-secondary');
+  await expect(secondary.getByRole('link', { name: /ctrl\+[jk]/ })).toHaveCount(0);
+
+  // the cards are in the page footer instead
+  const footer = page.locator('main > footer');
+  await expect(footer.getByRole('link', { name: /back · ctrl\+k/ })).toBeVisible();
+  await expect(footer.getByRole('link', { name: /next · ctrl\+j/ })).toBeVisible();
+});
+
+test('the collapse toggle never covers the challenge heading', async ({ page }) => {
+  await page.goto('/lessons/basic-movement');
+
+  const overlaps = async (): Promise<boolean> =>
+    page.evaluate(() => {
+      const toggle = Array.from(document.querySelectorAll('button')).find((b) =>
+        /instructions/.test(b.getAttribute('aria-label') ?? ''),
+      )!;
+      const heading = Array.from(document.querySelectorAll('h2')).find(
+        (h) => h.textContent?.trim() === 'Challenge',
+      )!;
+      const a = toggle.getBoundingClientRect();
+      const b = heading.getBoundingClientRect();
+      return !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+    });
+
+  expect(await overlaps()).toBe(false);
+
+  await page.getByRole('button', { name: 'Hide instructions' }).click();
+  await expect(page.locator('#split-primary')).toHaveCSS('opacity', '0');
+
+  expect(await overlaps()).toBe(false);
+});
+
+test('the footer sits in the same place on every lesson', async ({ page }) => {
+  const footerTop = async (): Promise<number> => {
+    const box = await page.locator('main > footer').boundingBox();
+    return Math.round(box!.y + box!.height);
+  };
+
+  await page.goto('/lessons/basic-movement');
+  const withChallenge = await footerTop();
+
+  await page.goto('/lessons/intro-to-modes');
+  const withoutChallenge = await footerTop();
+
+  expect(withChallenge).toBe(withoutChallenge);
+});
+
+test('the footer never covers the panes', async ({ page }) => {
+  await page.goto('/lessons/basic-movement');
+
+  const footerBox = (await page.locator('main > footer').boundingBox())!;
+
+  // the panes stop short of the footer's top edge
+  for (const id of ['#split-primary', '#split-secondary']) {
+    const pane = await page.locator(id).boundingBox();
+    expect(pane!.y + pane!.height).toBeLessThanOrEqual(footerBox.y + 1);
+  }
+});
+
+test('the back/next cards navigate', async ({ page }) => {
+  await page.goto('/lessons/basic-movement');
+
+  await page
+    .locator('main > footer')
+    .getByRole('link', { name: /next · ctrl\+j/ })
+    .click();
+  await expect(page).toHaveURL(/\/lessons\//);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+
+  await page
+    .locator('main > footer')
+    .getByRole('link', { name: /back · ctrl\+k/ })
+    .click();
+  await expect(page).toHaveURL(/\/lessons\/basic-movement$/);
+});
+
 test('dragging the seam resizes the instructions pane', async ({ page }) => {
   await page.goto('/lessons/basic-movement');
 

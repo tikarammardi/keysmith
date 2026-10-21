@@ -491,6 +491,16 @@ body {
   background: var(--color-mut);
 }
 
+/* ── lesson panes ──────────────────────────────────────────────────────────
+   The lesson footer is sticky, so the two panes must stop short of it or
+   their last line of content hides underneath. The footer publishes its
+   measured height as --lesson-footer-h; the fallback covers the first
+   paint before the measurement lands.                                      */
+
+.lesson-pane {
+  max-height: calc(100vh - 3.5rem - 2.5rem - var(--lesson-footer-h, 7rem) - 1rem);
+}
+
 /* ── SplitView ─────────────────────────────────────────────────────────────
    The primary pane's width arrives as --split-primary so the divider can
    drive it from JS without Tailwind having to know the pixel value. Below

@@ -278,8 +278,11 @@ export function SplitView({
           )}
         </button>
 
-        {/* collapse / expand toggle, straddling the seam. It sits near the top
-            so it never steals a drag that starts in the middle of the seam. */}
+        {/* collapse / expand toggle. It sits near the top of the seam so it
+            never steals a drag that starts in the middle, and it hangs to the
+            left of the seam so it can never cover the secondary pane's text.
+            Expanded, that is the primary pane's gutter; collapsed, the pane
+            is gone and the button lands in the page's outer margin. */}
         {collapsible && (
           <button
             type="button"
@@ -288,7 +291,7 @@ export function SplitView({
             aria-label={collapsed ? 'Show instructions' : 'Hide instructions'}
             title={collapsed ? 'Show instructions' : 'Hide instructions'}
             className={
-              'absolute top-5 left-0 z-20 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center ' +
+              'absolute top-5 left-0 z-20 flex h-6 w-6 -translate-x-full -translate-y-1/2 items-center justify-center ' +
               'rounded-full border border-edge bg-card text-mut transition-colors hover:border-acc/40 hover:text-acc ' +
               'focus-visible:outline focus-visible:outline-1 focus-visible:outline-acc'
             }
