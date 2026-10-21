@@ -293,6 +293,27 @@ export function SettingsPage(): React.JSX.Element {
         </div>
       </section>
 
+      {/* what's not covered */}
+      <section className="mb-5 rounded-xl border border-edge bg-card/50 p-5">
+        <Kicker>what's not covered</Kicker>
+        <div className="font-mono text-xs leading-6 text-mut">
+          Keysmith is a <strong className="text-fg">Vim tutor</strong>, not a full Vim clone. These features are
+          intentionally omitted — they aren't needed for learning core editing skills:
+        </div>
+        <div className="mt-3 text-xs text-mut space-y-1 font-mono">
+          <div><strong className="text-fg">Navigation:</strong> Marks (<kbd>m</kbd>/<kbd>`</kbd>), jump list (<kbd>Ctrl+o</kbd>/<kbd>Ctrl+i</kbd>)</div>
+          <div><strong className="text-fg">Windows/Tabs:</strong> Splits (<kbd>Ctrl+w</kbd>), tabs (<kbd>gt</kbd>/<kbd>gT</kbd>), window mgmt</div>
+          <div><strong className="text-fg">Advanced:</strong> Folds (<kbd>zo</kbd>/<kbd>zc</kbd>), diff mode, <kbd>:</kbd>global, Vimscript</div>
+          <div><strong className="text-fg">Registers:</strong> Named registers (<kbd>"a</kbd>-<kbd>z</kbd>), expression <kbd>=</kbd>, black hole <kbd>_</kbd></div>
+          <div><strong className="text-fg">Ex commands:</strong> <kbd>:</kbd>terminal, <kbd>:</kbd>make, <kbd>:</kbd>grep, <kbd>:</kbd>vimgrep, quickfix list</div>
+          <div><strong className="text-fg">Programming:</strong> <kbd>:</kbd>make, <kbd>:</kbd>grep/<kbd>:</kbd>vimgrep, quickfix, location list</div>
+        </div>
+        <p className="mt-3 font-mono text-xs text-mut/70">
+          Why? Keysmith teaches the <strong className="text-fg">80% of Vim you use 99% of the time</strong>. These features are
+          powerful but rarely needed for learning core editing fluency. Full Vim/Neovim covers them when you're ready.
+        </p>
+      </section>
+
       {/* danger zone */}
       <section className="rounded-xl border border-rust/40 bg-rust/5 p-5">
         <Kicker tone="rust">danger zone</Kicker>

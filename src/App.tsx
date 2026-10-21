@@ -4,6 +4,7 @@ import { applyTheme, normalizeTheme } from './theme/apply';
 import { useLayoutEffect } from 'react';
 import { TopNav } from './components/TopNav';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { ResponsiveWrapper } from './components/ResponsiveWrapper';
 import { LessonPage } from './pages/Lesson';
 import { PracticePage } from './pages/Practice';
 import { StatsPage } from './pages/Stats';
@@ -49,7 +50,9 @@ export function App(): React.JSX.Element {
     <div className="flex min-h-screen flex-col">
       <TopNav />
       <div className="flex-1">
-        <ErrorBoundary>{page}</ErrorBoundary>
+        <ErrorBoundary>
+          <ResponsiveWrapper>{page}</ResponsiveWrapper>
+        </ErrorBoundary>
       </div>
       <footer className="border-t border-edge py-8 text-center font-mono text-xs text-iron">
         © 2026 Keysmith — learn Vim through muscle memory. Free forever, no account required.

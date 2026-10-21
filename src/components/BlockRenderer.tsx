@@ -49,7 +49,7 @@ const MOVE_X = 16;
 
 function BasicMovementKeysExample(): React.JSX.Element {
   return (
-    <div className="mb-8 rounded-xl border border-edge bg-card/50 p-4">
+    <div className="mb-8 rounded-xl border border-edge bg-card/50 p-4 mr-6">
       <div className="mb-3 font-mono text-xs text-mut">
         <span className="font-bold text-emerald-400">green target:</span> use{' '}
         <KeyCap k="h" /> <KeyCap k="j" /> <KeyCap k="k" /> <KeyCap k="l" /> to move the cursor
