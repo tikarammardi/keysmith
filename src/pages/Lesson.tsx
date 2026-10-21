@@ -107,20 +107,33 @@ function LessonView({ lesson }: { lesson: Lesson }): React.JSX.Element {
 
             {/* Vertical divider/separator between panes */}
             <div
-              className={`absolute top-0 bottom-0 right-[-2px] w-[2px] transition-opacity duration-300 ${
-                instructionsCollapsed ? 'opacity-0' : 'opacity-30'
+              id="lesson-divider"
+              className={`absolute top-0 bottom-0 right-[-1px] w-[1px] transition-all duration-300 ${
+                instructionsCollapsed ? 'opacity-0' : 'opacity-50'
               } bg-edge`}
               aria-hidden="true"
             />
 
-            {/* Collapse/expand toggle - positioned absolutely on the seam */}
+            {/* Collapse/expand toggle - centered on divider when expanded, moves to editor left edge when collapsed */}
             <button
               type="button"
+              id="lesson-toggle"
               onClick={() => setInstructionsCollapsed(!instructionsCollapsed)}
-              className="absolute top-1/2 -translate-y-1/2 right-[-20px] z-10 w-8 h-8 flex items-center justify-center rounded-full border border-edge bg-card/50 text-mut hover:border-acc/40 hover:text-acc hover:bg-card transition-colors shadow-lg"
+              className="absolute top-1/2 -translate-y-1/2 z-10 w-8 h-8 flex items-center justify-center rounded-full border border-edge bg-card/50 text-mut hover:border-acc/40 hover:text-acc hover:bg-card transition-all duration-300 shadow-lg"
               title={instructionsCollapsed ? 'Expand instructions' : 'Collapse instructions'}
               aria-label={instructionsCollapsed ? 'Expand instructions' : 'Collapse instructions'}
-              style={{ right: '-20px', left: 'auto', top: '50%', transform: 'translateY(-50%)' }}
+              style={{
+                right: instructionsCollapsed ? 'calc(100% - 20px)' : '-20px',
+                left: 'auto',
+                top: '50%',
+                transform: 'translateY(-50%)',
+                backgroundColor: instructionsCollapsed ? 'var(--color-acc)' : 'var(--color-card)',
+                color: instructionsCollapsed ? 'var(--color-onacc)' : 'var(--color-mut)',
+                borderColor: instructionsCollapsed ? 'var(--color-acc)' : 'var(--color-edge)',
+                boxShadow: instructionsCollapsed
+                  ? '0 0 0 2px var(--color-acc), 0 4px 12px rgba(0,0,0,0.3)'
+                  : '0 4px 12px rgba(0,0,0,0.2)',
+              }}
             >
               {instructionsCollapsed ? '›' : '‹'}
             </button>

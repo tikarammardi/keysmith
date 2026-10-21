@@ -62,8 +62,7 @@ export function PracticePage(): React.JSX.Element {
   const [group, setGroup] = useState<string>('all');
   const [mode, setMode] = useState<Mode>('goals');
   const [goalCount, setGoalCount] = useState(15);
-  const [skillsCollapsed, setSkillsCollapsed] = useState(false);
-
+  
   const groups = category === 'all' ? [] : PRACTICE_GROUPS[category];
   const visible = PRACTICE_SKILLS.filter(
     (s) =>
@@ -102,9 +101,8 @@ export function PracticePage(): React.JSX.Element {
     progress.recordPracticeGoal(commandsUsed(rec.goal.solution), efficient);
   };
 
-  // When collapsed: left panel = 0 (hidden), right = 1fr (full width)
-  // When expanded: left = minmax(0, 380px), right = 1fr
-  const gridCols = skillsCollapsed ? '0 1fr' : 'minmax(0, 380px) 1fr';
+  // Fixed left panel width for practice (no collapse needed - it's a navigator, not instructions)
+  const gridCols = 'minmax(0, 380px) 1fr';
 
   return (
     <main className="mx-auto max-w-[86rem] px-6 py-10 sm:px-10">
@@ -113,96 +111,77 @@ export function PracticePage(): React.JSX.Element {
       <div className="relative min-h-0 lg:grid lg:items-start lg:gap-8" style={{ gridTemplateColumns: gridCols }}>
         {/* Split container with absolute-positioned toggle on the seam */}
         <div className="relative min-h-0">
-          {/* pick-pane: filters + the keylist of skills */}
+        {/* pick-pane: filters + the keylist of skills */}
+        <div className="min-w-0 max-w-[380px]">
+          <Deck label="category">
+            <Pill active={category === 'all'} label="all" onClick={() => pickCategory('all')} />
+            {PRACTICE_CATEGORIES.map((c) => (
+              <Pill key={c.id} active={category === c.id} label={c.label} onClick={() => pickCategory(c.id)} />
+            ))}
+          </Deck>
+
+          {category !== 'all' && groups.length > 0 && (
+            <Deck label="group">
+              <Pill active={group === 'all'} label="all" onClick={() => pickGroup('all')} />
+              {groups.map((g) => (
+                <Pill key={g.id} active={group === g.id} label={g.label} onClick={() => pickGroup(g.id)} />
+              ))}
+            </Deck>
+          )}
+
+          <Deck label="mode · goals">
+            {(['goals', 'timed', 'endless'] as const).map((m) => (
+              <Pill key={m} active={mode === m} label={MODE_LABELS[m]} onClick={() => setMode(m)} />
+            ))}
+            {mode === 'goals' &&
+              GOAL_COUNTS.map((n) => (
+                <Pill key={n} active={goalCount === n} label={String(n)} onClick={() => setGoalCount(n)} />
+              ))}
+          </Deck>
+
+          {/* the keylist — same chain language as the lesson sidebar */}
           <div
-            className={`min-w-0 transition-all duration-300 overflow-hidden ${
-              skillsCollapsed ? 'w-0 opacity-0 pointer-events-none' : 'max-w-[380px]'
-            }`}
-            aria-hidden={skillsCollapsed}
+            className="mt-6 max-h-[calc(100vh-14rem)] overflow-y-auto pr-1"
+            role="listbox"
+            aria-label="Skills"
           >
-            <Deck label="category">
-              <Pill active={category === 'all'} label="all" onClick={() => pickCategory('all')} />
-              {PRACTICE_CATEGORIES.map((c) => (
-                <Pill key={c.id} active={category === c.id} label={c.label} onClick={() => pickCategory(c.id)} />
-              ))}
-            </Deck>
-
-            {category !== 'all' && groups.length > 0 && (
-              <Deck label="group">
-                <Pill active={group === 'all'} label="all" onClick={() => pickGroup('all')} />
-                {groups.map((g) => (
-                  <Pill key={g.id} active={group === g.id} label={g.label} onClick={() => pickGroup(g.id)} />
-                ))}
-              </Deck>
-            )}
-
-            <Deck label="mode · goals">
-              {(['goals', 'timed', 'endless'] as const).map((m) => (
-                <Pill key={m} active={mode === m} label={MODE_LABELS[m]} onClick={() => setMode(m)} />
-              ))}
-              {mode === 'goals' &&
-                GOAL_COUNTS.map((n) => (
-                  <Pill key={n} active={goalCount === n} label={String(n)} onClick={() => setGoalCount(n)} />
-                ))}
-            </Deck>
-
-            {/* the keylist — same chain language as the lesson sidebar */}
-            <div
-              className="mt-6 max-h-[calc(100vh-14rem)] overflow-y-auto pr-1"
-              role="listbox"
-              aria-label="Skills"
-            >
-              <div className="keyrail">
-                {visible.map((s) => {
-                  const isActive = s.id === active.id;
-                  return (
-                    <button
-                      key={s.id}
-                      type="button"
-                      role="option"
-                      aria-selected={isActive}
-                      aria-current={isActive ? 'true' : undefined}
-                      onClick={() => setActiveId(s.id)}
-                      className={`flex w-full items-center rounded-md py-1 pl-1 pr-1.5 font-mono text-[12.5px] transition-colors ${
-                        isActive ? 'bg-card text-fg' : 'text-mut hover:bg-card/60 hover:text-fg'
-                      }`}
-                    >
-                      <span className="grid w-[18px] shrink-0 place-items-center" aria-hidden="true">
-                        <span className="keynode" data-hot={isActive} />
-                      </span>
-                      <span className="min-w-0 flex-1 truncate text-left">{s.name}</span>
-                      <span className="keychord shrink-0" aria-hidden="true">
-                        {s.commands.split(/\s+/).map((k, i) => (
-                          <span key={i}>{k}</span>
-                        ))}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+            <div className="keyrail">
+              {visible.map((s) => {
+                const isActive = s.id === active.id;
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    role="option"
+                    aria-selected={isActive}
+                    aria-current={isActive ? 'true' : undefined}
+                    onClick={() => setActiveId(s.id)}
+                    className={`flex w-full items-center rounded-md py-1 pl-1 pr-1.5 font-mono text-[12.5px] transition-colors ${
+                      isActive ? 'bg-card text-fg' : 'text-mut hover:bg-card/60 hover:text-fg'
+                    }`}
+                  >
+                    <span className="grid w-[18px] shrink-0 place-items-center" aria-hidden="true">
+                      <span className="keynode" data-hot={isActive} />
+                    </span>
+                    <span className="min-w-0 flex-1 truncate text-left">{s.name}</span>
+                    <span className="keychord shrink-0" aria-hidden="true">
+                      {s.commands.split(/\s+/).map((k, i) => (
+                        <span key={i}>{k}</span>
+                      ))}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
-
-          {/* Vertical divider/separator between panes */}
-          <div
-            className={`absolute top-0 bottom-0 right-[-2px] w-[2px] transition-opacity duration-300 ${
-              skillsCollapsed ? 'opacity-0' : 'opacity-30'
-            } bg-edge`}
-            aria-hidden="true"
-          />
-
-          {/* Collapse/expand toggle - positioned absolutely on the seam */}
-          <button
-            type="button"
-            onClick={() => setSkillsCollapsed(!skillsCollapsed)}
-            className="absolute top-1/2 -translate-y-1/2 right-[-20px] z-10 w-8 h-8 flex items-center justify-center rounded-full border border-edge bg-card/50 text-mut hover:border-acc/40 hover:text-acc hover:bg-card transition-colors shadow-lg"
-            title={skillsCollapsed ? 'Expand skills' : 'Collapse skills'}
-            aria-label={skillsCollapsed ? 'Expand skills' : 'Collapse skills'}
-            style={{ right: '-20px', left: 'auto', top: '50%', transform: 'translateY(-50%)' }}
-          >
-            {skillsCollapsed ? '›' : '‹'}
-          </button>
         </div>
+      </div>
+
+        {/* Subtle vertical divider */}
+        <div
+          className="absolute top-0 bottom-0 right-[-1px] w-[1px] opacity-30 bg-edge"
+          aria-hidden="true"
+        />
 
         {/* do-pane: the editor pinned beside the picker */}
         <aside className="mt-8 lg:sticky lg:top-14 lg:mt-0 lg:self-start lg:pr-1 min-w-0" aria-label="Editor">
