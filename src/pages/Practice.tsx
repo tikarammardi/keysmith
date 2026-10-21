@@ -71,6 +71,7 @@ export function PracticePage(): React.JSX.Element {
   );
   const [activeId, setActiveId] = useState(visible[0]?.id ?? PRACTICE_SKILLS[0].id);
   const active = visible.find((s) => s.id === activeId) ?? visible[0] ?? PRACTICE_SKILLS[0];
+  const [skillsCollapsed, setSkillsCollapsed] = useState(false);
 
   const pickCategory = (c: PracticeCategory | 'all'): void => {
     setCategory(c);
@@ -105,10 +106,22 @@ export function PracticePage(): React.JSX.Element {
     <main className="mx-auto max-w-[86rem] px-6 py-10 sm:px-10">
       <h1 className="mb-6 font-sans text-3xl font-bold tracking-tight text-fg">Practice</h1>
 
-      <div className="lg:grid lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start lg:gap-8">
+      <div
+        className="lg:grid lg:items-start lg:gap-8"
+        style={{
+          gridTemplateColumns: skillsCollapsed
+            ? 'auto 1fr'
+            : 'minmax(0,380px) minmax(0,1fr)',
+        }}
+      >
         {/* pick-pane: filters + the keylist of skills */}
-        <div className="min-w-0">
-          <Deck label="category">
+        <div
+        className={`min-w-0 transition-all duration-300 overflow-hidden ${
+          skillsCollapsed ? 'w-0 opacity-0 pointer-events-none' : ''
+        }`}
+        aria-hidden={skillsCollapsed}
+      >
+        <Deck label="category">
             <Pill active={category === 'all'} label="all" onClick={() => pickCategory('all')} />
             {PRACTICE_CATEGORIES.map((c) => (
               <Pill key={c.id} active={category === c.id} label={c.label} onClick={() => pickCategory(c.id)} />
@@ -170,6 +183,18 @@ export function PracticePage(): React.JSX.Element {
             </div>
           </div>
         </div>
+
+        {/* Collapse/expand toggle */}
+        <button
+          type="button"
+          onClick={() => setSkillsCollapsed(!skillsCollapsed)}
+          className="lg:hidden xl:block w-8 h-8 flex items-center justify-center rounded-lg border border-edge bg-card/50 text-mut hover:border-acc/40 hover:text-acc hover:bg-card transition-colors"
+          title={skillsCollapsed ? 'Expand skills' : 'Collapse skills'}
+          aria-label={skillsCollapsed ? 'Expand skills' : 'Collapse skills'}
+          style={{ alignSelf: 'center' }}
+        >
+          {skillsCollapsed ? '›' : '‹'}
+        </button>
 
         {/* do-pane: the editor pinned beside the picker */}
         <aside className="mt-8 lg:sticky lg:top-14 lg:mt-0 lg:self-start lg:pr-1" aria-label="Editor">

@@ -1,7 +1,7 @@
 // /lessons/:slug — sidebar + prose blocks + playground + Back/Next cards.
 // Ctrl+J / Ctrl+K navigate next / previous.
 
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, navigate, useCanonicalPath, useRoute } from '../router';
 import { resolvedPlayground, nextLesson, prevLesson, lessonBySlug, type Lesson } from '../data/lessons';
 import { progress, useProgress } from '../store/progress';
@@ -83,20 +83,49 @@ function LessonView({ lesson }: { lesson: Lesson }): React.JSX.Element {
   // right pane so the prose stays readable while you type. Reading-only
   // lessons keep the plain single column.
   const interactive = Boolean(playground || lesson.miniGame);
+  const [instructionsCollapsed, setInstructionsCollapsed] = useState(false);
 
   return (
     <main className="min-w-0 flex-1 px-6 py-10 sm:px-10">
       <div
         className={
           interactive
-            ? 'min-w-0 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(420px,560px)] lg:items-start lg:gap-8'
+            ? 'min-w-0 lg:grid lg:items-start lg:gap-8'
             : ''
+        }
+        style={
+          interactive
+            ? {
+                gridTemplateColumns: instructionsCollapsed
+                  ? 'auto 1fr'
+                  : 'minmax(0,1fr) minmax(420px,560px)',
+              }
+            : undefined
         }
       >
         {/* reading pane */}
-        <div className="min-w-0">
+        <div
+          className={`min-w-0 transition-all duration-300 overflow-hidden ${
+            instructionsCollapsed ? 'w-0 opacity-0 pointer-events-none' : ''
+          }`}
+          aria-hidden={instructionsCollapsed}
+        >
           <BlockRenderer blocks={lesson.blocks} />
         </div>
+
+        {/* Collapse/expand toggle */}
+        {interactive && (
+          <button
+            type="button"
+            onClick={() => setInstructionsCollapsed(!instructionsCollapsed)}
+            className="lg:hidden xl:block w-8 h-8 flex items-center justify-center rounded-lg border border-edge bg-card/50 text-mut hover:border-acc/40 hover:text-acc hover:bg-card transition-colors"
+            title={instructionsCollapsed ? 'Expand instructions' : 'Collapse instructions'}
+            aria-label={instructionsCollapsed ? 'Expand instructions' : 'Collapse instructions'}
+            style={{ alignSelf: 'center' }}
+          >
+            {instructionsCollapsed ? '›' : '‹'}
+          </button>
+        )}
 
         {/* do-pane: challenge + mini-game + lesson nav, pinned beside the prose */}
         {interactive && (

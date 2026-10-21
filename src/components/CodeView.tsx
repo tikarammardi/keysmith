@@ -83,8 +83,11 @@ export function CodeView({
   className = '',
 }: Props): React.JSX.Element {
   const topLine = viewport?.topLine ?? 0;
-  const viewH = viewport?.height ?? 15;
-  const visible = lines.slice(topLine, topLine + viewH);
+  const totalLines = lines.length;
+  const hasOverflow = totalLines > (viewport?.height ?? 15);
+  const visible = lines.slice(topLine, topLine + (viewport?.height ?? 15));
+  const showBottomFade = hasOverflow && topLine + (viewport?.height ?? 15) < totalLines;
+  const showTopFade = hasOverflow && topLine > 0;
 
   const sel =
     visualModeData && mode === 'visual'
@@ -128,7 +131,27 @@ export function CodeView({
         </div>
       )}
 
-      {visible.map((line, i) => {
+      {/* Top fade indicator when scrolled down */}
+      {showTopFade && (
+        <div
+          className="pointer-events-none absolute left-0 right-0 top-0 z-10 h-4"
+          style={{
+            background: 'linear-gradient(to bottom, var(--color-bg-editor), transparent)',
+          }}
+          aria-hidden="true"
+        />
+      )}
+
+      <div
+        className="relative flex-1 overflow-y-auto"
+        style={{
+          maxHeight: `${(viewport?.height ?? 15) * 24}px`, // LINE_H = 1.5rem = 24px
+        }}
+        role="region"
+        aria-label="Code editor"
+        tabIndex={-1}
+      >
+        {visible.map((line, i) => {
         const y = topLine + i;
         const selBox = sel ? boxForLine(y, line.length, sel, linewise === true) : null;
         const hintBox = selectionHint
@@ -220,6 +243,18 @@ export function CodeView({
           </div>
         );
       })}
+
+      {/* Bottom fade indicator when there's more content below */}
+      {showBottomFade && (
+        <div
+          className="pointer-events-none absolute left-0 right-0 bottom-0 z-10 h-4"
+          style={{
+            background: 'linear-gradient(to top, var(--color-bg-editor), transparent)',
+          }}
+          aria-hidden="true"
+        />
+      )}
+    </div>
 
       {commandLine && (
         <div
