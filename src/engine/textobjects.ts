@@ -201,7 +201,7 @@ function quoteObjectRange(
   };
   const l = find(-1);
   const c = find(1);
-  let start: Pos | null = null;
+  let start: Pos | null;
   let end: Pos | null = null;
   if (l && c && l.x < c.x && l.x < cursor.x && cursor.x < c.x) {
     start = l;

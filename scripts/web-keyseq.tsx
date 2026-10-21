@@ -77,9 +77,7 @@ function safeMotionPath(
     y: number,
     pref: number,
   ): [number, number, number] | null => {
-    let nx = x;
-    let ny = y;
-    let npref = pref;
+    let nx: number, ny: number, npref: number;
     if (key === 'h') {
       nx = Math.max(x - 1, 0);
       if (nx === x) return null; // stuck at col 0

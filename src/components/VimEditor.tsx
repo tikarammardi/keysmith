@@ -54,7 +54,7 @@ const GOAL_TASKS: Record<GoalType, string> = {
 
 /** The one-line task rendered above the editor, with the goal's exact payload. */
 function goalTaskOf(goal: Goal): string {
-  let obj = '';
+  let obj: string;
   switch (goal.type) {
     case 'insert_text':
       obj = goal.textToInsert ?? '';

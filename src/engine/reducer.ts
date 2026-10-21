@@ -965,8 +965,11 @@ function visualDelete(s: VimState) {
     deleteLinesRange(s, startY, range.end.y);
     // original: cursor = raw sorted start (Ds), x preserved, then clamped
     let a = s.visualModeData!.startingPosition;
-    let b = { x: s.cursor.x, y: s.cursor.y };
-    if (b.y < a.y || (b.y === a.y && b.x < a.x)) [a, b] = [b, a];
+    const bX = s.cursor.x;
+    const bY = s.cursor.y;
+    if (bY < a.y || (bY === a.y && bX < a.x)) {
+      a = { x: bX, y: bY };
+    }
     s.cursor = { x: a.x, y: a.y, preferredX: a.x };
   } else {
     s.linesOfText = deleteRange(s.linesOfText, range.start, range.end);

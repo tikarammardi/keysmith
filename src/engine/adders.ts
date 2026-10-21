@@ -494,8 +494,8 @@ export class LineEndsStrategyAdder extends Adder {
     const y = clamp(c.y + randInt(rng, -3, 3), 0, lines.length - 1);
     const kind = p(['0', '^', '$', '_'] as const);
     const line = lines[y] ?? '';
-    let x = 0;
-    let ty = y;
+    let x: number;
+    let ty = y; // default for '0', '^', '$' cases
     if (kind === '0') x = 0;
     else if (kind === '^') x = firstNonBlank(line);
     else if (kind === '$') x = Math.max(0, line.length - 1);
