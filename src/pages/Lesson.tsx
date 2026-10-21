@@ -85,55 +85,53 @@ function LessonView({ lesson }: { lesson: Lesson }): React.JSX.Element {
   const interactive = Boolean(playground || lesson.miniGame);
   const [instructionsCollapsed, setInstructionsCollapsed] = useState(false);
 
+  // When collapsed: left panel = 0 (hidden), right = 1fr (full width)
+  // When expanded: left = minmax(0, 1fr) with max ~560px, right = 1fr
+  const gridCols = instructionsCollapsed ? '0 1fr' : 'minmax(0, 560px) 1fr';
+
   return (
     <main className="min-w-0 flex-1 px-6 py-10 sm:px-10">
-      <div
-        className={
-          interactive
-            ? 'min-w-0 lg:grid lg:items-start lg:gap-8'
-            : ''
-        }
-        style={
-          interactive
-            ? {
-                gridTemplateColumns: instructionsCollapsed
-                  ? 'auto 1fr'
-                  : 'minmax(0,1fr) minmax(420px,560px)',
-              }
-            : undefined
-        }
-      >
-        {/* reading pane */}
-        <div
-          className={`min-w-0 transition-all duration-300 overflow-hidden ${
-            instructionsCollapsed ? 'w-0 opacity-0 pointer-events-none' : ''
-          }`}
-          aria-hidden={instructionsCollapsed}
-        >
-          <BlockRenderer blocks={lesson.blocks} />
-        </div>
+      {interactive ? (
+        <div className="relative min-w-0 lg:grid lg:items-start lg:gap-8" style={{ gridTemplateColumns: gridCols }}>
+          {/* Split container with vertical divider and toggle on the seam */}
+          <div className="relative min-h-0">
+            {/* reading pane - left panel */}
+            <div
+              className={`min-w-0 transition-all duration-300 overflow-hidden ${
+                instructionsCollapsed ? 'w-0 opacity-0 pointer-events-none' : 'max-w-[560px]'
+              }`}
+              aria-hidden={instructionsCollapsed}
+            >
+              <BlockRenderer blocks={lesson.blocks} />
+            </div>
 
-        {/* Collapse/expand toggle */}
-        {interactive && (
-          <button
-            type="button"
-            onClick={() => setInstructionsCollapsed(!instructionsCollapsed)}
-            className="lg:hidden xl:block w-8 h-8 flex items-center justify-center rounded-lg border border-edge bg-card/50 text-mut hover:border-acc/40 hover:text-acc hover:bg-card transition-colors"
-            title={instructionsCollapsed ? 'Expand instructions' : 'Collapse instructions'}
-            aria-label={instructionsCollapsed ? 'Expand instructions' : 'Collapse instructions'}
-            style={{ alignSelf: 'center' }}
-          >
-            {instructionsCollapsed ? '›' : '‹'}
-          </button>
-        )}
+            {/* Vertical divider/separator between panes */}
+            <div
+              className={`absolute top-0 bottom-0 right-[-2px] w-[2px] transition-opacity duration-300 ${
+                instructionsCollapsed ? 'opacity-0' : 'opacity-30'
+              } bg-edge`}
+              aria-hidden="true"
+            />
 
-        {/* do-pane: challenge + mini-game + lesson nav, pinned beside the prose */}
-        {interactive && (
-          <aside className="mt-10 lg:sticky lg:top-14 lg:mt-0 lg:self-start lg:pr-1">
+            {/* Collapse/expand toggle - positioned absolutely on the seam */}
+            <button
+              type="button"
+              onClick={() => setInstructionsCollapsed(!instructionsCollapsed)}
+              className="absolute top-1/2 -translate-y-1/2 right-[-20px] z-10 w-8 h-8 flex items-center justify-center rounded-full border border-edge bg-card/50 text-mut hover:border-acc/40 hover:text-acc hover:bg-card transition-colors shadow-lg"
+              title={instructionsCollapsed ? 'Expand instructions' : 'Collapse instructions'}
+              aria-label={instructionsCollapsed ? 'Expand instructions' : 'Collapse instructions'}
+              style={{ right: '-20px', left: 'auto', top: '50%', transform: 'translateY(-50%)' }}
+            >
+              {instructionsCollapsed ? '›' : '‹'}
+            </button>
+          </div>
+
+          {/* do-pane: challenge + mini-game + lesson nav, pinned beside the prose */}
+          <aside className="mt-10 lg:sticky lg:top-14 lg:mt-0 lg:self-start lg:pr-1 min-w-0">
             {/* max-h lives on an inner scroll container — a scroll container
                 cannot itself be the sticky element (it would stick to its own
                 scrollport and never move) */}
-            <div className="flex max-h-[calc(100vh-3.5rem)] flex-col gap-8 overflow-y-auto lg:pr-1">
+            <div className="flex max-h-[calc(100vh-3.5rem)] flex-col gap-8 overflow-y-auto lg:pr-1 min-w-0">
               {playground && (
                 <section aria-label="Challenge">
                   <h2 className="mb-4 font-sans text-xl font-bold text-fg">Challenge</h2>
@@ -168,8 +166,12 @@ function LessonView({ lesson }: { lesson: Lesson }): React.JSX.Element {
               </div>
             </div>
           </aside>
-        )}
-      </div>
+        </div>
+      ) : (
+        <div className="min-w-0">
+          <BlockRenderer blocks={lesson.blocks} />
+        </div>
+      )}
 
       {!interactive && (
         <div className="mt-14 flex items-stretch gap-4">
