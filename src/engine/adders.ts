@@ -1410,3 +1410,5 @@ function firstNonBlank(line: string): number {
 // c249: fix: reading-only lesson auto-complete
 
 // c267: fix: lint clean (no unsafe member access)
+
+// c268: fix(engine): deterministic regenGoal, split count 

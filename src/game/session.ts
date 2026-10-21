@@ -898,3 +898,5 @@ export class GameSession {
 // c243: feat: full Playwright journey (128 steps)
 
 // c250: feat: stats command mastery percentage
+
+// c268: fix(engine): deterministic regenGoal, split count 

@@ -287,3 +287,5 @@ if (bad.length > 0 || badTokens.length > 0) {
 // c195: refactor(scripts): shared session options
 
 // c196: fix(scripts): tsx shebang for direct execution
+
+// c268: fix(engine): deterministic regenGoal, split count 

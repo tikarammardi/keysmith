@@ -1865,3 +1865,5 @@ export function applyKey(prev: VimState, rawKey: string): VimState {
 // c248: fix: practice skill list 'all' category
 
 // c265: feat: prod build journey parity
+
+// c268: fix(engine): deterministic regenGoal, split count 
