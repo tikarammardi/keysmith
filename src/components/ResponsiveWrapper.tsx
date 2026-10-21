@@ -22,11 +22,11 @@ export function ResponsiveWrapper({ children }: { children: React.ReactNode }): 
   if (!mounted) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-ink">
-        <div className="text-center px-6">
-          <div className="animate-pulse flex items-center justify-center gap-2">
-            <div className="w-6 h-6 rounded-full bg-acc/20" />
-            <div className="w-6 h-6 rounded-full bg-acc/20" style={{ animationDelay: '0.15s' }} />
-            <div className="w-6 h-6 rounded-full bg-acc/20" style={{ animationDelay: '0.3s' }} />
+        <div className="px-6 text-center">
+          <div className="flex animate-pulse items-center justify-center gap-2">
+            <div className="h-6 w-6 rounded-full bg-acc/20" />
+            <div className="h-6 w-6 rounded-full bg-acc/20" style={{ animationDelay: '0.15s' }} />
+            <div className="h-6 w-6 rounded-full bg-acc/20" style={{ animationDelay: '0.3s' }} />
           </div>
         </div>
       </div>
@@ -35,12 +35,12 @@ export function ResponsiveWrapper({ children }: { children: React.ReactNode }): 
 
   if (!isSupported) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center px-6 bg-ink text-center">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-ink px-6 text-center">
         <div className="max-w-xs">
           <div className="mb-6 flex items-center justify-center">
-            <div className="w-16 h-16 rounded-full bg-acc/10 flex items-center justify-center">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-acc/10">
               <svg
-                className="w-8 h-8 text-acc"
+                className="h-8 w-8 text-acc"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -56,22 +56,21 @@ export function ResponsiveWrapper({ children }: { children: React.ReactNode }): 
           <h1 className="mb-2 font-sans text-2xl font-bold tracking-tight text-fg">
             Tablet & Mobile Not Supported
           </h1>
-          <p className="mb-6 text-mut text-sm leading-relaxed">
-            Keysmith is designed for laptop and desktop keyboards. Vim is a
-            modal editor built around physical keys — touch screens and
-            on-screen keyboards don't map well to modal editing.
+          <p className="mb-6 text-sm leading-relaxed text-mut">
+            Keysmith is designed for laptop and desktop keyboards. Vim is a modal editor built
+            around physical keys — touch screens and on-screen keyboards don't map well to modal
+            editing.
           </p>
           <div className="rounded-xl border border-edge bg-card/50 p-4 text-left text-sm text-mut">
-            <p className="font-mono text-xs font-semibold text-mut mb-2">Recommended setup:</p>
-            <ul className="space-y-1 pl-4 list-disc">
+            <p className="mb-2 font-mono text-xs font-semibold text-mut">Recommended setup:</p>
+            <ul className="list-disc space-y-1 pl-4">
               <li>Laptop or desktop (≥ 1024px width)</li>
               <li>Physical keyboard</li>
               <li>Chrome, Firefox, Safari, or Edge (latest)</li>
             </ul>
           </div>
           <p className="mt-6 text-xs text-mut/70">
-            You can still read lessons on any device — just switch to a laptop
-            to practice.
+            You can still read lessons on any device — just switch to a laptop to practice.
           </p>
         </div>
       </div>

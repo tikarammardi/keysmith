@@ -6,5 +6,8 @@ node_modules
 dist
 nav-*.png
 practice-*.png
+test-results
+playwright-report
+*.tsbuildinfo
 
 # commit-5: chore: gitignore for node_modules, dist, IDE

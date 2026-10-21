@@ -90,59 +90,80 @@ function LessonView({ lesson }: { lesson: Lesson }): React.JSX.Element {
       {interactive ? (
         <SplitView
           storageKey="lesson-sidebar-width"
-          primaryClassName="max-h-[calc(100vh-3.5rem)] overflow-auto"
+          defaultSize={520}
+          minSize={280}
+          maxSize={720}
+          minSecondarySize={320}
+          collapsible
+          primaryClassName="max-h-[calc(100vh-3.5rem)] overflow-y-auto pr-6"
+          secondaryClassName="mt-10 lg:sticky lg:top-14 lg:self-start lg:pr-1 min-w-0"
           secondary={
-            <>
-              {/* Secondary: Challenge + Mini-game + Navigation (right) */}
-              <aside className="mt-10 lg:sticky lg:top-14 lg:self-start lg:pr-1 min-w-0">
-                <div className="flex max-h-[calc(100vh-3.5rem)] flex-col gap-8 overflow-y-auto lg:pr-1 min-w-0">
-                  {playground && (
-                    <section aria-label="Challenge">
-                      <h2 className="mb-4 font-sans text-xl font-bold text-fg">Challenge</h2>
-                      <PlaygroundPanel
-                        config={playground}
-                        settings={settings}
-                        onWin={() => progress.markLessonComplete(lesson.slug)}
-                      />
-                    </section>
-                  )}
+            /* Secondary: Challenge + Mini-game + Navigation (right) */
+            <aside className="mt-10 lg:sticky lg:top-14 lg:self-start lg:pr-1 min-w-0">
+              {/* max-h lives on an inner scroll container — a scroll container
+                  cannot itself be the sticky element (it would stick to its own
+                  scrollport and never move) */}
+              <div className="flex max-h-[calc(100vh-3.5rem)] flex-col gap-8 overflow-y-auto lg:pr-1 min-w-0">
+                {playground && (
+                  <section aria-label="Challenge">
+                    <h2 className="mb-4 font-sans text-xl font-bold text-fg">Challenge</h2>
+                    <PlaygroundPanel
+                      config={playground}
+                      settings={settings}
+                      onWin={() => progress.markLessonComplete(lesson.slug)}
+                    />
+                  </section>
+                )}
 
-                  {lesson.miniGame && (
-                    <section aria-label="Mini-game">
-                      <h2 className="mb-4 font-sans text-xl font-bold text-fg">
-                        Mini-game <span className="font-mono text-sm text-mut">· {lesson.miniGame.goalsToComplete} goals</span>
-                      </h2>
-                      <PlaygroundPanel config={lesson.miniGame} settings={settings} />
-                    </section>
-                  )}
+                {lesson.miniGame && (
+                  <section aria-label="Mini-game">
+                    <h2 className="mb-4 font-sans text-xl font-bold text-fg">
+                      Mini-game{' '}
+                      <span className="font-mono text-sm text-mut">· {lesson.miniGame.goalsToComplete} goals</span>
+                    </h2>
+                    <PlaygroundPanel config={lesson.miniGame} settings={settings} />
+                  </section>
+                )}
 
-                  <div className="flex items-stretch gap-4">
-                    {prev ? (
-                      <NavCard to={`/lessons/${prev.slug}`} label="back · ctrl+k" title={prev.label} direction="back" />
-                    ) : (
-                      <div className="flex-1" />
-                    )}
-                    {next ? (
-                      <NavCard to={`/lessons/${next.slug}`} label="next · ctrl+j" title={next.label} direction="next" />
-                    ) : (
-                      <div className="flex-1" />
-                    )}
-                  </div>
+                <div className="flex items-stretch gap-4">
+                  {prev ? (
+                    <NavCard to={`/lessons/${prev.slug}`} label="back · ctrl+k" title={prev.label} direction="back" />
+                  ) : (
+                    <div className="flex-1" />
+                  )}
+                  {next ? (
+                    <NavCard to={`/lessons/${next.slug}`} label="next · ctrl+j" title={next.label} direction="next" />
+                  ) : (
+                    <div className="flex-1" />
+                  )}
                 </div>
-              </aside>
-            </>
+              </div>
+            </aside>
           }
         >
           {/* Primary: Instructions pane (left) */}
-          <div className="max-h-[calc(100vh-3.5rem)] overflow-auto pr-6">
-            <BlockRenderer blocks={lesson.blocks} />
-          </div>
+          <BlockRenderer blocks={lesson.blocks} />
         </SplitView>
       ) : (
-      <div className="min-w-0">
-        <BlockRenderer blocks={lesson.blocks} />
-      </div>
-    )}
+        <>
+          <div className="min-w-0">
+            <BlockRenderer blocks={lesson.blocks} />
+          </div>
+
+          <div className="mt-14 flex items-stretch gap-4">
+            {prev ? (
+              <NavCard to={`/lessons/${prev.slug}`} label="back · ctrl+k" title={prev.label} direction="back" />
+            ) : (
+              <div className="flex-1" />
+            )}
+            {next ? (
+              <NavCard to={`/lessons/${next.slug}`} label="next · ctrl+j" title={next.label} direction="next" />
+            ) : (
+              <div className="flex-1" />
+            )}
+          </div>
+        </>
+      )}
     </main>
   );
 }

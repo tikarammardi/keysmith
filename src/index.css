@@ -491,6 +491,30 @@ body {
   background: var(--color-mut);
 }
 
+/* ── SplitView ─────────────────────────────────────────────────────────────
+   The primary pane's width arrives as --split-primary so the divider can
+   drive it from JS without Tailwind having to know the pixel value. Below
+   the laptop breakpoint the two panes stack instead of sitting side by
+   side.                                                                   */
+
+.split-view {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto;
+  column-gap: 0;
+}
+
+@media (min-width: 1024px) {
+  .split-view[data-direction='horizontal'] {
+    grid-template-columns: var(--split-primary) auto 1fr;
+  }
+
+  .split-view[data-direction='vertical'] {
+    grid-template-columns: 1fr;
+    grid-template-rows: var(--split-primary) auto 1fr;
+  }
+}
+
 /* commit-73: feat(web): app shell, routing, global styles */
 
 /* commit-70: feat(web): app shell, routing, global styles */

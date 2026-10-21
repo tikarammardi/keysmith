@@ -36,9 +36,11 @@ export default tseslint.config(
         // Root config files (vite.config.ts, fuzz-configs.ts) live outside
         // tsconfig.json's `include: ["src"]`, so they get a synthesized project.
         projectService: {
-          // vite.config.ts, fuzz-configs.ts, eslint.config.js and
-          // scripts/smoke-tui.tsx sit outside tsconfig.json's `include: ["src"]`.
-          allowDefaultProject: ['*.js', '*.ts', 'scripts/*.tsx'],
+          // Root build configs and scripts/smoke-tui.tsx sit outside
+          // tsconfig.json's `include`, so ESLint synthesizes a project for
+          // them. playwright.config.ts is inside the include, so it must not
+          // be listed here as well.
+          allowDefaultProject: ['*.js', 'vite.config.ts', 'fuzz-configs.ts', 'fuzz-langs.ts', 'scripts/*.tsx'],
         },
         tsconfigRootDir: import.meta.dirname,
       },
@@ -56,8 +58,16 @@ export default tseslint.config(
   },
   {
     // TUI entrypoints, scripts and build configs run in Node.
-    files: ['src/tui/**', 'scripts/**', 'fuzz-configs.ts', 'vite.config.ts', 'eslint.config.js'],
-    languageOptions: { globals: globals.node },
+    files: [
+      'src/tui/**',
+      'scripts/**',
+      'fuzz-configs.ts',
+      'vite.config.ts',
+      'eslint.config.js',
+      'playwright.config.ts',
+      'tests/**',
+    ],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
 
   {

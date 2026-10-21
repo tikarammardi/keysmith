@@ -20,7 +20,7 @@ export function KeyExampleCard({ block }: { block: KeyExampleBlock }): React.JSX
   ];
 
   return (
-    <div className="mb-8 rounded-xl border border-edge bg-card/50 p-4 mr-6">
+    <div className="mb-8 rounded-xl border border-edge bg-card/50 p-4">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         <div className="flex items-center gap-1.5">
           {caps.map((c, i) =>
