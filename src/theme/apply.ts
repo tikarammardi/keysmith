@@ -1,8 +1,8 @@
 import { THEMES } from './themes';
 
-/** Theme ids that are safe to set, with 'forge' as fallback. */
+/** Theme ids that are safe to set, with 'catppuccin' as fallback. */
 export function normalizeTheme(id: string | undefined): string {
-  return THEMES.some((t) => t.id === id) ? (id as string) : 'forge';
+  return THEMES.some((t) => t.id === id) ? (id as string) : 'catppuccin';
 }
 
 /**

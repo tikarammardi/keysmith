@@ -56,7 +56,7 @@ const DEFAULTS: ProgressState = {
     lineNumberMode: 'absolute',
     arrowKeysEnabled: false,
     popupsEnabled: true,
-    theme: 'forge',
+    theme: 'catppuccin',
     keymapText: [
       '" inoremap jk <Esc>"',
       '" inoremap kj <Esc>"',

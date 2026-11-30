@@ -1,6 +1,7 @@
 // Theme registry. Palettes are drawn from MonkeyType's curated theme list
 // (github.com/monkeytypegame/monkeytype — frontend/src/ts/constants/themes.ts),
-// mapped onto Keysmith's token set. Forge is ours (the default).
+// mapped onto Keysmith's token set. Catppuccin is the default; Forge is
+// ours and doubles as the :root baseline in index.css.
 //
 // A theme sets `--t-*` CSS variables on <html> (see App shell → applyTheme).
 // Core identity: ink, panel, mut, fg, acc, onacc. Surfaces (card/edge/editor)
