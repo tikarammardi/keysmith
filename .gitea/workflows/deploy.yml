@@ -1,0 +1,98 @@
+name: CI & Deploy (homelab)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# one deploy per ref — a newer push cancels the in-flight pipeline
+concurrency:
+  group: deploy-${{ gitea.ref }}
+  cancel-in-progress: true
+
+# Self-hosted runner on the homelab Mac (192.168.1.11): it hosts the local
+# registry (port 5001), has Docker + kubectl + ~/Desktop/kube/k3s.yaml, and
+# LAN access to the k3s nodes. Register the runner with label `self-hosted`.
+# No repo secrets are needed — the runner shares the Mac with everything
+# the pipeline touches.
+jobs:
+  build-test:
+    runs-on: [self-hosted]
+    timeout-minutes: 30
+    steps:
+      # Gitea intercepts `actions/checkout` with its own implementation
+      - uses: actions/checkout@v4
+      - name: Toolchain check
+        run: |
+          node --version
+          docker version --format 'docker {{.Server.Version}}'
+          kubectl version --client
+      - name: Install deps
+        run: npm ci
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Lint
+        run: npm run lint
+      - name: Unit tests
+        run: npx vitest run
+      - name: Fuzz configs (92×3 seeds)
+        run: npx tsx fuzz-configs.ts
+      - name: Fuzz langs (552×3 seeds)
+        run: npx tsx fuzz-langs.ts
+      - name: TUI smoke
+        run: npm run tui:smoke
+      - name: Build web
+        run: npm run build
+      - name: E2E tests (Playwright, real prod bundle)
+        run: |
+          npx playwright install chromium
+          npm run test:e2e
+
+  docker-push:
+    runs-on: [self-hosted]
+    needs: build-test
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Registry liveness (start it if down)
+        run: |
+          # `docker ps` lies by omission — a stopped-but-existing container
+          # needs an explicit start. Prove liveness before building.
+          curl -sf http://192.168.1.11:5001/v2/_catalog >/dev/null || docker start local-registry
+          curl -sf http://192.168.1.11:5001/v2/_catalog
+      - name: Build image (linux/amd64 — k3s nodes are x86_64)
+        run: docker buildx build --platform linux/amd64 -t 192.168.1.11:5001/keysmith:dev --load .
+      - name: Verify image architecture
+        run: |
+          arch=$(docker image inspect --format '{{.Architecture}}' 192.168.1.11:5001/keysmith:dev)
+          [ "$arch" = "amd64" ] || { echo "::error::image arch is $arch, expected amd64"; exit 1; }
+      - name: Push to local registry (no auth)
+        run: docker push 192.168.1.11:5001/keysmith:dev
+
+  deploy-dev:
+    runs-on: [self-hosted]
+    needs: docker-push
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply dev overlay
+        run: KUBECONFIG=$HOME/Desktop/kube/k3s.yaml kubectl apply -k k8s/overlays/dev
+      - name: Wait for rollout
+        run: KUBECONFIG=$HOME/Desktop/kube/k3s.yaml kubectl rollout status deployment/keysmith -n keysmith-dev --timeout=180s
+      # Flat, explicit probes — one per layer, so a failure points at the
+      # broken hop (k8s rollout vs NPM proxy) instead of a nested one-liner.
+      - name: Smoke check (MetalLB endpoint)
+        run: |
+          for i in 1 2 3 4 5; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 http://192.168.1.160/healthz)
+            [ "$code" = "200" ] && break
+            sleep 3
+          done
+          [ "$code" = "200" ] || { echo "::error::MetalLB http://192.168.1.160/healthz returned HTTP $code"; exit 1; }
+          echo "http://192.168.1.160/healthz -> 200"
+      - name: Smoke check (public domain via Nginx Proxy Manager)
+        run: |
+          # -k: keysmith.homelab.lan uses an internal (non-CA) certificate
+          code=$(curl -sk -o /dev/null -w '%{http_code}' --max-time 15 https://keysmith.homelab.lan/healthz)
+          [ "$code" = "200" ] || { echo "::error::https://keysmith.homelab.lan/healthz returned HTTP $code — k8s side is fine, check the NPM proxy host"; exit 1; }
+          echo "https://keysmith.homelab.lan/healthz -> 200"

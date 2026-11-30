@@ -83,9 +83,73 @@ src/
 
 ## Deployment
 
-- Docker multi-arch (amd64/arm64)
-- Kubernetes manifests with dev/prod overlays
-- GitHub Actions CI/CD pipeline
+The web app is a static Vite build served by nginx in a container, deployed
+to the homelab k3s cluster. It is publicly reachable at
+**https://keysmith.homelab.lan/**.
+
+### Topology (what actually runs)
+
+| item | value |
+|---|---|
+| public URL | `https://keysmith.homelab.lan` — Technitium DNS CNAME → `ubuntu-box.homelab.lan` (192.168.1.7) |
+| reverse proxy | Nginx Proxy Manager on 192.168.1.7 (internal cert, so `curl -k`), proxy host → `http://192.168.1.160` |
+| cluster | k3s — master `192.168.1.13`, agent `192.168.1.14` (x86_64) |
+| load balancer | MetalLB `http://192.168.1.160` (pinned via `loadBalancerIP` in the dev overlay) |
+| image registry | `192.168.1.11:5001` — the `local-registry` container (`registry:2`, no auth) on the Mac. **Port 5001, never 5000** (5000 is AirPlay on macOS) |
+| image | `192.168.1.11:5001/keysmith:dev`, built `linux/amd64` (nodes are x86_64) |
+| namespace / overlay | `keysmith-dev` / `k8s/overlays/dev` (1 replica, LoadBalancer service) |
+| KUBECONFIG | `~/Desktop/kube/k3s.yaml` |
+
+Both k3s nodes carry a `/etc/rancher/k3s/registries.yaml` mirror pointing
+`192.168.1.11:5001` at `http://`; a new node without it will fail pulls with
+TLS errors.
+
+### Manual deploy
+
+```bash
+# 1. Registry liveness — check `docker ps -a`, not `docker ps`:
+#    a stopped-but-existing container needs an explicit start.
+curl -sf http://192.168.1.11:5001/v2/_catalog || docker start local-registry
+
+# 2. Build for the nodes' architecture, verify, push
+docker buildx build --platform linux/amd64 -t 192.168.1.11:5001/keysmith:dev --load .
+[ "$(docker image inspect --format '{{.Architecture}}' 192.168.1.11:5001/keysmith:dev)" = "amd64" ]
+docker push 192.168.1.11:5001/keysmith:dev
+
+# 3. Deploy and wait for the rollout
+KUBECONFIG=~/Desktop/kube/k3s.yaml kubectl apply -k k8s/overlays/dev
+KUBECONFIG=~/Desktop/kube/k3s.yaml kubectl rollout status deployment/keysmith -n keysmith-dev
+
+# 4. Verify both layers (flat, explicit probes)
+curl -s http://192.168.1.160/healthz            # k8s + MetalLB
+curl -sk https://keysmith.homelab.lan/healthz   # full path via NPM
+```
+
+### Auto deploy (Gitea Actions)
+
+Pushes to `main` on Gitea run `.gitea/workflows/deploy.yml` on a
+self-hosted runner on the Mac (192.168.1.11): typecheck → lint → unit
+tests → fuzz (92×3 + 552×3 seeds) → TUI smoke → build → E2E (Playwright,
+real prod bundle) → Docker build (`linux/amd64`) → push to the local
+registry → `kubectl apply -k k8s/overlays/dev` → rollout wait → smoke
+checks against both `http://192.168.1.160/healthz` and
+`https://keysmith.homelab.lan/healthz`.
+
+No repo secrets are needed: the runner shares the Mac with the registry,
+Docker, `kubectl`, and `~/Desktop/kube/k3s.yaml`, and the local registry
+has no auth — the workflow hardcodes those LAN addresses on purpose.
+
+Trigger: push to `main`, or **Actions → Run workflow** in the Gitea UI.
+
+### Notes
+
+- `k8s/overlays/prod` is legacy/aspirational: its in-cluster ingress targets
+  the placeholder `keysmith.example.com`. With Nginx Proxy Manager in front,
+  the dev overlay + LB is the real serving path — do not apply the prod
+  overlay unless you are deliberately moving TLS into the cluster.
+- The GitHub Actions workflow (`.github/workflows/deploy.yml`) still runs CI
+  and publishes to GitHub Pages / GHCR; the GHCR image is arm64-only on this
+  Mac and is **not** what the cluster runs.
 
 ## License
 
