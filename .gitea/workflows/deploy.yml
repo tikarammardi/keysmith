@@ -10,16 +10,6 @@ concurrency:
   group: deploy-${{ gitea.ref }}
   cancel-in-progress: true
 
-# gitea.homelab.lan serves an internal (NPM-signed) certificate that the
-# job containers' CA stores don't trust — checkout does a real git fetch
-# from the instance URL and fails with "certificate signer not trusted".
-# The runner process itself is fine (its container mounts the host VM's
-# CA store). Checkout traffic stays on the LAN and is token-authenticated,
-# so git skips TLS verification. Proper fix if this ever matters: point
-# the runner at the internal endpoint (http://192.168.1.7:3000).
-env:
-  GIT_SSL_NO_VERIFY: "true"
-
 # The Gitea runner is a gitea/runner:5-dind container on the homelab
 # ubuntu-vm (192.168.1.7). The `ubuntu-latest` label maps (via the runner's
 # registration) to the docker.gitea.com/runner-images:ubuntu-latest job
