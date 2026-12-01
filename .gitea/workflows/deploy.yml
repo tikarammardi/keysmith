@@ -35,6 +35,11 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history + tags, so `git describe --tags` during the local
+          # build resolves release tags (falls back to the short SHA if the
+          # commit is untagged).
+          fetch-depth: 0
       - name: Install deps
         run: npm ci
       - name: Typecheck
@@ -65,6 +70,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history + tags so git describe can resolve a release tag
+          # (falls back to the short SHA when the commit is untagged).
+          fetch-depth: 0
       # Registry is Gitea's built-in OCI registry (gitea.homelab.lan/v2) on
       # the ubuntu-vm — same machine as the runner, no more Mac dependency.
       # The dind daemon trusts the internal CA via the host CA-bundle mount,
@@ -76,7 +85,13 @@ jobs:
           [ -n "$REGISTRY_TOKEN" ] || { echo "::error::REGISTRY_TOKEN repo secret is missing — needs a PAT with package read+write"; exit 1; }
           printf '%s' "$REGISTRY_TOKEN" | docker login -u tikarammardi --password-stdin gitea.homelab.lan
       - name: Build image (native linux/amd64 — dind daemon is x86_64)
-        run: docker build -t gitea.homelab.lan/tikarammardi/keysmith:dev .
+        run: |
+          # Bake the version/tag into the image so the UI can show which build
+          # is running: the release tag if one points at this commit, else the
+          # short SHA. The image has no .git, so it can't resolve this itself.
+          APP_VERSION="$(git describe --tags --always --dirty 2>/dev/null || git rev-parse --short HEAD)"
+          echo "baking APP_VERSION=$APP_VERSION into the image"
+          docker build --build-arg APP_VERSION="$APP_VERSION" -t gitea.homelab.lan/tikarammardi/keysmith:dev .
       - name: Verify image architecture
         run: |
           arch=$(docker image inspect --format '{{.Architecture}}' gitea.homelab.lan/tikarammardi/keysmith:dev)

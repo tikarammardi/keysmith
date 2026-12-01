@@ -55,7 +55,11 @@ export function App(): React.JSX.Element {
         </ErrorBoundary>
       </div>
       <footer className="border-t border-edge py-8 text-center font-mono text-xs text-iron">
-        © 2026 Keysmith — learn Vim through muscle memory. Free forever, no account required.
+        <div>© 2026 Keysmith — learn Vim through muscle memory. Free forever, no account required.</div>
+        {/* which build is running — baked in at build time (see vite.config.ts) */}
+        <div className="mt-1.5">
+          build <span data-testid="app-version" className="text-mut">{__APP_VERSION__}</span>
+        </div>
       </footer>
     </div>
   );

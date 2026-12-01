@@ -5,6 +5,11 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
+# Version/tag baked into the UI ("which build am I running"). CI passes it as
+# --build-arg: the image has no .git (docker-ignored), so git describe cannot
+# run in here. Left empty, the build falls back to the package.json version.
+ARG APP_VERSION=""
+ENV APP_VERSION=${APP_VERSION}
 RUN npm run build
 
 # ---- runtime ----
