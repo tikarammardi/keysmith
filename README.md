@@ -151,9 +151,6 @@ Trigger: push to `main`, or **Actions → Run workflow** in the Gitea UI.
   the placeholder `keysmith.example.com`. With Nginx Proxy Manager in front,
   the dev overlay + LB is the real serving path — do not apply the prod
   overlay unless you are deliberately moving TLS into the cluster.
-- The GitHub Actions workflow (`.github/workflows/deploy.yml`) still runs CI
-  and publishes to GitHub Pages / GHCR; the GHCR image is arm64-only on this
-  Mac and is **not** what the cluster runs.
 
 ## License
 
