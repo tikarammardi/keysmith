@@ -132,7 +132,10 @@ Pushes to `main` on Gitea (`gitea.homelab.lan`) run
 `.gitea/workflows/deploy.yml`. The runner is a `gitea/runner:5-dind`
 container on the ubuntu-vm (192.168.1.7); every job runs in the Gitea
 `ubuntu-latest` runner image (node 24, npm, git, docker CLI wired to the
-runner's dind daemon). Pipeline: typecheck → lint → unit tests → fuzz
+runner's dind daemon). The same gate also runs on GitHub
+(`.github/workflows/ci.yml`) for pushes/PRs to the primary remote — the
+deploy steps live only on the Gitea side because public runners cannot
+reach the homelab LAN. Pipeline: typecheck → lint → unit tests → fuzz
 (92×3 + 552×3 seeds) → TUI smoke → build → E2E (Playwright, real prod
 bundle) → Docker build (native `linux/amd64`) → push to the local
 registry → install kubectl → `kubectl apply -k k8s/overlays/dev` →
