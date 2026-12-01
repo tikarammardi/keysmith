@@ -24,7 +24,11 @@ env:
 # ubuntu-vm (192.168.1.7). The `ubuntu-latest` label maps (via the runner's
 # registration) to the docker.gitea.com/runner-images:ubuntu-latest job
 # image: node 24, npm, git, docker CLI (wired to the runner's dind daemon),
-# curl, apt. The k3s kubeconfig arrives as the KUBECONFIG repo secret.
+# curl, apt. Repo secrets: KUBECONFIG (k3s cluster) and GITEA_REGISTRY_TOKEN
+# (PAT with package read+write, for docker login to Gitea's built-in registry).
+# The runner compose (homelab-stacks/gitea-runner) mounts the host CA bundle
+# into the runner container AND every job container, so the internal
+# Homelab Local CA is trusted for git, docker and curl alike.
 jobs:
   build-test:
     runs-on: [ubuntu-latest]
@@ -58,20 +62,24 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Registry liveness
+      # Registry is Gitea's built-in OCI registry (gitea.homelab.lan/v2) on
+      # the ubuntu-vm — same machine as the runner, no more Mac dependency.
+      # The dind daemon trusts the internal CA via the host CA-bundle mount,
+      # so no insecure-registry config is needed.
+      - name: Log in to the Gitea registry
+        env:
+          GITEA_REGISTRY_TOKEN: ${{ secrets.GITEA_REGISTRY_TOKEN }}
         run: |
-          # The registry is the `local-registry` container on the Mac
-          # (192.168.1.11) — if this fails, `docker ps -a` + `docker start
-          # local-registry` over there.
-          curl -sf http://192.168.1.11:5001/v2/_catalog || { echo "::error::local registry 192.168.1.11:5001 is down — check the local-registry container on the Mac"; exit 1; }
+          [ -n "$GITEA_REGISTRY_TOKEN" ] || { echo "::error::GITEA_REGISTRY_TOKEN repo secret is missing — needs a PAT with package read+write"; exit 1; }
+          printf '%s' "$GITEA_REGISTRY_TOKEN" | docker login -u tikarammardi --password-stdin gitea.homelab.lan
       - name: Build image (native linux/amd64 — dind daemon is x86_64)
-        run: docker build -t 192.168.1.11:5001/keysmith:dev .
+        run: docker build -t gitea.homelab.lan/tikarammardi/keysmith:dev .
       - name: Verify image architecture
         run: |
-          arch=$(docker image inspect --format '{{.Architecture}}' 192.168.1.11:5001/keysmith:dev)
+          arch=$(docker image inspect --format '{{.Architecture}}' gitea.homelab.lan/tikarammardi/keysmith:dev)
           [ "$arch" = "amd64" ] || { echo "::error::image arch is $arch, expected amd64"; exit 1; }
-      - name: Push to local registry (no auth)
-        run: docker push 192.168.1.11:5001/keysmith:dev
+      - name: Push to the Gitea registry
+        run: docker push gitea.homelab.lan/tikarammardi/keysmith:dev
 
   deploy-dev:
     runs-on: [ubuntu-latest]
@@ -106,7 +114,8 @@ jobs:
           echo "http://192.168.1.160/healthz -> 200"
       - name: Smoke check (public domain via Nginx Proxy Manager)
         run: |
-          # -k: keysmith.homelab.lan uses an internal (non-CA) certificate
-          code=$(curl -sk -o /dev/null -w '%{http_code}' --max-time 15 https://keysmith.homelab.lan/healthz)
+          # TLS is verified against the Homelab Local CA (mounted into every
+          # job container by the runner's container.options) — no -k.
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 https://keysmith.homelab.lan/healthz)
           [ "$code" = "200" ] || { echo "::error::https://keysmith.homelab.lan/healthz returned HTTP $code — k8s side is fine, check the NPM proxy host"; exit 1; }
           echo "https://keysmith.homelab.lan/healthz -> 200"

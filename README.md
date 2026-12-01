@@ -92,30 +92,30 @@ to the homelab k3s cluster. It is publicly reachable at
 | item | value |
 |---|---|
 | public URL | `https://keysmith.homelab.lan` — Technitium DNS CNAME → `ubuntu-box.homelab.lan` (192.168.1.7) |
-| reverse proxy | Nginx Proxy Manager on 192.168.1.7 (internal cert, so `curl -k`), proxy host → `http://192.168.1.160` |
+| reverse proxy | Nginx Proxy Manager on 192.168.1.7 (cert signed by the `Homelab Local CA`), proxy host → `http://192.168.1.160` |
 | cluster | k3s — master `192.168.1.13`, agent `192.168.1.14` (x86_64) |
 | load balancer | MetalLB `http://192.168.1.160` (pinned via `loadBalancerIP` in the dev overlay) |
-| image registry | `192.168.1.11:5001` — the `local-registry` container (`registry:2`, no auth) on the Mac. **Port 5001, never 5000** (5000 is AirPlay on macOS) |
-| image | `192.168.1.11:5001/keysmith:dev`, built `linux/amd64` (nodes are x86_64) |
+| image registry | Gitea's built-in OCI registry at `gitea.homelab.lan` (on the ubuntu-vm, PAT auth) |
+| image | `gitea.homelab.lan/tikarammardi/keysmith:dev`, built `linux/amd64` (nodes are x86_64) |
 | namespace / overlay | `keysmith-dev` / `k8s/overlays/dev` (1 replica, LoadBalancer service) |
 | KUBECONFIG | `~/Desktop/kube/k3s.yaml` (manual deploys) / `KUBECONFIG` repo secret (CI) |
 | CI runner | Gitea Actions `gitea/runner:5-dind` container on the ubuntu-vm (192.168.1.7); jobs run in the Gitea `ubuntu-latest` runner image |
 
-Both k3s nodes carry a `/etc/rancher/k3s/registries.yaml` mirror pointing
-`192.168.1.11:5001` at `http://`; a new node without it will fail pulls with
-TLS errors.
+Both k3s nodes carry a `/etc/rancher/k3s/registries.yaml` `configs` entry for
+`https://gitea.homelab.lan` (PAT auth + CA file at
+`/etc/rancher/k3s/homelab-ca.crt`); a new node without it will fail pulls
+with TLS/auth errors.
 
 ### Manual deploy
 
 ```bash
-# 1. Registry liveness — check `docker ps -a`, not `docker ps`:
-#    a stopped-but-existing container needs an explicit start.
-curl -sf http://192.168.1.11:5001/v2/_catalog || docker start local-registry
+# 1. Log in to the Gitea registry (PAT with package read+write)
+echo "$GITEA_PAT" | docker login -u tikarammardi --password-stdin gitea.homelab.lan
 
 # 2. Build for the nodes' architecture, verify, push
-docker buildx build --platform linux/amd64 -t 192.168.1.11:5001/keysmith:dev --load .
-[ "$(docker image inspect --format '{{.Architecture}}' 192.168.1.11:5001/keysmith:dev)" = "amd64" ]
-docker push 192.168.1.11:5001/keysmith:dev
+docker buildx build --platform linux/amd64 -t gitea.homelab.lan/tikarammardi/keysmith:dev --load .
+[ "$(docker image inspect --format '{{.Architecture}}' gitea.homelab.lan/tikarammardi/keysmith:dev)" = "amd64" ]
+docker push gitea.homelab.lan/tikarammardi/keysmith:dev
 
 # 3. Deploy and wait for the rollout
 KUBECONFIG=~/Desktop/kube/k3s.yaml kubectl apply -k k8s/overlays/dev
@@ -137,14 +137,17 @@ runner's dind daemon). The same gate also runs on GitHub
 deploy steps live only on the Gitea side because public runners cannot
 reach the homelab LAN. Pipeline: typecheck → lint → unit tests → fuzz
 (92×3 + 552×3 seeds) → TUI smoke → build → E2E (Playwright, real prod
-bundle) → Docker build (native `linux/amd64`) → push to the local
-registry → install kubectl → `kubectl apply -k k8s/overlays/dev` →
+bundle) → `docker login` to the Gitea registry → Docker build (native
+`linux/amd64`) → push to `gitea.homelab.lan/tikarammardi/keysmith:dev`
+→ install kubectl → `kubectl apply -k k8s/overlays/dev` →
 rollout wait → smoke checks against both `http://192.168.1.160/healthz`
 and `https://keysmith.homelab.lan/healthz`.
 
-The only repo secret is `KUBECONFIG` — the full kubeconfig file contents
-for the k3s cluster (`https://192.168.1.13:6443`). The registry has no
-auth, and the LAN addresses are hardcoded in the workflow on purpose.
+Two repo secrets: `KUBECONFIG` — the full kubeconfig file contents
+for the k3s cluster (`https://192.168.1.13:6443`) — and
+`GITEA_REGISTRY_TOKEN` — a Gitea PAT with package read+write, used for
+`docker login` in CI and (same token) for the k3s `registries.yaml`
+pull auth. The LAN addresses are hardcoded in the workflow on purpose.
 
 Trigger: push to `main`, or **Actions → Run workflow** in the Gitea UI.
 
