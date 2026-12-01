@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci
+  cancel-in-progress: true
+
+# Quality gate on GitHub (public runners). Deployment lives in
+# .gitea/workflows/deploy.yml — it must run from inside the homelab LAN
+# (local registry + k3s API are not reachable from public runners).
+# Normal flow: push to GitHub (this gate runs) → mirror to Gitea →
+# Gitea gate + homelab deploy run.
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: Install deps
+        run: npm ci
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Lint
+        run: npm run lint
+      - name: Unit tests
+        run: npx vitest run
+      - name: Fuzz configs (92×3 seeds)
+        run: npx tsx fuzz-configs.ts
+      - name: Fuzz langs (552×3 seeds)
+        run: npx tsx fuzz-langs.ts
+      - name: TUI smoke
+        run: npm run tui:smoke
+      - name: Build web
+        run: npm run build
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+      - name: E2E tests (Playwright)
+        run: npm run test:e2e
