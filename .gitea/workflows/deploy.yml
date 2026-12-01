@@ -10,23 +10,17 @@ concurrency:
   group: deploy-${{ gitea.ref }}
   cancel-in-progress: true
 
-# Self-hosted runner on the homelab Mac (192.168.1.11): it hosts the local
-# registry (port 5001), has Docker + kubectl + ~/Desktop/kube/k3s.yaml, and
-# LAN access to the k3s nodes. Register the runner with label `self-hosted`.
-# No repo secrets are needed — the runner shares the Mac with everything
-# the pipeline touches.
+# The Gitea runner is a gitea/runner:5-dind container on the homelab
+# ubuntu-vm (192.168.1.7). The `ubuntu-latest` label maps (via the runner's
+# registration) to the docker.gitea.com/runner-images:ubuntu-latest job
+# image: node 24, npm, git, docker CLI (wired to the runner's dind daemon),
+# curl, apt. The k3s kubeconfig arrives as the KUBECONFIG repo secret.
 jobs:
   build-test:
-    runs-on: [self-hosted]
-    timeout-minutes: 30
+    runs-on: [ubuntu-latest]
+    timeout-minutes: 45
     steps:
-      # Gitea intercepts `actions/checkout` with its own implementation
       - uses: actions/checkout@v4
-      - name: Toolchain check
-        run: |
-          node --version
-          docker version --format 'docker {{.Server.Version}}'
-          kubectl version --client
       - name: Install deps
         run: npm ci
       - name: Typecheck
@@ -45,23 +39,23 @@ jobs:
         run: npm run build
       - name: E2E tests (Playwright, real prod bundle)
         run: |
-          npx playwright install chromium
+          npx playwright install --with-deps chromium
           npm run test:e2e
 
   docker-push:
-    runs-on: [self-hosted]
+    runs-on: [ubuntu-latest]
     needs: build-test
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Registry liveness (start it if down)
+      - name: Registry liveness
         run: |
-          # `docker ps` lies by omission — a stopped-but-existing container
-          # needs an explicit start. Prove liveness before building.
-          curl -sf http://192.168.1.11:5001/v2/_catalog >/dev/null || docker start local-registry
-          curl -sf http://192.168.1.11:5001/v2/_catalog
-      - name: Build image (linux/amd64 — k3s nodes are x86_64)
-        run: docker buildx build --platform linux/amd64 -t 192.168.1.11:5001/keysmith:dev --load .
+          # The registry is the `local-registry` container on the Mac
+          # (192.168.1.11) — if this fails, `docker ps -a` + `docker start
+          # local-registry` over there.
+          curl -sf http://192.168.1.11:5001/v2/_catalog || { echo "::error::local registry 192.168.1.11:5001 is down — check the local-registry container on the Mac"; exit 1; }
+      - name: Build image (native linux/amd64 — dind daemon is x86_64)
+        run: docker build -t 192.168.1.11:5001/keysmith:dev .
       - name: Verify image architecture
         run: |
           arch=$(docker image inspect --format '{{.Architecture}}' 192.168.1.11:5001/keysmith:dev)
@@ -70,15 +64,25 @@ jobs:
         run: docker push 192.168.1.11:5001/keysmith:dev
 
   deploy-dev:
-    runs-on: [self-hosted]
+    runs-on: [ubuntu-latest]
     needs: docker-push
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Install kubectl
+        run: |
+          curl -Lo /usr/local/bin/kubectl https://dl.k8s.io/release/v1.33.5/bin/linux/amd64/kubectl
+          chmod +x /usr/local/bin/kubectl
+          kubectl version --client
       - name: Apply dev overlay
-        run: KUBECONFIG=$HOME/Desktop/kube/k3s.yaml kubectl apply -k k8s/overlays/dev
-      - name: Wait for rollout
-        run: KUBECONFIG=$HOME/Desktop/kube/k3s.yaml kubectl rollout status deployment/keysmith -n keysmith-dev --timeout=180s
+        env:
+          KUBE_CONFIG: ${{ secrets.KUBECONFIG }}
+        run: |
+          printf '%s\n' "$KUBE_CONFIG" > /tmp/kubeconfig
+          chmod 600 /tmp/kubeconfig
+          export KUBECONFIG=/tmp/kubeconfig
+          kubectl apply -k k8s/overlays/dev
+          kubectl rollout status deployment/keysmith -n keysmith-dev --timeout=180s
       # Flat, explicit probes — one per layer, so a failure points at the
       # broken hop (k8s rollout vs NPM proxy) instead of a nested one-liner.
       - name: Smoke check (MetalLB endpoint)

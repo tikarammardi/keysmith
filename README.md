@@ -98,7 +98,8 @@ to the homelab k3s cluster. It is publicly reachable at
 | image registry | `192.168.1.11:5001` — the `local-registry` container (`registry:2`, no auth) on the Mac. **Port 5001, never 5000** (5000 is AirPlay on macOS) |
 | image | `192.168.1.11:5001/keysmith:dev`, built `linux/amd64` (nodes are x86_64) |
 | namespace / overlay | `keysmith-dev` / `k8s/overlays/dev` (1 replica, LoadBalancer service) |
-| KUBECONFIG | `~/Desktop/kube/k3s.yaml` |
+| KUBECONFIG | `~/Desktop/kube/k3s.yaml` (manual deploys) / `KUBECONFIG` repo secret (CI) |
+| CI runner | Gitea Actions `gitea/runner:5-dind` container on the ubuntu-vm (192.168.1.7); jobs run in the Gitea `ubuntu-latest` runner image |
 
 Both k3s nodes carry a `/etc/rancher/k3s/registries.yaml` mirror pointing
 `192.168.1.11:5001` at `http://`; a new node without it will fail pulls with
@@ -127,17 +128,20 @@ curl -sk https://keysmith.homelab.lan/healthz   # full path via NPM
 
 ### Auto deploy (Gitea Actions)
 
-Pushes to `main` on Gitea run `.gitea/workflows/deploy.yml` on a
-self-hosted runner on the Mac (192.168.1.11): typecheck → lint → unit
-tests → fuzz (92×3 + 552×3 seeds) → TUI smoke → build → E2E (Playwright,
-real prod bundle) → Docker build (`linux/amd64`) → push to the local
-registry → `kubectl apply -k k8s/overlays/dev` → rollout wait → smoke
-checks against both `http://192.168.1.160/healthz` and
-`https://keysmith.homelab.lan/healthz`.
+Pushes to `main` on Gitea (`gitea.homelab.lan`) run
+`.gitea/workflows/deploy.yml`. The runner is a `gitea/runner:5-dind`
+container on the ubuntu-vm (192.168.1.7); every job runs in the Gitea
+`ubuntu-latest` runner image (node 24, npm, git, docker CLI wired to the
+runner's dind daemon). Pipeline: typecheck → lint → unit tests → fuzz
+(92×3 + 552×3 seeds) → TUI smoke → build → E2E (Playwright, real prod
+bundle) → Docker build (native `linux/amd64`) → push to the local
+registry → install kubectl → `kubectl apply -k k8s/overlays/dev` →
+rollout wait → smoke checks against both `http://192.168.1.160/healthz`
+and `https://keysmith.homelab.lan/healthz`.
 
-No repo secrets are needed: the runner shares the Mac with the registry,
-Docker, `kubectl`, and `~/Desktop/kube/k3s.yaml`, and the local registry
-has no auth — the workflow hardcodes those LAN addresses on purpose.
+The only repo secret is `KUBECONFIG` — the full kubeconfig file contents
+for the k3s cluster (`https://192.168.1.13:6443`). The registry has no
+auth, and the LAN addresses are hardcoded in the workflow on purpose.
 
 Trigger: push to `main`, or **Actions → Run workflow** in the Gitea UI.
 
