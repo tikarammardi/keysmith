@@ -24,7 +24,7 @@ env:
 # ubuntu-vm (192.168.1.7). The `ubuntu-latest` label maps (via the runner's
 # registration) to the docker.gitea.com/runner-images:ubuntu-latest job
 # image: node 24, npm, git, docker CLI (wired to the runner's dind daemon),
-# curl, apt. Repo secrets: KUBECONFIG (k3s cluster) and GITEA_REGISTRY_TOKEN
+# curl, apt. Repo secrets: KUBECONFIG (k3s cluster) and REGISTRY_TOKEN
 # (PAT with package read+write, for docker login to Gitea's built-in registry).
 # The runner compose (homelab-stacks/gitea-runner) mounts the host CA bundle
 # into the runner container AND every job container, so the internal
@@ -68,10 +68,10 @@ jobs:
       # so no insecure-registry config is needed.
       - name: Log in to the Gitea registry
         env:
-          GITEA_REGISTRY_TOKEN: ${{ secrets.GITEA_REGISTRY_TOKEN }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
         run: |
-          [ -n "$GITEA_REGISTRY_TOKEN" ] || { echo "::error::GITEA_REGISTRY_TOKEN repo secret is missing — needs a PAT with package read+write"; exit 1; }
-          printf '%s' "$GITEA_REGISTRY_TOKEN" | docker login -u tikarammardi --password-stdin gitea.homelab.lan
+          [ -n "$REGISTRY_TOKEN" ] || { echo "::error::REGISTRY_TOKEN repo secret is missing — needs a PAT with package read+write"; exit 1; }
+          printf '%s' "$REGISTRY_TOKEN" | docker login -u tikarammardi --password-stdin gitea.homelab.lan
       - name: Build image (native linux/amd64 — dind daemon is x86_64)
         run: docker build -t gitea.homelab.lan/tikarammardi/keysmith:dev .
       - name: Verify image architecture

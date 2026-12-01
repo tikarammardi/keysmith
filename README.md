@@ -145,7 +145,7 @@ and `https://keysmith.homelab.lan/healthz`.
 
 Two repo secrets: `KUBECONFIG` — the full kubeconfig file contents
 for the k3s cluster (`https://192.168.1.13:6443`) — and
-`GITEA_REGISTRY_TOKEN` — a Gitea PAT with package read+write, used for
+`REGISTRY_TOKEN` — a Gitea PAT with package read+write, used for
 `docker login` in CI and (same token) for the k3s `registries.yaml`
 pull auth. The LAN addresses are hardcoded in the workflow on purpose.
 
