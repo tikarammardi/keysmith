@@ -156,7 +156,6 @@ jobs:
     env:
       IMAGE_TAG: ${{ gitea.sha }}
     steps:
-      - uses: actions/checkout@v4
       # Deploy = render overlay → rewrite the image tag to the commit SHA →
       # verify the rewrite → apply. kubectl's embedded kustomize has no
       # --image flag (checked on v1.33.5), so the tag is rewritten in the
