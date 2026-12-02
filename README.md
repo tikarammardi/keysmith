@@ -84,22 +84,37 @@ src/
 ## Deployment
 
 The web app is a static Vite build served by nginx in a container, deployed
-to the homelab k3s cluster. It is publicly reachable at
-**https://keysmith.homelab.lan/**.
+to the homelab k3s cluster. Two environments, one branch each:
+
+| | production | development |
+|---|---|---|
+| branch | `main` | `develop` |
+| deployed image | `keysmith:<sha>` (rolling alias `:prod`) | `keysmith:<sha>` (rolling alias `:dev`) |
+| namespace / overlay | `keysmith` / `k8s/overlays/prod` (3 replicas) | `keysmith-dev` / `k8s/overlays/dev` (1 replica) |
+| MetalLB | `http://192.168.1.160` (pinned) | `http://192.168.1.161` (pinned) |
+| public URL | `https://keysmith.homelab.lan` | `https://keysmith-dev.homelab.lan` |
 
 ### Topology (what actually runs)
 
 | item | value |
 |---|---|
-| public URL | `https://keysmith.homelab.lan` — Technitium DNS CNAME → `ubuntu-box.homelab.lan` (192.168.1.7) |
-| reverse proxy | Nginx Proxy Manager on 192.168.1.7 (cert signed by the `Homelab Local CA`), proxy host → `http://192.168.1.160` |
+| reverse proxy | Nginx Proxy Manager on 192.168.1.7 (certs signed by the `Homelab Local CA`): `keysmith.homelab.lan` → `http://192.168.1.160`, `keysmith-dev.homelab.lan` → `http://192.168.1.161` |
 | cluster | k3s — master `192.168.1.13`, agent `192.168.1.14` (x86_64) |
-| load balancer | MetalLB `http://192.168.1.160` (pinned via `loadBalancerIP` in the dev overlay) |
+| load balancer | MetalLB, pinned via `loadBalancerIP` in each overlay |
 | image registry | Gitea's built-in OCI registry at `gitea.homelab.lan` (on the ubuntu-vm, PAT auth) |
-| image | `gitea.homelab.lan/tikarammardi/keysmith:dev`, built `linux/amd64` (nodes are x86_64) |
-| namespace / overlay | `keysmith-dev` / `k8s/overlays/dev` (1 replica, LoadBalancer service) |
+| image | `gitea.homelab.lan/tikarammardi/keysmith:<sha>`, built `linux/amd64` (nodes are x86_64) |
 | KUBECONFIG | `~/Desktop/kube/k3s.yaml` (manual deploys) / `KUBECONFIG` repo secret (CI) |
 | CI runner | Gitea Actions `gitea/runner:5-dind` container on the ubuntu-vm (192.168.1.7); jobs run in the Gitea `ubuntu-latest` runner image |
+
+**Why k8s is always pointed at the commit SHA, not the `:prod`/`:dev`
+alias.** CI overwrites the rolling alias in the registry on every push. If
+the deployment tracked that tag, the manifest would never change, k8s would
+see "no change", the old pod would keep running — and `rollout status`
+would still report success (this is how a 5h-old pod ended up serving
+"production"). The `:<sha>` tag guarantees every push rolls, and old tags
+stay in the registry, so `kubectl rollout undo` is a real rollback. The UI
+footer and `GET /version` render the same build identifier, so the pod's
+image and what the browser shows can be cross-checked.
 
 Both k3s nodes carry a `/etc/rancher/k3s/registries.yaml` `configs` entry for
 `https://gitea.homelab.lan` (PAT auth + CA file at
@@ -112,36 +127,47 @@ with TLS/auth errors.
 # 1. Log in to the Gitea registry (PAT with package read+write)
 echo "$GITEA_PAT" | docker login -u tikarammardi --password-stdin gitea.homelab.lan
 
-# 2. Build for the nodes' architecture, verify, push
-docker buildx build --platform linux/amd64 -t gitea.homelab.lan/tikarammardi/keysmith:dev --load .
-[ "$(docker image inspect --format '{{.Architecture}}' gitea.homelab.lan/tikarammardi/keysmith:dev)" = "amd64" ]
-docker push gitea.homelab.lan/tikarammardi/keysmith:dev
+# 2. Build for the nodes' architecture, verify, push (tag = commit SHA)
+SHA=$(git rev-parse --short HEAD)
+docker buildx build --platform linux/amd64 -t gitea.homelab.lan/tikarammardi/keysmith:$SHA --load .
+[ "$(docker image inspect --format '{{.Architecture}}' gitea.homelab.lan/tikarammardi/keysmith:$SHA)" = "amd64" ]
+docker push gitea.homelab.lan/tikarammardi/keysmith:$SHA
 
-# 3. Deploy and wait for the rollout
-KUBECONFIG=~/Desktop/kube/k3s.yaml kubectl apply -k k8s/overlays/dev
-KUBECONFIG=~/Desktop/kube/k3s.yaml kubectl rollout status deployment/keysmith -n keysmith-dev
+# 3. Deploy the exact commit image and wait for the rollout.
+#    kubectl's kustomize has no --image flag, so render the overlay and
+#    rewrite the tag in the rendered manifest (same as CI does):
+deploy() { # $1 = overlay dir, $2 = namespace
+  kubectl kustomize "k8s/overlays/$1" \
+    | sed "s|tikarammardi/keysmith:[A-Za-z0-9._-]*|tikarammardi/keysmith:$SHA|" \
+    | KUBECONFIG=~/Desktop/kube/k3s.yaml kubectl apply -f -
+  KUBECONFIG=~/Desktop/kube/k3s.yaml kubectl rollout status deployment/keysmith -n "$2"
+}
+deploy prod keysmith       # production
+deploy dev keysmith-dev    # development
 
 # 4. Verify both layers (flat, explicit probes)
-curl -s http://192.168.1.160/healthz            # k8s + MetalLB
-curl -sk https://keysmith.homelab.lan/healthz   # full path via NPM
+curl -s  http://192.168.1.160/healthz             # prod: k8s + MetalLB
+curl -sk https://keysmith.homelab.lan/healthz     # prod: full path via NPM
+curl -s  http://192.168.1.161/healthz             # dev: k8s + MetalLB
+curl -sk https://keysmith-dev.homelab.lan/healthz # dev: full path via NPM
 ```
 
 ### Auto deploy (Gitea Actions)
 
-Pushes to `main` on Gitea (`gitea.homelab.lan`) run
-`.gitea/workflows/deploy.yml`. The runner is a `gitea/runner:5-dind`
-container on the ubuntu-vm (192.168.1.7); every job runs in the Gitea
-`ubuntu-latest` runner image (node 24, npm, git, docker CLI wired to the
-runner's dind daemon). The same gate also runs on GitHub
+Pushes to `main` (production) and `develop` (development) on Gitea
+(`gitea.homelab.lan`) run `.gitea/workflows/deploy.yml`. The runner is a
+`gitea/runner:5-dind` container on the ubuntu-vm (192.168.1.7); every job
+runs in the Gitea `ubuntu-latest` runner image (node 24, npm, git, docker
+CLI wired to the runner's dind daemon). The same gate also runs on GitHub
 (`.github/workflows/ci.yml`) for pushes/PRs to the primary remote — the
 deploy steps live only on the Gitea side because public runners cannot
-reach the homelab LAN. Pipeline: typecheck → lint → unit tests → fuzz
-(92×3 + 552×3 seeds) → TUI smoke → build → E2E (Playwright, real prod
-bundle) → `docker login` to the Gitea registry → Docker build (native
-`linux/amd64`) → push to `gitea.homelab.lan/tikarammardi/keysmith:dev`
-→ install kubectl → `kubectl apply -k k8s/overlays/dev` →
-rollout wait → smoke checks against both `http://192.168.1.160/healthz`
-and `https://keysmith.homelab.lan/healthz`.
+reach the homelab LAN. Pipeline (both branches): typecheck → lint → unit
+tests → [develop only: fuzz 92×3 + 552×3 seeds → TUI smoke] → build → E2E
+(Playwright, real prod bundle) → `docker login` to the Gitea registry →
+Docker build (native `linux/amd64`) → push `keysmith:<sha>` plus the
+`:prod`/`:dev` alias → install kubectl → render the overlay, rewrite the
+image tag to `:<sha>`, apply, rollout wait → smoke checks (MetalLB
+endpoint + NPM domain, per environment).
 
 Two repo secrets: `KUBECONFIG` — the full kubeconfig file contents
 for the k3s cluster (`https://192.168.1.13:6443`) — and
@@ -149,14 +175,20 @@ for the k3s cluster (`https://192.168.1.13:6443`) — and
 `docker login` in CI and (same token) for the k3s `registries.yaml`
 pull auth. The LAN addresses are hardcoded in the workflow on purpose.
 
-Trigger: push to `main`, or **Actions → Run workflow** in the Gitea UI.
+Trigger: push to `main` or `develop`, or **Actions → Run workflow** in the
+Gitea UI.
 
 ### Notes
 
-- `k8s/overlays/prod` is legacy/aspirational: its in-cluster ingress targets
-  the placeholder `keysmith.example.com`. With Nginx Proxy Manager in front,
-  the dev overlay + LB is the real serving path — do not apply the prod
-  overlay unless you are deliberately moving TLS into the cluster.
+- The NPM host `keysmith-dev.homelab.lan` (→ `192.168.1.161`) must exist
+  before the first `develop` push — until then that pipeline's domain smoke
+  check fails (the MetalLB probe still verifies the dev deployment itself).
+- Cutover from the old single-environment layout (everything in
+  `keysmith-dev`, serving `keysmith.homelab.lan` from `192.168.1.160`):
+  push `develop` first — its Service moves to `192.168.1.161` and releases
+  `192.168.1.160` — then push `main`, which takes `192.168.1.160` in the
+  prod namespace. There is a brief prod gap between the two pushes; the
+  `keysmith.homelab.lan` NPM host never needs to change.
 
 ## License
 

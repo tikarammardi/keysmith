@@ -5,13 +5,17 @@ namespace: keysmith
 
 resources:
   - ../../base
-  - ingress.yaml
   - namespace.yaml
 
+# CI deploys the exact commit image by rendering this overlay and rewriting
+# the tag in the rendered manifest (kubectl kustomize | sed | kubectl apply —
+# see .gitea/workflows/deploy.yml; kubectl's kustomize has no --image flag).
+# The :prod tag below is the rolling alias CI pushes alongside — never deploy
+# it directly (a rolling tag silently no-ops the rollout, see the workflow).
 images:
   - name: ghcr.io/tikarammardi/keysmith
-    newName: 192.168.1.11:5001/keysmith
-    newTag: latest
+    newName: gitea.homelab.lan/tikarammardi/keysmith
+    newTag: prod
 
 patches:
   - patch: |-
@@ -34,6 +38,19 @@ patches:
                     memory: "256Mi"
     target:
       kind: Deployment
+  # Nginx Proxy Manager in front: the keysmith.homelab.lan host proxies to
+  # this pinned MetalLB IP. No in-cluster ingress (the old one targeted the
+  # placeholder keysmith.example.com and is gone with it).
+  - patch: |-
+      apiVersion: v1
+      kind: Service
+      metadata:
+        name: keysmith
+      spec:
+        type: LoadBalancer
+        loadBalancerIP: 192.168.1.160
+    target:
+      kind: Service
 
 configMapGenerator:
   - name: keysmith-config

@@ -7,6 +7,11 @@ resources:
   - ../../base
   - namespace.yaml
 
+# CI deploys the exact commit image by rendering this overlay and rewriting
+# the tag in the rendered manifest (kubectl kustomize | sed | kubectl apply —
+# see .gitea/workflows/deploy.yml; kubectl's kustomize has no --image flag).
+# The :dev tag below is the rolling alias CI pushes alongside — never deploy
+# it directly (a rolling tag silently no-ops the rollout, see the workflow).
 images:
   - name: ghcr.io/tikarammardi/keysmith
     newName: gitea.homelab.lan/tikarammardi/keysmith
@@ -33,6 +38,9 @@ patches:
                     memory: "64Mi"
     target:
       kind: Deployment
+  # NPM host keysmith-dev.homelab.lan proxies to this pinned MetalLB IP.
+  # (The dev overlay previously held 192.168.1.160 while serving the prod
+  # domain; .160 now belongs to the prod overlay — see the README cutover note.)
   - patch: |-
       apiVersion: v1
       kind: Service
@@ -40,7 +48,7 @@ patches:
         name: keysmith
       spec:
         type: LoadBalancer
-        loadBalancerIP: 192.168.1.160
+        loadBalancerIP: 192.168.1.161
     target:
       kind: Service
 
