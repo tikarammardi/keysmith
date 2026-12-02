@@ -161,7 +161,12 @@ jobs:
     env:
       IMAGE_TAG: ${{ gitea.sha }}
     steps:
-      - uses: actions/checkout@v4
+      - name : Checkout repo
+        run: |
+          git init
+          git remote add origin "https://x-access-token:${{ gitea.token }}@gitea.homelab.lan/${{ gitea.repository }}.git"
+          git fetch --depth 1 origin "${{ gitea.sha }}"
+          git checkout FETCH_HEAD
       # Deploy = render overlay → rewrite the image tag to the commit SHA →
       # verify the rewrite → apply. kubectl's embedded kustomize has no
       # --image flag (checked on v1.33.5), so the tag is rewritten in the
