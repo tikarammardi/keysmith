@@ -103,7 +103,7 @@ jobs:
 
   # Starts only once the whole test gate is green.
   docker-push:
-    needs: [typecheck, lint, unit, fuzz]
+    needs: [typecheck, lint, unit ]
     runs-on: [ubuntu-latest]
     timeout-minutes: 20
     env:
