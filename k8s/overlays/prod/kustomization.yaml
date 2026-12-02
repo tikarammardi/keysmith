@@ -48,7 +48,6 @@ patches:
         name: keysmith
       spec:
         type: LoadBalancer
-        loadBalancerIP: 192.168.1.160
     target:
       kind: Service
 
