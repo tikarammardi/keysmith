@@ -39,7 +39,8 @@ patches:
     target:
       kind: Deployment
   # Nginx Proxy Manager in front: the keysmith.homelab.lan host proxies to
-  # this pinned MetalLB IP. No in-cluster ingress (the old one targeted the
+  # the LB IP MetalLB assigns to this Service (kubectl get svc keysmith
+  # -n keysmith). No in-cluster ingress (the old one targeted the
   # placeholder keysmith.example.com and is gone with it).
   - patch: |-
       apiVersion: v1

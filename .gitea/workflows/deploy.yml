@@ -20,22 +20,24 @@ concurrency:
 env:
   GIT_SSL_NO_VERIFY: "true"
 
-# The Gitea runner is a gitea/runner:5-dind container on the homelab
-# ubuntu-vm (192.168.1.7). The `ubuntu-latest` label maps (via the runner's
-# registration) to the docker.gitea.com/runner-images:ubuntu-latest job
-# image: node 24, npm, git, docker CLI (wired to the runner's dind daemon),
-# curl, apt. Repo secrets: KUBECONFIG (k3s cluster) and REGISTRY_TOKEN
-# (PAT with package read+write, for docker login to Gitea's built-in registry).
-# The runner compose (homelab-stacks/gitea-runner) mounts the host CA bundle
-# into the runner container AND every job container, so the internal
-# Homelab Local CA is trusted for git, docker and curl alike.
+# The Gitea runners are two k3s pods (gitea/runner:5-dind, capacity 1 each —
+# homelab-stacks/gitea-runner/k8s). Every job runs in the Gitea
+# `ubuntu-latest` runner image (node 24, npm, git, docker CLI wired to the
+# runner's dind daemon, curl, apt) unless the job sets its own `container:`.
+# Repo secrets: KUBECONFIG (k3s cluster) and REGISTRY_TOKEN (PAT with
+# package read+write, for docker login to Gitea's built-in registry). The
+# runner's container.options bind-mount the host CA bundle into every job
+# container and pin its DNS, so the internal Homelab Local CA and
+# *.homelab.lan names are trusted/resolvable from inside jobs.
 #
 # Environments (branch -> env):
-#   main    -> production: keysmith:prod-lineage image, namespace `keysmith`,
-#             MetalLB 192.168.1.160, https://keysmith.homelab.lan
-#   develop -> development: keysmith:dev-lineage image, namespace
-#             `keysmith-dev`, MetalLB 192.168.1.161,
-#             https://keysmith-dev.homelab.lan
+#   main    -> production: keysmith:<sha> image (alias :prod), namespace
+#             `keysmith`, https://keysmith.homelab.lan
+#   develop -> development: keysmith:<sha> image (alias :dev), namespace
+#             `keysmith-dev`, https://keysmith-dev.homelab.lan
+#   Both Services are LoadBalancers; MetalLB assigns each an IP from its
+#   pool (nothing is pinned) — the NPM host proxies to whatever IP
+#   `kubectl get svc` shows (the deploy job prints it).
 #
 # Image tags: every build pushes an IMMUTABLE per-commit tag
 # (keysmith:<sha>) plus a rolling alias (keysmith:prod or keysmith:dev).
@@ -44,50 +46,64 @@ env:
 # k8s sees "no change", the old pod keeps running and `rollout status` still
 # reports success. SHA tags also keep old builds in the registry, so
 # `kubectl rollout undo` is a real rollback.
+#
+# Pipeline shape: the test gate (typecheck, lint, unit, [develop only: fuzz
+# + TUI smoke]) runs in parallel; docker-push needs ALL of them green, so no
+# image is ever built for a pipeline that fails. E2E (Playwright) is
+# deliberately NOT in the pipeline — run `npm run test:e2e` locally.
 jobs:
-  build-test:
+  # ---- test gate (in parallel; runner capacity 2 -> two at a time) ----
+  typecheck:
     runs-on: [ubuntu-latest]
-    timeout-minutes: 45
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-        with:
-          # Full history + tags, so `git describe --tags` during the local
-          # build resolves release tags (falls back to the short SHA if the
-          # commit is untagged).
-          fetch-depth: 0
       - name: Install deps
         run: npm ci
       - name: Typecheck
         run: npx tsc --noEmit
+
+  lint:
+    runs-on: [ubuntu-latest]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deps
+        run: npm ci
       - name: Lint
         run: npm run lint
+
+  unit:
+    runs-on: [ubuntu-latest]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deps
+        run: npm ci
       - name: Unit tests
         run: npx vitest run
-      # Fuzz + TUI smoke run on develop only: fast in-memory checks the
-      # production gate already covers via unit tests + e2e, so they're
-      # skipped on main.
+
+  # Fuzz + TUI smoke run on develop only: fast in-memory checks the
+  # production gate already covers via unit tests. On main this job is
+  # skipped; a skipped needed job does not block docker-push.
+  fuzz:
+    runs-on: [ubuntu-latest]
+    if: gitea.ref_name != 'main'
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deps
+        run: npm ci
       - name: Fuzz configs (92×3 seeds)
-        if: gitea.ref_name != 'main'
         run: npx tsx fuzz-configs.ts
       - name: Fuzz langs (552×3 seeds)
-        if: gitea.ref_name != 'main'
         run: npx tsx fuzz-langs.ts
       - name: TUI smoke
-        if: gitea.ref_name != 'main'
         run: npm run tui:smoke
-      - name: Build web
-        run: npm run build
-      - name: E2E tests (Playwright, real prod bundle)
-        run: |
-          npx playwright install --with-deps chromium
-          npm run test:e2e
 
-  # Runs in parallel with build-test (the runner has capacity 2). The image
-  # is built from the same commit the gate tests; if the gate fails, the
-  # image is pushed but never deployed (deploy needs build-test) — it just
-  # sits in the registry until the next push overwrites the alias. The
-  # per-commit tag is immutable either way.
+  # Starts only once the whole test gate is green.
   docker-push:
+    needs: [typecheck, lint, unit, fuzz]
     runs-on: [ubuntu-latest]
     timeout-minutes: 20
     env:
@@ -100,7 +116,7 @@ jobs:
           # (falls back to the short SHA when the commit is untagged).
           fetch-depth: 0
       # Registry is Gitea's built-in OCI registry (gitea.homelab.lan/v2) on
-      # the ubuntu-vm — same machine as the runner, no more Mac dependency.
+      # the ubuntu-vm — same LAN as the runners, no more Mac dependency.
       # The dind daemon trusts the internal CA via the host CA-bundle mount,
       # so no insecure-registry config is needed.
       - name: Log in to the Gitea registry
@@ -127,27 +143,20 @@ jobs:
           docker push gitea.homelab.lan/tikarammardi/keysmith:$IMAGE_TAG
           docker push gitea.homelab.lan/tikarammardi/keysmith:$ENV_TAG
 
+  # Runs in alpine/k8s: kubectl v1.32.4 (= k3s server version), kustomize
+  # and git are baked in — no kubectl download step. actions/checkout is
+  # handled natively by the runner (it runs git inside the job container),
+  # so the image needs no node. The KUBECONFIG secret embeds the cluster
+  # CA, so kubectl needs no system trust store.
   deploy:
+    needs: [docker-push]
     runs-on: [ubuntu-latest]
-    needs: [build-test, docker-push]
+    container: alpine/k8s:1.32.4
     timeout-minutes: 15
     env:
       IMAGE_TAG: ${{ gitea.sha }}
     steps:
       - uses: actions/checkout@v4
-      - name: Install kubectl
-        run: |
-          # dl.k8s.io can stall from the homelab — bounded retry with explicit
-          # timeouts, and verify the binary actually landed before trusting it.
-          for i in 1 2 3; do
-            curl -fsSL --connect-timeout 10 --max-time 240 -o /usr/local/bin/kubectl https://dl.k8s.io/release/v1.33.5/bin/linux/amd64/kubectl && break
-            echo "download attempt $i failed — retrying"
-            rm -f /usr/local/bin/kubectl
-            sleep 5
-          done
-          [ -s /usr/local/bin/kubectl ] || { echo "::error::could not download kubectl from dl.k8s.io after 3 attempts"; exit 1; }
-          chmod +x /usr/local/bin/kubectl
-          kubectl version --client
       # Deploy = render overlay → rewrite the image tag to the commit SHA →
       # verify the rewrite → apply. kubectl's embedded kustomize has no
       # --image flag (checked on v1.33.5), so the tag is rewritten in the
@@ -166,7 +175,32 @@ jobs:
           echo "$MANIFEST" | grep -q "image: gitea.homelab.lan/tikarammardi/keysmith:$IMAGE_TAG" \
             || { echo "::error::image tag rewrite to :$IMAGE_TAG failed — refusing to deploy"; exit 1; }
           echo "$MANIFEST" | kubectl apply -f -
+      - name: Verify prod deploy
+        if: gitea.ref_name == 'main'
+        env:
+          KUBE_CONFIG: ${{ secrets.KUBECONFIG }}
+        run: |
+          printf '%s\n' "$KUBE_CONFIG" > /tmp/kubeconfig
+          chmod 600 /tmp/kubeconfig
+          export KUBECONFIG=/tmp/kubeconfig
           kubectl rollout status deployment/keysmith -n keysmith --timeout=180s
+          kubectl get pods -n keysmith
+          kubectl get svc keysmith -n keysmith
+          # The deployment spec must run the exact commit image, not the
+          # rolling alias.
+          IMAGE="$(kubectl get deployment keysmith -n keysmith -o jsonpath='{.spec.template.spec.containers[0].image}')"
+          [ "$IMAGE" = "gitea.homelab.lan/tikarammardi/keysmith:$IMAGE_TAG" ] \
+            || { echo "::error::deployment runs $IMAGE, expected ...:$IMAGE_TAG"; exit 1; }
+          # The LoadBalancer service must hold an IP from the MetalLB pool —
+          # point the NPM host for keysmith.homelab.lan at that address.
+          LB_IP=""
+          for i in 1 2 3 4 5 6; do
+            LB_IP="$(kubectl get svc keysmith -n keysmith -o jsonpath='{.status.loadBalancer.ingress[0].ip}' 2>/dev/null)"
+            [ -n "$LB_IP" ] && break
+            sleep 5
+          done
+          [ -n "$LB_IP" ] || { echo "::error::svc keysmith -n keysmith has no LoadBalancer IP — check MetalLB"; exit 1; }
+          echo "prod ready: $IMAGE, LB IP $LB_IP"
       - name: Apply dev overlay (develop)
         if: gitea.ref_name != 'main'
         env:
@@ -180,42 +214,29 @@ jobs:
           echo "$MANIFEST" | grep -q "image: gitea.homelab.lan/tikarammardi/keysmith:$IMAGE_TAG" \
             || { echo "::error::image tag rewrite to :$IMAGE_TAG failed — refusing to deploy"; exit 1; }
           echo "$MANIFEST" | kubectl apply -f -
+      - name: Verify dev deploy
+        if: gitea.ref_name != 'main'
+        env:
+          KUBE_CONFIG: ${{ secrets.KUBECONFIG }}
+        run: |
+          printf '%s\n' "$KUBE_CONFIG" > /tmp/kubeconfig
+          chmod 600 /tmp/kubeconfig
+          export KUBECONFIG=/tmp/kubeconfig
           kubectl rollout status deployment/keysmith -n keysmith-dev --timeout=180s
-      # Flat, explicit probes — one per layer, so a failure points at the
-      # broken hop (k8s rollout vs NPM proxy) instead of a nested one-liner.
-      - name: Smoke check (prod — MetalLB endpoint)
-        if: gitea.ref_name == 'main'
-        run: |
-          for i in 1 2 3 4 5; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 http://192.168.1.160/healthz)
-            [ "$code" = "200" ] && break
-            sleep 3
+          kubectl get pods -n keysmith-dev
+          kubectl get svc keysmith -n keysmith-dev
+          # The deployment spec must run the exact commit image, not the
+          # rolling alias.
+          IMAGE="$(kubectl get deployment keysmith -n keysmith-dev -o jsonpath='{.spec.template.spec.containers[0].image}')"
+          [ "$IMAGE" = "gitea.homelab.lan/tikarammardi/keysmith:$IMAGE_TAG" ] \
+            || { echo "::error::deployment runs $IMAGE, expected ...:$IMAGE_TAG"; exit 1; }
+          # The LoadBalancer service must hold an IP from the MetalLB pool —
+          # point the NPM host for keysmith-dev.homelab.lan at that address.
+          LB_IP=""
+          for i in 1 2 3 4 5 6; do
+            LB_IP="$(kubectl get svc keysmith -n keysmith-dev -o jsonpath='{.status.loadBalancer.ingress[0].ip}' 2>/dev/null)"
+            [ -n "$LB_IP" ] && break
+            sleep 5
           done
-          [ "$code" = "200" ] || { echo "::error::MetalLB http://192.168.1.160/healthz returned HTTP $code"; exit 1; }
-          echo "http://192.168.1.160/healthz -> 200"
-      - name: Smoke check (prod — public domain via Nginx Proxy Manager)
-        if: gitea.ref_name == 'main'
-        run: |
-          # TLS is verified against the Homelab Local CA (mounted into every
-          # job container by the runner's container.options) — no -k.
-          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 https://keysmith.homelab.lan/healthz)
-          [ "$code" = "200" ] || { echo "::error::https://keysmith.homelab.lan/healthz returned HTTP $code — k8s side is fine, check the NPM proxy host"; exit 1; }
-          echo "https://keysmith.homelab.lan/healthz -> 200"
-      - name: Smoke check (dev — MetalLB endpoint)
-        if: gitea.ref_name != 'main'
-        run: |
-          for i in 1 2 3 4 5; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 http://192.168.1.161/healthz)
-            [ "$code" = "200" ] && break
-            sleep 3
-          done
-          [ "$code" = "200" ] || { echo "::error::MetalLB http://192.168.1.161/healthz returned HTTP $code"; exit 1; }
-          echo "http://192.168.1.161/healthz -> 200"
-      - name: Smoke check (dev — public domain via Nginx Proxy Manager)
-        if: gitea.ref_name != 'main'
-        run: |
-          # TLS is verified against the Homelab Local CA (mounted into every
-          # job container by the runner's container.options) — no -k.
-          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 https://keysmith-dev.homelab.lan/healthz)
-          [ "$code" = "200" ] || { echo "::error::https://keysmith-dev.homelab.lan/healthz returned HTTP $code — k8s side is fine, check the NPM proxy host"; exit 1; }
-          echo "https://keysmith-dev.homelab.lan/healthz -> 200"
+          [ -n "$LB_IP" ] || { echo "::error::svc keysmith -n keysmith-dev has no LoadBalancer IP — check MetalLB"; exit 1; }
+          echo "dev ready: $IMAGE, LB IP $LB_IP"

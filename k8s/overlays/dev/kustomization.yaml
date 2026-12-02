@@ -38,9 +38,8 @@ patches:
                     memory: "64Mi"
     target:
       kind: Deployment
-  # NPM host keysmith-dev.homelab.lan proxies to this pinned MetalLB IP.
-  # (The dev overlay previously held 192.168.1.160 while serving the prod
-  # domain; .160 now belongs to the prod overlay — see the README cutover note.)
+  # NPM host keysmith-dev.homelab.lan proxies to the LB IP MetalLB assigns
+  # to this Service (kubectl get svc keysmith -n keysmith-dev).
   - patch: |-
       apiVersion: v1
       kind: Service
