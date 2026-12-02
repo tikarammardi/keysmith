@@ -47,10 +47,12 @@ env:
 # reports success. SHA tags also keep old builds in the registry, so
 # `kubectl rollout undo` is a real rollback.
 #
-# Pipeline shape: the test gate (typecheck, lint, unit, [develop only: fuzz
-# + TUI smoke]) runs in parallel; docker-push needs ALL of them green, so no
-# image is ever built for a pipeline that fails. E2E (Playwright) is
-# deliberately NOT in the pipeline — run `npm run test:e2e` locally.
+# Pipeline shape: typecheck / lint / unit run in parallel and gate
+# docker-push — no image is built for a pipeline that fails. Fuzz + TUI
+# smoke (develop only) run in parallel too but are NOT in the gate: on this
+# runner a skipped needed job blocks its dependents, which would skip every
+# main deploy. E2E (Playwright) is deliberately NOT in the pipeline — run
+# `npm run test:e2e` locally.
 jobs:
   # ---- test gate (in parallel; runner capacity 2 -> two at a time) ----
   typecheck:
@@ -85,7 +87,9 @@ jobs:
 
   # Fuzz + TUI smoke run on develop only: fast in-memory checks the
   # production gate already covers via unit tests. On main this job is
-  # skipped; a skipped needed job does not block docker-push.
+  # skipped. It is deliberately NOT in docker-push's needs: on this runner
+  # a skipped needed job blocks its dependents, which would skip every main
+  # deploy. Its result is still visible in the pipeline.
   fuzz:
     runs-on: [ubuntu-latest]
     if: gitea.ref_name != 'main'
@@ -101,7 +105,7 @@ jobs:
       - name: TUI smoke
         run: npm run tui:smoke
 
-  # Starts only once the whole test gate is green.
+  # Starts only once typecheck, lint and unit are green.
   docker-push:
     needs: [typecheck, lint, unit]
     runs-on: [ubuntu-latest]
@@ -143,11 +147,12 @@ jobs:
           docker push gitea.homelab.lan/tikarammardi/keysmith:$IMAGE_TAG
           docker push gitea.homelab.lan/tikarammardi/keysmith:$ENV_TAG
 
-  # Runs in alpine/k8s: kubectl v1.32.4 (= k3s server version), kustomize
-  # and git are baked in — no kubectl download step. actions/checkout is
-  # handled natively by the runner (it runs git inside the job container),
-  # so the image needs no node. The KUBECONFIG secret embeds the cluster
-  # CA, so kubectl needs no system trust store.
+  # Runs in alpine/k8s: kubectl v1.32.4 (= k3s server version) and
+  # kustomize are baked in — no kubectl download step. There is no
+  # checkout step here: the image has no node for the JS actions/checkout
+  # action, and the runner provides the checked-out repo in the job
+  # workspace anyway. The KUBECONFIG secret embeds the cluster CA, so
+  # kubectl needs no system trust store.
   deploy:
     needs: [docker-push]
     runs-on: [ubuntu-latest]
