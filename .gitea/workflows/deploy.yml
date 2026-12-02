@@ -56,6 +56,7 @@ jobs:
   typecheck:
     runs-on: [ubuntu-latest]
     timeout-minutes: 10
+    container: node:22-alpine
     steps:
       - uses: actions/checkout@v4
       - name: Install deps
@@ -66,6 +67,7 @@ jobs:
   lint:
     runs-on: [ubuntu-latest]
     timeout-minutes: 10
+    container: node:22-alpine
     steps:
       - uses: actions/checkout@v4
       - name: Install deps
@@ -76,6 +78,7 @@ jobs:
   unit:
     runs-on: [ubuntu-latest]
     timeout-minutes: 15
+    container: node:22-alpine
     steps:
       - uses: actions/checkout@v4
       - name: Install deps
@@ -90,6 +93,7 @@ jobs:
     runs-on: [ubuntu-latest]
     if: gitea.ref_name != 'main'
     timeout-minutes: 20
+    container: node:22-alpine
     steps:
       - uses: actions/checkout@v4
       - name: Install deps
@@ -103,6 +107,7 @@ jobs:
 
   # Starts only once the whole test gate is green.
   docker-push:
+    container: node:22-alpine
     needs: [typecheck, lint, unit ]
     runs-on: [ubuntu-latest]
     timeout-minutes: 20
